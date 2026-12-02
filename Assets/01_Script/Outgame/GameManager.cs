@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// 게임 전반의 공용 수치를 보관하는 매니저
+// 클릭 파워와 자동 클릭 파워, 재화와 같은 게임의 전역 데이터를 관리하는 싱글톤 클래스
 public class GameManager : SingletonBehaviour<GameManager>
 {
     // 클릭 한 번당 대미지(골드)
@@ -8,12 +8,15 @@ public class GameManager : SingletonBehaviour<GameManager>
     // 오리 자동 공격 한 번당 대미지(골드)
     [SerializeField] private double _autoPower = 1f;
 
+    // 현재 보유 중인 재화들
+    private double _gold;
+    private double _gem;
+
     public double ClickPower => _clickPower;
     public double AutoPower => _autoPower;
 
-    // 현재 보유 중인 골드
-    private double _gold;
     public double Gold => _gold;
+    public double Gem => _gem;
 
     public void AddGold(double amount)
     {

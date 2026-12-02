@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 // 클릭 파워와 자동 클릭 파워, 재화와 같은 게임의 전역 데이터를 관리하는 싱글톤 클래스
@@ -18,6 +19,9 @@ public class GameManager : SingletonBehaviour<GameManager>
     public double Gold => _gold;
     public double Gem => _gem;
 
+    // 재화(골드·젬)가 바뀔 때 호출되는 이벤트
+    public event Action OnCurrencyChanged;
+
 
     public void AddGold(double amount)
     {
@@ -30,7 +34,7 @@ public class GameManager : SingletonBehaviour<GameManager>
         // 골드를 더한다.
         _gold += amount;
 
-        // 현재 골드를 Console에 출력한다.
-        Debug.Log($"골드: {_gold}");
+        // 재화가 바뀌었음을 구독자에게 알린다.
+        OnCurrencyChanged?.Invoke();
     }
 }

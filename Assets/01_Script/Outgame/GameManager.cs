@@ -18,6 +18,7 @@ public class GameManager : SingletonBehaviour<GameManager>
     public double Gold => _gold;
     public double Gem => _gem;
 
+
     public void AddGold(double amount)
     {
         // 0 이하면 아무것도 하지 않는다.

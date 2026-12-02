@@ -6,6 +6,7 @@ public abstract class SingletonBehaviour<T> : MonoBehaviour where T : SingletonB
     private static T _instance;
     public static T Instance => _instance;
 
+
     protected virtual void Awake()
     {
         // 이미 다른 인스턴스가 있으면 중복된 오브젝트를 제거한다

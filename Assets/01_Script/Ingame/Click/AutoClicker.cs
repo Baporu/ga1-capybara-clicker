@@ -7,6 +7,7 @@ public class AutoClicker : MonoBehaviour
     private Capybara _capybara;
     private float _elapsed;
 
+
     private void Awake()
     {
         _capybara = FindAnyObjectByType<Capybara>();

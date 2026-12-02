@@ -20,6 +20,22 @@
 #echo 'Husky.Net is awesome!'
 
 
-grep -qE '^(asset|build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\(.+\))?!?: .+' "$1" && exit 0
-echo "커밋 메시지는 'type: 설명' 형식이어야 합니다."
-exit 1
+## 주석 줄(#)과 CR을 뺀 메시지에서 1~3번째 줄을 읽는다
+msg=$(grep -v '^#' "$1" | tr -d '\r')
+line1=$(printf '%s\n' "$msg" | sed -n 1p)
+line2=$(printf '%s\n' "$msg" | sed -n 2p)
+line3=$(printf '%s\n' "$msg" | sed -n 3p)
+
+## 첫 줄은 'type: 설명' 형식이어야 한다
+if ! printf '%s\n' "$line1" | grep -qE '^(asset|build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\(.+\))?!?: .+'; then
+    echo "커밋 메시지는 'type: 설명' 형식이어야 합니다."
+    exit 1
+fi
+
+## 둘째 줄은 빈 줄, 셋째 줄은 빈 줄이 아니어야 한다
+if [ -n "$line2" ] || [ -z "$(printf '%s' "$line3" | tr -d '[:space:]')" ]; then
+    echo "커밋 메시지는 첫 줄 요약, 빈 줄 하나, 그 다음 줄에 변경 사항 요약 순서여야 합니다."
+    exit 1
+fi
+
+exit 0

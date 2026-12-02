@@ -68,6 +68,8 @@ Unity에서 더 지키는 것:
 ## Git
 
 커밋 메시지는 `type: 설명` 형식이어야 한다. `.husky/commit-msg` 훅이 검사하며, 허용 type은 `asset|build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test`이고 `(scope)`와 `!`는 선택이다. 기존 커밋은 한국어 설명을 쓴다. 형식이 틀리면 훅이 "커밋 메시지는 'type: 설명' 형식이어야 합니다."를 출력하고 커밋을 막는다.
+
+커밋 메시지는 첫 줄에 `type: 한 줄 요약`, 그 다음에 빈 줄 하나, 그 다음 줄에 구현 또는 변경 사항 요약을 적는다.
 커밋 전에 `.husky/pre-commit` 훅이 코드 규칙을 검사한다.
 
 - 명령은 `dotnet format Tools/Lint/Lint.csproj --verify-no-changes --severity warn`이다. `Tools/Lint/Lint.csproj`는 `Assets/01_Script` 아래 `.cs`만 모아 검사하는 전용 프로젝트이며 빌드에는 쓰지 않는다.

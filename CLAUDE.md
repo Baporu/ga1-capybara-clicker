@@ -66,7 +66,15 @@ Unity에서 더 지키는 것:
 
 ## Git
 
-커밋 메시지는 `type: 설명` 형식이어야 한다. `.husky/commit-msg` 훅이 검사하며, 허용 type은 `asset|build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test`이고 `(scope)`와 `!`는 선택이다. 기존 커밋은 한국어 설명을 쓴다.
+커밋 메시지는 `type: 설명` 형식이어야 한다. `.husky/commit-msg` 훅이 검사하며, 허용 type은 `asset|build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test`이고 `(scope)`와 `!`는 선택이다. 기존 커밋은 한국어 설명을 쓴다. 형식이 틀리면 훅이 "커밋 메시지는 'type: 설명' 형식이어야 합니다."를 출력하고 커밋을 막는다.
+
+커밋 전에 `.husky/pre-commit` 훅이 코드 규칙을 검사한다.
+
+- 명령은 `dotnet format Tools/Lint/Lint.csproj --verify-no-changes --severity warn`이다. `Tools/Lint/Lint.csproj`는 `Assets/01_Script` 아래 `.cs`만 모아 검사하는 전용 프로젝트이며 빌드에는 쓰지 않는다.
+- 규칙은 루트 `.editorconfig`에 있고 `Assets/01_Script/**.cs`에만 적용된다. 공백 4칸 들여쓰기, 새 줄 중괄호, 접근 제한자 명시(IDE0040), private 필드 `_camelCase`, private const·static readonly PascalCase(IDE1006)를 어기면 warning이라 커밋이 막힌다.
+- 막히면 `dotnet format Tools/Lint/Lint.csproj --severity warn`으로 자동 수정한 뒤 다시 커밋한다. 이름 규칙 위반은 자동 수정이 안 될 수 있어 직접 고친다.
+- 훅은 Husky.Net(`dotnet-tools.json`, husky 0.9.1)으로 동작한다. 처음 받았다면 `dotnet tool restore`와 `dotnet husky install`을 실행한다.
+- `--no-verify`로 훅을 건너뛰지 않는다.
 
 ## 작업 방식
 

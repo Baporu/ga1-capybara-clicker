@@ -1,0 +1,37 @@
+using UnityEngine;
+
+public class AutoClicker : MonoBehaviour
+{
+    [SerializeField] private float _interval = 1f;
+
+    private Capybara _capybara;
+    private float _elapsed;
+
+    private void Awake()
+    {
+        _capybara = FindAnyObjectByType<Capybara>();
+    }
+
+    private void Update()
+    {
+        // 카피바라가 있을 때만 자동 공격을 진행한다
+        if (_capybara == null)
+            return;
+
+        HandleAutoClick();
+    }
+
+    private void HandleAutoClick()
+    {
+        // 경과 시간을 누적한다
+        _elapsed += Time.deltaTime;
+
+        // 공격 간격이 지나지 않았으면 대기한다
+        if (_elapsed < _interval)
+            return;
+
+        // 타이머를 초기화하고 카피바라를 공격한다
+        _elapsed = 0f;
+        _capybara.Hit(1);
+    }
+}

@@ -30,7 +30,7 @@ public class Clicker : MonoBehaviour
 
         if (hitCollider.TryGetComponent(out Capybara capybara))
         {
-            capybara.Hit(1);
+            capybara.Hit(GameManager.Instance.ClickPower);
         }
     }
 }

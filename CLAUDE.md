@@ -63,11 +63,11 @@ Unity에서 더 지키는 것:
 - 인스펙터로 내보낼 필드는 `[SerializeField] private _camelCase`로 쓴다. public 필드를 쓰지 않는다.
 - Awake, Update 같은 Unity 메서드에도 private을 적는다.
 - 코드에 한국어 주석을 단다. 클래스 위에 무엇을 하는 클래스인지 한 줄, 메서드 안에는 단계마다 한 줄을 적는다.
+- 싱글톤은 `Assets/01_Script/Core/SingletonBehaviour<T>`를 상속해서 구현한다. `Instance`와 중복 제거 로직을 직접 쓰지 않는다. `Awake`가 필요하면 `override`하고 `base.Awake()`를 먼저 호출한다.
 
 ## Git
 
 커밋 메시지는 `type: 설명` 형식이어야 한다. `.husky/commit-msg` 훅이 검사하며, 허용 type은 `asset|build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test`이고 `(scope)`와 `!`는 선택이다. 기존 커밋은 한국어 설명을 쓴다. 형식이 틀리면 훅이 "커밋 메시지는 'type: 설명' 형식이어야 합니다."를 출력하고 커밋을 막는다.
-
 커밋 전에 `.husky/pre-commit` 훅이 코드 규칙을 검사한다.
 
 - 명령은 `dotnet format Tools/Lint/Lint.csproj --verify-no-changes --severity warn`이다. `Tools/Lint/Lint.csproj`는 `Assets/01_Script` 아래 `.cs`만 모아 검사하는 전용 프로젝트이며 빌드에는 쓰지 않는다.

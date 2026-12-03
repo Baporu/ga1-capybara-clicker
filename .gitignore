@@ -148,3 +148,4 @@ crashlytics-build.properties
 !Tools/Lint/Lint.csporj
 Tools/Lint/bin/
 Tools/Lint/obj/
+Assembly-CSharp.csproj.DotSettings

@@ -14,7 +14,23 @@ public class Capybara : MonoBehaviour
     [SerializeField] private int _punchVibrato = 5;
     [SerializeField] private float _punchElasticity = 0.5f;
 
+    [Header("번쩍임 (DOColor)")]
+    [SerializeField] private Color _flashColor = Color.red;
+    [SerializeField] private float _flashDuration = 0.2f;
+
+    private SpriteRenderer _spriteRenderer;
     private Vector3 _originalScale = Vector3.one;
+    private Color _originalColor;
+
+
+    private void Awake()
+    {
+        // 자식 Visual에서 SpriteRenderer를 찾고 원래 스케일을 저장한다.
+        _spriteRenderer = _visual.GetComponent<SpriteRenderer>();
+
+        // 원래 색을 저장한다.
+        _originalColor = _spriteRenderer.color;
+    }
 
     public void Hit(double damage)
     {
@@ -25,8 +41,13 @@ public class Capybara : MonoBehaviour
         // 대미지만큼 골드를 번다.
         GameManager.Instance.AddGold(damage);
 
+        // 1. Punch
         _visual.DOKill();
         _visual.localScale = _originalScale;
         _visual.DOPunchScale(_originalScale * _punchScale, _punchDuration, _punchVibrato, _punchElasticity);
+
+        // 2. Color
+        _spriteRenderer.color = _flashColor;
+        _spriteRenderer.DOColor(_originalColor, _flashDuration);
     }
 }

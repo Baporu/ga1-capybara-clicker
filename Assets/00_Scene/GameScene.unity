@@ -368,6 +368,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 97251819901635903, guid: 4ced09bd9296043bdb27a59093ee7ae1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 594875809}
+    - targetCorrespondingSourceObject: {fileID: 97251819901635903, guid: 4ced09bd9296043bdb27a59093ee7ae1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 594875813}
   m_SourcePrefab: {fileID: 100100000, guid: 4ced09bd9296043bdb27a59093ee7ae1, type: 3}
 --- !u!4 &594875806 stripped
 Transform:
@@ -416,6 +419,21 @@ MonoBehaviour:
   _punchDuration: 0.15
   _punchVibrato: 5
   _punchElasticity: 0.5
+--- !u!114 &594875813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 156002625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccffc685af5325f41949a2b7015a095c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageFloaterFeedback
+  _floaterPrefab: {fileID: 1747894260997959632, guid: 46fdc9ff59bf72432db1657282610f6e, type: 3}
+  _randomOffsetX: 0.3
+  _randomOffsetY: 0.15
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0

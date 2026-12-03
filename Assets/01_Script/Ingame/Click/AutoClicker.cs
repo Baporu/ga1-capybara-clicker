@@ -34,6 +34,9 @@ public class AutoClicker : MonoBehaviour
 
         // 타이머를 초기화하고 카피바라를 공격한다
         _elapsed = 0f;
-        _capybara.Hit(GameManager.Instance.AutoPower, _capybara.transform.position, ClickType.Auto);
+
+        // 클릭 정보를 만들어 카피바라에게 넘긴다
+        ClickInfo clickInfo = new ClickInfo(GameManager.Instance.AutoPower, _capybara.transform.position, ClickType.Auto);
+        _capybara.Hit(clickInfo);
     }
 }

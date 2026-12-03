@@ -371,6 +371,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 97251819901635903, guid: 4ced09bd9296043bdb27a59093ee7ae1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 594875813}
+    - targetCorrespondingSourceObject: {fileID: 97251819901635903, guid: 4ced09bd9296043bdb27a59093ee7ae1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 594875814}
   m_SourcePrefab: {fileID: 100100000, guid: 4ced09bd9296043bdb27a59093ee7ae1, type: 3}
 --- !u!4 &594875806 stripped
 Transform:
@@ -434,6 +437,25 @@ MonoBehaviour:
   _floaterPrefab: {fileID: 1747894260997959632, guid: 46fdc9ff59bf72432db1657282610f6e, type: 3}
   _randomOffsetX: 0.3
   _randomOffsetY: 0.15
+  _poolCapacity: 10
+  _poolMaxSize: 30
+--- !u!114 &594875814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 156002625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1feed4377e071fe4396e14a178a95a86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EffectFeedback
+  _effectPrefab: {fileID: 8680598818964007281, guid: 8a898e6b26513c1b213495ea704fd8b4, type: 3}
+  _lifetime: 2
+  _positionOffset: {x: 0, y: 0}
+  _poolCapacity: 10
+  _poolMaxSize: 30
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0

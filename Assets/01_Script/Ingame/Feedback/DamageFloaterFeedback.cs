@@ -10,6 +10,12 @@ public class DamageFloaterFeedback : MonoBehaviour, IFeedback
     [SerializeField] private float _randomOffsetX = 0.3f;
     [SerializeField] private float _randomOffsetY = 0.15f;
 
+    [Header("풀")]
+    [SerializeField] private int _poolCapacity = 10;
+    [SerializeField] private int _poolMaxSize = 30;
+
+    private IFactory<DamageFloater> _factory;
+
 
     private void Awake()
     {
@@ -17,13 +23,17 @@ public class DamageFloaterFeedback : MonoBehaviour, IFeedback
         if (_floaterPrefab == null)
         {
             Debug.LogError($"{name}의 DamageFloaterFeedback: _floaterPrefab 칸이 비어 있습니다.");
+            return;
         }
+
+        // 대미지 숫자를 풀에서 꺼내 주는 팩토리를 만든다. (이 오브젝트의 크기 연출에 휩쓸리지 않도록 부모는 두지 않는다)
+        _factory = new PooledPrefabFactory<DamageFloater>(_floaterPrefab, null, _poolCapacity, _poolMaxSize);
     }
 
     public void Play(ClickInfo clickInfo)
     {
         // 프리팹이 없으면 재생하지 않는다. (Awake에서 오류를 이미 알렸다)
-        if (_floaterPrefab == null)
+        if (_factory == null)
         {
             return;
         }
@@ -34,8 +44,8 @@ public class DamageFloaterFeedback : MonoBehaviour, IFeedback
             Random.Range(-_randomOffsetY, _randomOffsetY));
         ClickInfo shiftedInfo = new ClickInfo(clickInfo.Damage, clickInfo.HitPosition + offset, clickInfo.ClickType);
 
-        // 프리팹을 생성하고 대미지 숫자를 보여준다.
-        DamageFloater floater = Instantiate(_floaterPrefab);
+        // 팩토리로 대미지 숫자를 받아 보여준다.
+        DamageFloater floater = _factory.Create(shiftedInfo.HitPosition, Quaternion.identity);
         floater.Show(shiftedInfo);
     }
 }

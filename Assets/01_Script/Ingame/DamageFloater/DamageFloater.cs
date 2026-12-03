@@ -27,6 +27,8 @@ public class DamageFloater : MonoBehaviour
     [Header("흐려지기")]
     [SerializeField] private float _fadeDelay = 0.4f;
 
+    private PooledObject _pooled;
+
 
     private void Awake()
     {
@@ -39,10 +41,10 @@ public class DamageFloater : MonoBehaviour
 
     public void Show(ClickInfo clickInfo)
     {
-        // 텍스트가 없으면 보여줄 수 없으니 오브젝트를 지운다.
+        // 텍스트가 없으면 보여줄 수 없으니 끝낸다.
         if (_text == null)
         {
-            Destroy(gameObject);
+            Finish();
             return;
         }
 
@@ -57,8 +59,8 @@ public class DamageFloater : MonoBehaviour
         _text.color = color;
         transform.localScale = Vector3.one * (targetScale * _popStartScale);
 
-        // 튀어나오기, 떠오르기, 흐려지기를 하나의 Sequence로 만든다. 오브젝트가 사라지면 함께 끊긴다.
-        Sequence sequence = DOTween.Sequence().SetLink(gameObject);
+        // 튀어나오기, 떠오르기, 흐려지기를 하나의 Sequence로 만든다. 오브젝트가 꺼지거나 사라지면 함께 끊긴다.
+        Sequence sequence = DOTween.Sequence().SetLink(gameObject, LinkBehaviour.KillOnDisable);
 
         // 0.3배에서 목표 크기로 튀어나온다.
         sequence.Insert(0f, transform.DOScale(targetScale, _popDuration).SetEase(Ease.OutBack));
@@ -70,7 +72,25 @@ public class DamageFloater : MonoBehaviour
         float fadeDuration = Mathf.Max(0.01f, _riseDuration - _fadeDelay);
         sequence.Insert(_fadeDelay, DOTween.ToAlpha(() => _text.color, c => _text.color = c, 0f, fadeDuration));
 
-        // 끝나면 오브젝트를 지운다.
-        sequence.OnComplete(() => Destroy(gameObject));
+        // 끝나면 풀로 돌려보낸다.
+        sequence.OnComplete(Finish);
+    }
+
+    private void Finish()
+    {
+        // 풀에서 나온 오브젝트면 반납하고, 아니면 제거한다.
+        if (_pooled == null)
+        {
+            TryGetComponent(out _pooled);
+        }
+
+        if (_pooled != null)
+        {
+            _pooled.Release();
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 }

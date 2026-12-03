@@ -1,14 +1,20 @@
+using DG.Tweening;
 using UnityEngine;
 
 // 클릭을 하면 카피바라가 맞게 하고 싶다.
 // 맞은 대미지를 골드로 바꿔 GameManager에 전달하는 카피바라 클래스
 public class Capybara : MonoBehaviour
 {
-    // 카피바라를 때리는 방법
-    // 1. 사용자: 마우스 클릭
-    // 2. 오리: 자동 클릭
-    // 3. 스페이스 바: 클릭
-    // 그리고 이 모든 것은 상호작용에 의해서 이루어진다.
+    [Header("그림")]
+    [SerializeField] private Transform _visual;
+
+    [Header("움찔 (DOPunchScale)")]
+    [SerializeField] private float _punchScale = 0.2f;
+    [SerializeField] private float _punchDuration = 0.15f;
+    [SerializeField] private int _punchVibrato = 5;
+    [SerializeField] private float _punchElasticity = 0.5f;
+
+    private Vector3 _originalScale = Vector3.one;
 
     public void Hit(double damage)
     {
@@ -18,5 +24,9 @@ public class Capybara : MonoBehaviour
 
         // 대미지만큼 골드를 번다.
         GameManager.Instance.AddGold(damage);
+
+        _visual.DOKill();
+        _visual.localScale = _originalScale;
+        _visual.DOPunchScale(_originalScale * _punchScale, _punchDuration, _punchVibrato, _punchElasticity);
     }
 }

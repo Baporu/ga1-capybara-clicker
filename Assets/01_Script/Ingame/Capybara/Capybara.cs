@@ -4,12 +4,13 @@ using UnityEngine;
 // 맞은 대미지를 골드로 바꿔 GameManager에 전달하는 카피바라 클래스
 public class Capybara : MonoBehaviour
 {
-    private IFeedback[] _feedbacks;
+    private FeedbackContainer _feedbackContainer;
 
 
     private void Awake()
     {
-        _feedbacks = GetComponentsInChildren<IFeedback>();
+        // 자식의 IFeedback을 모아 컨테이너에 담는다.
+        _feedbackContainer = new FeedbackContainer(GetComponentsInChildren<IFeedback>());
     }
 
     public void Hit(double damage)
@@ -21,9 +22,7 @@ public class Capybara : MonoBehaviour
         // 대미지만큼 골드를 번다.
         GameManager.Instance.AddGold(damage);
 
-        foreach (IFeedback feedback in _feedbacks)
-        {
-            feedback.Play();
-        }
+        // 피격 연출을 모두 재생한다.
+        _feedbackContainer.PlayAll();
     }
 }

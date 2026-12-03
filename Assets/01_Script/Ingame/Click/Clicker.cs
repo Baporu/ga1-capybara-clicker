@@ -10,7 +10,7 @@ public class Clicker : MonoBehaviour
         HandleClick();
     }
 
-    // 손을뗀 위치에 카피바라가 있으면 때린다
+    // 누른 위치에 카피바라가 있으면 때린다
     private void HandleClick()
     {
         Pointer pointer = Pointer.current;
@@ -30,7 +30,7 @@ public class Clicker : MonoBehaviour
 
         if (hitCollider.TryGetComponent(out Capybara capybara))
         {
-            capybara.Hit(GameManager.Instance.ClickPower);
+            capybara.Hit(GameManager.Instance.ClickPower, worldPosition, ClickType.Manual);
         }
     }
 }

@@ -10,12 +10,12 @@ public class FeedbackContainer
         _feedbacks = feedbacks;
     }
 
-    public void PlayAll()
+    public void PlayAll(ClickInfo clickInfo)
     {
         // 담아둔 연출을 순서대로 재생한다.
         foreach (IFeedback feedback in _feedbacks)
         {
-            feedback.Play();
+            feedback.Play(clickInfo);
         }
     }
 }

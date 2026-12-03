@@ -1,6 +1,7 @@
 using DG.Tweening;
 using UnityEngine;
 
+// 피격 시 크기를 움찔하게 튕기는 연출 클래스
 public class ScaleFeedback : MonoBehaviour, IFeedback
 {
     [Header("움찔 (DOPunchScale)")]
@@ -18,7 +19,7 @@ public class ScaleFeedback : MonoBehaviour, IFeedback
         _originalScale = transform.localScale;
     }
 
-    public void Play()
+    public void Play(ClickInfo clickInfo)
     {
         // 이전의 DOTween을 끊는다. (StopCoroutine처럼)
         transform.DOKill();

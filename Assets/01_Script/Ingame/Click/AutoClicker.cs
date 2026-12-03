@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// 일정 간격마다 카피바라를 자동으로 때리는 오리 클래스
 public class AutoClicker : MonoBehaviour
 {
     [SerializeField] private float _interval = 1f;
@@ -33,6 +34,6 @@ public class AutoClicker : MonoBehaviour
 
         // 타이머를 초기화하고 카피바라를 공격한다
         _elapsed = 0f;
-        _capybara.Hit(GameManager.Instance.AutoPower);
+        _capybara.Hit(GameManager.Instance.AutoPower, _capybara.transform.position, ClickType.Auto);
     }
 }

@@ -34,6 +34,35 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Stage, Capybara, Duck 프리팹은 `--- Game ---` 아래에 있다. Capybara의 루트에 Box Collider 2D가 있고 자식 Visual에 Sprite Renderer와 Animator가 있다.
 - Unity가 생성한 파일과 폴더(`*.csproj`, `*.sln`, `Library`, `Temp`, `Logs`, `UserSettings`)는 손으로 고치지 않는다. 씬·프리팹 수정과 에셋 이동은 Unity Editor에서 하고 `.meta` 파일은 에셋과 함께 관리한다.
 
+## 인게임 구조
+
+클릭 한 번이 골드와 연출로 이어지는 흐름은 아래와 같다. 새 기능은 이 흐름에 맞춰 붙인다.
+
+```
+Clicker (손 클릭)  ─┐
+                    ├─> Capybara.Hit(damage, position, ClickType)
+AutoClicker (오리) ─┘        ├─> GameManager.AddGold(damage) ─> OnCurrencyChanged ─> UI_Currency
+                             └─> FeedbackContainer.PlayAll(ClickInfo) ─> IFeedback들
+```
+
+| 클래스 | 폴더 (`01_Script` 아래) | 역할 |
+| --- | --- | --- |
+| Clicker | `Ingame/Click` | `Pointer.current` 누름을 월드 좌표로 바꿔 `Physics2D.OverlapPoint`로 Capybara를 찾고 `ClickPower`로 `Hit`을 부른다. ClickType은 Manual |
+| AutoClicker | `Ingame/Click` | `_interval`마다 `AutoPower`로 `Hit`을 부른다. ClickType은 Auto |
+| ClickInfo, ClickType | `Ingame/Click` | 한 번의 클릭 정보(대미지, 위치, 종류)를 담는 구조체와 열거형. 연출은 이 값만 보고 재생한다 |
+| Capybara | `Ingame/Capybara` | `Hit`에서 0 이하 대미지를 거르고, 골드를 더하고, 자식 `IFeedback`을 모아 둔 `FeedbackContainer`로 연출을 재생한다 |
+| IFeedback, FeedbackContainer | `Ingame/Feedback` | 피격 연출의 인터페이스(`Play(ClickInfo)`)와 이를 한 번에 재생하는 묶음 |
+| 피드백 구현체 | `Ingame/Feedback` | ScaleFeedback, FlashFeedback, SoundFeedback, CameraShakeFeedback, DamageFloaterFeedback, EffectFeedback |
+| DamageFloater | `Ingame/DamageFloater` | 대미지 숫자 프리팹. DOTween으로 튀어나오고 떠오르며 흐려진 뒤 풀로 반납한다 |
+| IFactory, PooledPrefabFactory, PooledObject | `Core/Pool` | 프리팹을 `ObjectPool`로 꺼내 주는 팩토리와 반납·재사용 초기화를 맡는 컴포넌트 |
+| GameManager | `Outgame` | 클릭 파워, 자동 파워, 골드, 젬을 가진 싱글톤. 재화가 바뀌면 `OnCurrencyChanged`만 발생시킨다 |
+
+- 대미지는 모두 `Capybara.Hit(ClickInfo)` 한 곳으로 들어간다. 입력을 받는 클래스는 `ClickInfo`를 만들어 `Hit`에 넘기기만 하고, 골드를 직접 바꾸거나 연출을 직접 부르지 않는다.
+- 골드는 `GameManager.AddGold`로만 바꾼다. 화면은 `OnGoldChanged`를 구독해 바뀔 때만 다시 그리고, `Update`에서 값을 읽지 않는다.
+- 새 연출을 추가할 때는 `IFeedback` 구현 컴포넌트를 더하고 `Capybara`, `FeedbackContainer`, `IFeedback`을 고치지 않는다. 순서는 `add-feedback` Skill을 따른다.
+- 화면에 보이는 큰 숫자는 `ToFormattedString()`으로 적는다.
+- C# 파일을 만들거나 고친 뒤에는 `dotnet format Tools/Lint/Lint.csproj --verify-no-changes --severity warn`을 돌려 통과시킨다.
+
 ## UI
 
 - 제공 UI 프리팹과 자식 이름을 그대로 사용한다. 코드로 UI를 새로 만들지 않는다.

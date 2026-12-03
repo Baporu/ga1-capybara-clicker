@@ -1,0 +1,471 @@
+fileFormatVersion: 2
+guid: 807d4ee0960c0d84da0725137076d6c8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2185507966462364870
+    second: CitrusParticles_0
+  - first:
+      213: -1701256228169806504
+    second: CitrusParticles_1
+  - first:
+      213: -6000151049323733251
+    second: CitrusParticles_2
+  - first:
+      213: 8466017503463562956
+    second: CitrusParticles_3
+  - first:
+      213: 8140129106040411032
+    second: CitrusParticles_4
+  - first:
+      213: 9164035734757219857
+    second: CitrusParticles_5
+  - first:
+      213: -4696817230888431128
+    second: CitrusParticles_6
+  - first:
+      213: 5313732182848434688
+    second: CitrusParticles_7
+  - first:
+      213: 7103784876679503506
+    second: CitrusParticles_8
+  - first:
+      213: 8315633055705458516
+    second: CitrusParticles_9
+  - first:
+      213: 3031870179699537344
+    second: CitrusParticles_10
+  - first:
+      213: 1998342494878790794
+    second: CitrusParticles_11
+  - first:
+      213: -4764190446632517443
+    second: CitrusParticles_12
+  - first:
+      213: 7721841544508193115
+    second: CitrusParticles_13
+  - first:
+      213: -5929444943301290971
+    second: CitrusParticles_14
+  - first:
+      213: -5973558249195906189
+    second: CitrusParticles_15
+  - first:
+      213: 791633585134564217
+    second: CitrusParticles_16
+  - first:
+      213: -7741077196598947417
+    second: CitrusParticles_17
+  - first:
+      213: -5388497839687931140
+    second: CitrusParticles_18
+  - first:
+      213: 8381489619020643063
+    second: CitrusParticles_19
+  - first:
+      213: -4051149226383734445
+    second: CitrusParticles_20
+  - first:
+      213: 8910869706069158618
+    second: CitrusParticles_21
+  - first:
+      213: -3736445307151756251
+    second: CitrusParticles_22
+  - first:
+      213: 2223260653642737890
+    second: CitrusParticles_23
+  - first:
+      213: -5391068645757481410
+    second: CitrusParticles_24
+  - first:
+      213: -6318849011156087038
+    second: CitrusParticles_25
+  - first:
+      213: -366757912549481415
+    second: CitrusParticles_26
+  - first:
+      213: 7348893548314274769
+    second: CitrusParticles_27
+  - first:
+      213: 8217803458822806471
+    second: CitrusParticles_28
+  - first:
+      213: 5000286977463309774
+    second: CitrusParticles_29
+  - first:
+      213: 8928318305115392174
+    second: CitrusParticles_30
+  - first:
+      213: 8238659682520604388
+    second: CitrusParticles_31
+  - first:
+      213: 8670684610661750615
+    second: CitrusParticles_32
+  - first:
+      213: 277235781872834178
+    second: CitrusParticles_33
+  - first:
+      213: 5449511064722390339
+    second: CitrusParticles_34
+  - first:
+      213: -8601321994970687173
+    second: CitrusParticles_35
+  - first:
+      213: 6179962871492268494
+    second: CitrusParticles_36
+  - first:
+      213: -1481014460183015070
+    second: CitrusParticles_37
+  - first:
+      213: -4418111627848435038
+    second: CitrusParticles_38
+  - first:
+      213: -904529033106150291
+    second: CitrusParticles_39
+  - first:
+      213: 1709408861677806960
+    second: CitrusParticles_40
+  - first:
+      213: 7104468694086165907
+    second: CitrusParticles_41
+  - first:
+      213: 7702456009444154253
+    second: CitrusParticles_42
+  - first:
+      213: 8458945591606683402
+    second: CitrusParticles_43
+  - first:
+      213: -3262690065534804855
+    second: CitrusParticles_44
+  - first:
+      213: -7834331840812517775
+    second: CitrusParticles_45
+  - first:
+      213: 7370923858803163802
+    second: CitrusParticles_46
+  - first:
+      213: 7066480377101090306
+    second: CitrusParticles_47
+  - first:
+      213: -5339306071433925124
+    second: CitrusParticles_48
+  - first:
+      213: 7471395860774742217
+    second: CitrusParticles_49
+  - first:
+      213: -4452598514765935748
+    second: CitrusParticles_50
+  - first:
+      213: 5463130827604541136
+    second: CitrusParticles_51
+  - first:
+      213: 9067428864055258247
+    second: CitrusParticles_52
+  - first:
+      213: -5107840798784861235
+    second: CitrusParticles_53
+  - first:
+      213: -587421327155595335
+    second: CitrusParticles_54
+  - first:
+      213: 1868778935539510202
+    second: CitrusParticles_55
+  - first:
+      213: -5897676595940859027
+    second: CitrusParticles_56
+  - first:
+      213: 5931459311900263430
+    second: CitrusParticles_57
+  - first:
+      213: 1893888090700794118
+    second: CitrusParticles_58
+  - first:
+      213: -7226448555644666250
+    second: CitrusParticles_59
+  - first:
+      213: 2766577620551786777
+    second: CitrusParticles_60
+  - first:
+      213: 7381331513416813703
+    second: CitrusParticles_61
+  - first:
+      213: -3000555139914394663
+    second: CitrusParticles_62
+  - first:
+      213: 3241209859709830273
+    second: CitrusParticles_63
+  - first:
+      213: 8558598702823206940
+    second: CitrusParticles_64
+  - first:
+      213: -4375340238342756350
+    second: CitrusParticles_65
+  - first:
+      213: -1235018132701354442
+    second: CitrusParticles_66
+  - first:
+      213: 233656628238191649
+    second: CitrusParticles_67
+  - first:
+      213: 546626713333865618
+    second: CitrusParticles_68
+  - first:
+      213: -5734891308435054779
+    second: CitrusParticles_69
+  - first:
+      213: 3777762524384010221
+    second: CitrusParticles_70
+  - first:
+      213: 6927838074066166389
+    second: CitrusParticles_71
+  - first:
+      213: -6108468083782395375
+    second: CitrusParticles_72
+  - first:
+      213: 899310266814119692
+    second: CitrusParticles_73
+  - first:
+      213: -6237923162945387544
+    second: CitrusParticles_74
+  - first:
+      213: -7677453652079072278
+    second: CitrusParticles_75
+  - first:
+      213: -2632582594160215322
+    second: CitrusParticles_76
+  - first:
+      213: 7478380821786576154
+    second: CitrusParticles_77
+  - first:
+      213: -3541549283869540232
+    second: CitrusParticles_78
+  - first:
+      213: -3049508908546135513
+    second: CitrusParticles_79
+  - first:
+      213: 6059591952225432082
+    second: CitrusParticles_80
+  - first:
+      213: 218219699587440114
+    second: CitrusParticles_81
+  - first:
+      213: 3636110237226244974
+    second: CitrusParticles_82
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Citrus_Wedge
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 627
+        width: 627
+        height: 627
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f89b76a8c42aff43bbf414a1dc564d0
+      internalID: -1977740654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Citrus_Slice
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 627
+        width: 627
+        height: 627
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5c88e9ffcf52f047805235e543cb16b
+      internalID: -680769393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Citrus_Leaf
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 627
+        height: 627
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f1ce9881f3598e4b8d5f9d3fcb527c4
+      internalID: 2093066816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Citrus_SmallLeaf
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 0
+        width: 627
+        height: 627
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e6eea97604f9534594e45134c71a2b5
+      internalID: 1732291710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f892f770560fca446afb2c47968612f1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Citrus_Leaf: 2093066816
+      Citrus_Slice: -680769393
+      Citrus_SmallLeaf: 1732291710
+      Citrus_Wedge: -1977740654
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

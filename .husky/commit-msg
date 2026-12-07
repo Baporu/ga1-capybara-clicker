@@ -26,6 +26,11 @@ line1=$(printf '%s\n' "$msg" | sed -n 1p)
 line2=$(printf '%s\n' "$msg" | sed -n 2p)
 line3=$(printf '%s\n' "$msg" | sed -n 3p)
 
+## 병합 커밋(자동 생성 메시지 'Merge ...' 또는 병합 진행 중)은 규칙을 검사하지 않는다
+if git rev-parse -q --verify MERGE_HEAD > /dev/null 2>&1 || printf '%s\n' "$line1" | grep -qE '^Merge '; then
+    exit 0
+fi
+
 ## 첫 줄은 'type: 설명' 형식이어야 한다
 if ! printf '%s\n' "$line1" | grep -qE '^(asset|build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\(.+\))?!?: .+'; then
     echo "커밋 메시지는 'type: 설명' 형식이어야 합니다."

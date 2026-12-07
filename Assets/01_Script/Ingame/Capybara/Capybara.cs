@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // 클릭을 하면 카피바라가 맞게 하고 싶다.
-// 맞은 대미지를 골드로 바꿔 GameManager에 전달하는 카피바라 클래스
+// 맞은 대미지를 골드로 바꿔 CurrencyManager에 전달하는 카피바라 클래스
 public class Capybara : MonoBehaviour
 {
     private FeedbackContainer _feedbackContainer;
@@ -20,7 +20,7 @@ public class Capybara : MonoBehaviour
             return;
 
         // 대미지만큼 골드를 번다.
-        GameManager.Instance.AddGold(clickInfo.Damage);
+        CurrencyManager.Instance.Add(CurrencyType.Gold, clickInfo.Damage);
 
         // 피격 연출을 모두 재생한다.
         _feedbackContainer.PlayAll(clickInfo);

@@ -36,7 +36,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 인게임 구조
 
-인게임 코드(`Assets/01_Script/Ingame`, `Assets/01_Script/UI`)를 만들거나 고치기 전에 `.claude/rules/ingame.md`를 읽고 따른다.
+인게임 코드(`Assets/01_Script/Ingame`)를 만들거나 고치기 전에 `.claude/rules/ingame.md`를 읽고 따른다.
+
+## 아웃게임 구조
+
+아웃게임 코드(`Assets/01_Script/Outgame`, `Assets/01_Script/UI`)를 만들거나 고치기 전에 `.claude/rules/outgame.md`를 읽고 따른다.
 
 ## UI
 

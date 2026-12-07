@@ -13,7 +13,7 @@ fi
 cd "${CLAUDE_PROJECT_DIR:-$(dirname "$0")/../..}" || exit 0
 
 # 4단계: 커밋하지 않은 변경에 Domain 폴더 파일이 없으면 아무것도 하지 않는다
-if ! git status --porcelain -uall -- Assets/01_Script | grep -Eq 'Assets/01_Script/(.*/)?Domain/'; then
+if ! git status --porcelain -uall -- Assets/01_Script | grep -Eq 'Assets/01_Script/(.*/)?([0-9]+\.)?Domain/'; then
     exit 0
 fi
 

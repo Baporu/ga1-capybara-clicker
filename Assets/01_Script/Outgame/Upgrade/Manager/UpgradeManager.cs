@@ -17,6 +17,37 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
     private IUpgradeRepository _repository;
 
 
+    // 클릭 한 번당 대미지. 읽을 때마다 계산한다
+    public double ClickPower
+    {
+        get
+        {
+            // 귤 간식, 온천 힐링, 황금 카피바라의 효과를 읽는다.
+            double flat = _upgrades[UpgradeType.ClickFlat].Effect;
+            double percent = _upgrades[UpgradeType.ClickPercent].Effect;
+            double all = _upgrades[UpgradeType.AllPercent].Effect;
+
+            // 공식대로 곱해서 돌려준다.
+            return (1 + flat) * (1 + percent / 100) * (1 + all / 100);
+        }
+    }
+
+    // 오리 자동 공격 한 번당 대미지. 읽을 때마다 계산한다
+    public double AutoPower
+    {
+        get
+        {
+            // 오리 친구, 카피바라 모자, 황금 카피바라의 효과를 읽는다.
+            double flat = _upgrades[UpgradeType.AutoFlat].Effect;
+            double percent = _upgrades[UpgradeType.AutoPercent].Effect;
+            double all = _upgrades[UpgradeType.AllPercent].Effect;
+
+            // 공식대로 곱해서 돌려준다.
+            return (1 + flat) * (1 + percent / 100) * (1 + all / 100);
+        }
+    }
+
+
     protected override void Awake()
     {
         // 싱글톤 중복 제거를 먼저 처리한다.

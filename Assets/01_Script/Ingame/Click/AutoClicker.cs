@@ -36,7 +36,7 @@ public class AutoClicker : MonoBehaviour
         _elapsed = 0f;
 
         // 클릭 정보를 만들어 카피바라에게 넘긴다
-        ClickInfo clickInfo = new ClickInfo(GameManager.Instance.AutoPower, _capybara.transform.position, ClickType.Auto);
+        ClickInfo clickInfo = new ClickInfo(UpgradeManager.Instance.AutoPower, _capybara.transform.position, ClickType.Auto);
         _capybara.Hit(clickInfo);
     }
 }

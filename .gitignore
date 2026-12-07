@@ -149,3 +149,6 @@ crashlytics-build.properties
 Tools/Lint/bin/
 Tools/Lint/obj/
 Assembly-CSharp.csproj.DotSettings
+
+# Archify 생성물
+.archify/

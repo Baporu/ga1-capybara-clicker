@@ -68,7 +68,7 @@ Unity에서 더 지키는 것:
 - Awake, Update 같은 Unity 메서드에도 private을 적는다.
 - 코드에 한국어 주석을 단다. 클래스 위에 무엇을 하는 클래스인지 한 줄, 메서드 안에는 단계마다 한 줄을 적는다.
 - 클래스 안에서 변수(필드·프로퍼티) 선언이 끝나면 빈 줄 두 줄을 띄우고 첫 메서드를 시작한다. (개인 코드 스타일)
-- 함수 호출 안에 다른 함수 호출을 넣지 않는다. 안쪽 호출은 지역 변수로 먼저 받고 그 변수를 넘긴다. 예: `PlayerPrefs.GetString(GetKey(type))` 대신 `string key = GetKey(type);` 다음 `PlayerPrefs.GetString(key)`. (개인 코드 스타일)
+- 함수 호출 안에 다른 함수 호출을 넣는 것은 지양한다. 안쪽 호출은 지역 변수로 먼저 받고 그 변수를 넘긴다. 예: `PlayerPrefs.GetString(GetKey(type))` 대신 `string key = GetKey(type);` 다음 `PlayerPrefs.GetString(key)`. 저장소 접근처럼 중요한 호출은 풀어서 쓰고, `if (!upgrade.TryLevelUp())` 같은 단순 조건문이나 한눈에 읽히는 부분은 중첩해도 된다. (개인 코드 스타일)
 - 같은 데이터를 가리키는 매개변수·지역 변수의 이름은 이미 쓰는 이름에 맞춘다. 예: CurrencyManager가 `_balances`로 잔액을 표기하므로 저장소 인터페이스의 매개변수도 `amount`가 아니라 `balance`로 쓴다. (개인 코드 스타일)
 - 싱글톤은 `Assets/01_Script/Core/SingletonBehaviour<T>`를 상속해서 구현한다. `Instance`와 중복 제거 로직을 직접 쓰지 않는다. `Awake`가 필요하면 `override`하고 `base.Awake()`를 먼저 호출한다.
 - 매니저는 UI를 몰라야 한다. 매니저는 UI 클래스를 참조하지 않고, 데이터가 바뀌면 `event`/`Action`(예: `OnCurrencyChanged`)만 발생시킨다. UI가 그 이벤트를 구독해서 스스로 갱신한다.

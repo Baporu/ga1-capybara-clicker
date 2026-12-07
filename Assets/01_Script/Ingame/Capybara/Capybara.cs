@@ -20,7 +20,8 @@ public class Capybara : MonoBehaviour
             return;
 
         // 대미지만큼 골드를 번다.
-        CurrencyManager.Instance.Add(CurrencyType.Gold, clickInfo.Damage);
+        Currency gold = new Currency(CurrencyType.Gold, clickInfo.Damage);
+        CurrencyManager.Instance.Add(gold);
 
         // 피격 연출을 모두 재생한다.
         _feedbackContainer.PlayAll(clickInfo);

@@ -2,8 +2,8 @@
 public interface ICurrencyRepository
 {
     // 재화 종류의 잔액을 돌려준다
-    double Load(CurrencyType type);
+    Currency Load(CurrencyType type);
 
-    // 재화 종류의 잔액을 저장한다
-    void Save(CurrencyType type, double balance);
+    // 재화 하나(종류와 잔액)를 저장한다
+    void Save(Currency balance);
 }

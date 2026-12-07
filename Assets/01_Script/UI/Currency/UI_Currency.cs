@@ -15,7 +15,9 @@ public class UI_Currency : MonoBehaviour
         // 시작 시 모든 종류의 현재 값을 한 번 표시한다.
         for (int i = 0; i < (int)CurrencyType.Count; i++)
         {
-            Refresh((CurrencyType)i);
+            CurrencyType type = (CurrencyType)i;
+            Currency balance = CurrencyManager.Instance.Get(type);
+            Refresh(balance);
         }
     }
 
@@ -28,12 +30,12 @@ public class UI_Currency : MonoBehaviour
         }
     }
 
-    private void Refresh(CurrencyType type)
+    private void Refresh(Currency balance)
     {
-        // 바뀐 종류의 잔액을 읽어 해당 텍스트에 표시한다.
-        string text = CurrencyManager.Instance.Get(type).ToFormattedString();
+        // 넘겨받은 잔액을 글자로 바꿔 해당 텍스트에 표시한다.
+        string text = balance.ToFormattedString();
 
-        switch (type)
+        switch (balance.Type)
         {
             case CurrencyType.Gold:
                 _goldText.text = text;

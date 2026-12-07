@@ -10,6 +10,9 @@ public class UI_Login : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _messageText;
     [SerializeField] private Button _loginButton;
 
+    // 가입과 로그인을 처리하는 유스케이스
+    private readonly LoginOrRegisterUseCase _loginOrRegister = new LoginOrRegisterUseCase();
+
 
     private void Start()
     {
@@ -28,23 +31,37 @@ public class UI_Login : MonoBehaviour
 
     private void OnLoginButtonClicked()
     {
+        // 1단계: 두 칸의 글자를 유스케이스에 넘겨 가입과 로그인을 처리한다.
         string email = _emailInput.text;
         string password = _passwordInput.text;
+        AuthResult result = _loginOrRegister.Execute(email, password);
 
-        Account account = new Account(email, password);
-
-        // 가입 로직이 UI에 있어서 책임에 안 맞다고 생각한다면 use-case로 빼기
-        // 먼저 가입을 해본다. 처음 쓰는 이메일이면 여기서 가입과 로그인이 함께 끝난다.
-        AuthResult result = AccountManager.Instance.Register(account);
-        if (result.FailReason == AuthFailReason.EmailAlreadyExists)
+        // 2단계: 실패하면 이유를 안내 글에 보여 준다.
+        if (!result.IsSuccess)
         {
-            // 이미 가입된 이메일이면 같은 Account로 로그인한다.
-            result = AccountManager.Instance.Login(account);
+            _messageText.text = GetFailMessage(result.FailReason);
+            return;
         }
 
-        if (result.IsSuccess)
+        // 3단계: 성공하면 안내 글과 Console에 남긴다.
+        string message = $"로그인 성공! {AccountManager.Instance.Email}";
+        _messageText.text = message;
+        Debug.Log(message);
+    }
+
+    // 실패 이유를 한국어 안내 글로 바꾼다.
+    private static string GetFailMessage(AuthFailReason? reason)
+    {
+        switch (reason)
         {
-            Debug.Log("로그인 성공!");
+            case AuthFailReason.EmailAlreadyExists:
+                return "이미 가입된 이메일입니다.";
+            case AuthFailReason.AccountNotFound:
+                return "가입되지 않은 계정입니다.";
+            case AuthFailReason.WrongPassword:
+                return "비밀번호가 맞지 않습니다.";
+            default:
+                return "알 수 없는 이유로 실패했습니다.";
         }
     }
 }

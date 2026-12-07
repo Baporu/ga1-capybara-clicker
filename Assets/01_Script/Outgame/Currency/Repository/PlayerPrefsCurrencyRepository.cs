@@ -6,6 +6,15 @@ public class PlayerPrefsCurrencyRepository : ICurrencyRepository
 {
     private const string KeyPrefix = "Currency_";
 
+    // 저장 키 앞에 붙일 로그인한 계정의 이메일
+    private readonly string _email;
+
+
+    public PlayerPrefsCurrencyRepository(string email)
+    {
+        // 계정마다 따로 저장하도록 이메일을 들고 있는다
+        _email = email;
+    }
 
     public Currency Load(CurrencyType type)
     {
@@ -39,9 +48,9 @@ public class PlayerPrefsCurrencyRepository : ICurrencyRepository
         PlayerPrefs.SetString(key, value);
     }
 
-    // 재화 종류별 저장 키를 만드는 유일한 곳
-    private static string GetKey(CurrencyType type)
+    // 이메일과 재화 종류로 저장 키를 만드는 유일한 곳 (예: {이메일}_Currency_Gold)
+    private string GetKey(CurrencyType type)
     {
-        return KeyPrefix + type;
+        return _email + "_" + KeyPrefix + type;
     }
 }

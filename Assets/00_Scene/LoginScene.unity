@@ -431,6 +431,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2da0c512f12947e489f739169773d7ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TMP_InputField
+--- !u!1 &162179965 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 338362934053018903, guid: ac6e99c0c38964b13a8a7c5c675781c2, type: 3}
+  m_PrefabInstance: {fileID: 80597647}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &424112728
 GameObject:
   m_ObjectHideFlags: 0
@@ -622,6 +627,11 @@ Transform:
   - {fileID: 1168223793}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1002395912 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2369267365005390134, guid: ac6e99c0c38964b13a8a7c5c675781c2, type: 3}
+  m_PrefabInstance: {fileID: 80597647}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1168223792
 GameObject:
   m_ObjectHideFlags: 0
@@ -701,6 +711,17 @@ MonoBehaviour:
   m_FirstSelected: {fileID: 0}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
+--- !u!114 &1403407100 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8893447304025695150, guid: ac6e99c0c38964b13a8a7c5c675781c2, type: 3}
+  m_PrefabInstance: {fileID: 80597647}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!114 &1677561421 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2040743001750857726, guid: ac6e99c0c38964b13a8a7c5c675781c2, type: 3}
@@ -733,6 +754,21 @@ MonoBehaviour:
   _passwordInput: {fileID: 552992846}
   _messageText: {fileID: 616064023}
   _loginButton: {fileID: 1677561421}
+  _loginPanel: {fileID: 162179965}
+  _loadingPanel: {fileID: 1002395912}
+  _progressSlider: {fileID: 2035842930}
+  _progressText: {fileID: 1403407100}
+--- !u!114 &2035842930 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1964393160223976327, guid: ac6e99c0c38964b13a8a7c5c675781c2, type: 3}
+  m_PrefabInstance: {fileID: 80597647}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

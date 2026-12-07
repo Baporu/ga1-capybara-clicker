@@ -11,7 +11,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
     private readonly Dictionary<UpgradeType, Upgrade> _upgrades = new Dictionary<UpgradeType, Upgrade>();
 
     // 레벨이 오른 뒤의 Upgrade를 담아 호출되는 이벤트
-    public event Action<Upgrade> OnUpgradeChanged;
+    public event Action<IReadOnlyUpgrade> OnUpgradeChanged;
 
     // 레벨을 저장하고 불러오는 저장소
     private IUpgradeRepository _repository;
@@ -29,7 +29,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
         CreateUpgrades();
     }
 
-    public Upgrade Get(UpgradeType type)
+    public IReadOnlyUpgrade Get(UpgradeType type)
     {
         // 해당 종류의 Upgrade를 돌려준다.
         return _upgrades[type];

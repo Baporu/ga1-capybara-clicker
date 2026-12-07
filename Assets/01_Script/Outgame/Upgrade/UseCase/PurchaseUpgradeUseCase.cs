@@ -4,7 +4,7 @@ public class PurchaseUpgradeUseCase
     public bool CanExecute(UpgradeType type)
     {
         // 최대 레벨이면 살 수 없다.
-        Upgrade upgrade = UpgradeManager.Instance.Get(type);
+        IReadOnlyUpgrade upgrade = UpgradeManager.Instance.Get(type);
         if (upgrade.IsMaxLevel)
         {
             return false;

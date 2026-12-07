@@ -34,11 +34,11 @@ public class UI_UpgradeItem : MonoBehaviour
         _buyButton.onClick.AddListener(OnBuyButtonClicked);
 
         // 시작 시 현재 상태를 한 번 그린다.
-        Upgrade upgrade = UpgradeManager.Instance.Get(_type);
+        IReadOnlyUpgrade upgrade = UpgradeManager.Instance.Get(_type);
         Refresh(upgrade);
     }
 
-    private void OnUpgradeChanged(Upgrade upgrade)
+    private void OnUpgradeChanged(IReadOnlyUpgrade upgrade)
     {
         // 다른 종류의 변경이면 무시한다.
         if (upgrade.Type != _type)
@@ -53,11 +53,11 @@ public class UI_UpgradeItem : MonoBehaviour
     private void OnCurrencyChanged(Currency balance)
     {
         // 잔액이 바뀌면 살 수 있는지가 달라질 수 있으니 내 종류를 다시 그린다.
-        Upgrade upgrade = UpgradeManager.Instance.Get(_type);
+        IReadOnlyUpgrade upgrade = UpgradeManager.Instance.Get(_type);
         Refresh(upgrade);
     }
 
-    private void Refresh(Upgrade upgrade)
+    private void Refresh(IReadOnlyUpgrade upgrade)
     {
         // 0단계: 유스케이스가 살 수 있다고 할 때만 구매 버튼을 켠다.
         _buyButton.interactable = _purchaseUseCase.CanExecute(_type);

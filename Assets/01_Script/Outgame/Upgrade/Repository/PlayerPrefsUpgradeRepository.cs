@@ -5,6 +5,15 @@ public class PlayerPrefsUpgradeRepository : IUpgradeRepository
 {
     private const string KeyPrefix = "UpgradeLevel_";
 
+    // 저장 키 앞에 붙일 로그인한 계정의 이메일
+    private readonly string _email;
+
+
+    public PlayerPrefsUpgradeRepository(string email)
+    {
+        // 계정마다 따로 저장하도록 이메일을 들고 있는다
+        _email = email;
+    }
 
     public int LoadLevel(UpgradeType type)
     {
@@ -27,9 +36,9 @@ public class PlayerPrefsUpgradeRepository : IUpgradeRepository
         PlayerPrefs.SetInt(key, level);
     }
 
-    // 업그레이드 종류별 저장 키를 만드는 유일한 곳
-    private static string GetKey(UpgradeType type)
+    // 이메일과 업그레이드 종류로 저장 키를 만드는 유일한 곳 (예: {이메일}_UpgradeLevel_ClickPower)
+    private string GetKey(UpgradeType type)
     {
-        return KeyPrefix + type;
+        return _email + "_" + KeyPrefix + type;
     }
 }

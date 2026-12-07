@@ -62,6 +62,12 @@ public class PooledPrefabFactory<T> : IFactory<T> where T : Component
 
     private void OnDestroyInstance(T instance)
     {
+        // 씬 정리로 이미 파괴된 인스턴스면 건너뛴다. (플레이 종료 시 풀 Clear 대응)
+        if (instance == null)
+        {
+            return;
+        }
+
         // 풀이 넘치면 인스턴스를 제거한다.
         Object.Destroy(instance.gameObject);
     }

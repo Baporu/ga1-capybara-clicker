@@ -15,11 +15,20 @@ public class UI_UpgradeItem : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _costText;
     [SerializeField] private Button _buyButton;
 
+    // 구매 규칙을 맡는 유스케이스
+    private PurchaseUpgradeUseCase _purchaseUseCase;
+
 
     private void Start()
     {
+        // 구매 유스케이스를 만든다.
+        _purchaseUseCase = new PurchaseUpgradeUseCase();
+
         // 업그레이드 변경 이벤트를 구독한다.
         UpgradeManager.Instance.OnUpgradeChanged += OnUpgradeChanged;
+
+        // 재화 변경 이벤트를 구독한다. 골드가 모이면 버튼이 켜져야 한다.
+        CurrencyManager.Instance.OnCurrencyChanged += OnCurrencyChanged;
 
         // 구매 버튼 클릭에 핸들러를 연결한다.
         _buyButton.onClick.AddListener(OnBuyButtonClicked);
@@ -41,8 +50,18 @@ public class UI_UpgradeItem : MonoBehaviour
         Refresh(upgrade);
     }
 
+    private void OnCurrencyChanged(Currency balance)
+    {
+        // 잔액이 바뀌면 살 수 있는지가 달라질 수 있으니 내 종류를 다시 그린다.
+        Upgrade upgrade = UpgradeManager.Instance.Get(_type);
+        Refresh(upgrade);
+    }
+
     private void Refresh(Upgrade upgrade)
     {
+        // 0단계: 유스케이스가 살 수 있다고 할 때만 구매 버튼을 켠다.
+        _buyButton.interactable = _purchaseUseCase.CanExecute(_type);
+
         // 1단계: 레벨과 이름을 적는다.
         UpgradeSpec spec = upgrade.Spec;
         _levelText.text = $"Lv.{upgrade.Level}";
@@ -65,6 +84,7 @@ public class UI_UpgradeItem : MonoBehaviour
 
     private void OnBuyButtonClicked()
     {
-        // 구매는 다음에 연결한다.
+        // 구매를 유스케이스에 맡긴다. 성공하면 업그레이드·재화 이벤트로 다시 그려진다.
+        _purchaseUseCase.Execute(_type);
     }
 }

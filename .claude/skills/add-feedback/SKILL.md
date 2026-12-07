@@ -18,7 +18,7 @@ description: IFeedback을 구현하는 새 피드백(피격 연출) 컴포넌트
 ## 작업 순서
 
 1. **확인**: `Play`의 매개변수(`ClickInfo`의 `Damage`, `HitPosition`, `ClickType` 등)와 새 연출에 필요한 참조(Transform, SpriteRenderer, Camera, AudioSource 등)·조절값(세기, 시간, 색 등)을 정리한다.
-2. **멈춤 판단**: 연출을 구현하려면 `Capybara`, `FeedbackContainer`, `IFeedback`, `GameManager`나 기존 피드백을 바꿔야 하는 경우, 파일을 만들기 전에 멈추고 그 이유를 사용자에게 알린다. 사용자 승인 없이 진행하지 않는다. (예: `ClickInfo`에 없는 정보가 필요하거나, 컨테이너가 새 피드백을 모으지 못하는 경우)
+2. **멈춤 판단**: 연출을 구현하려면 `Capybara`, `FeedbackContainer`, `IFeedback`, `UpgradeManager`나 기존 피드백을 바꿔야 하는 경우, 파일을 만들기 전에 멈추고 그 이유를 사용자에게 알린다. 사용자 승인 없이 진행하지 않는다. (예: `ClickInfo`에 없는 정보가 필요하거나, 컨테이너가 새 피드백을 모으지 못하는 경우)
 3. **작성**: `Assets/01_Script/Ingame/Feedback/<이름>Feedback.cs` 하나만 만든다. 클래스 이름은 파일 이름과 같다.
 4. **검증**
    - `dotnet format Tools/Lint/Lint.csproj --verify-no-changes --severity warn`을 실행한다. 실패하면 `dotnet format Tools/Lint/Lint.csproj --severity warn`으로 고치고 다시 검사한다. 이름 규칙 위반은 직접 고친다. `--no-verify` 등으로 우회하지 않는다.
@@ -27,7 +27,7 @@ description: IFeedback을 구현하는 새 피드백(피격 연출) 컴포넌트
 ## 구현 규칙
 
 - `MonoBehaviour, IFeedback`을 구현한다. 클래스 위에 무엇을 하는 클래스인지 한국어 주석 한 줄, 메서드 안에는 단계마다 한 줄 주석을 단다.
-- `Play`는 **연출만** 한다. 골드나 게임 데이터를 바꾸지 않는다. 다른 피드백, `Capybara`, `GameManager`를 참조하지 않는다.
+- `Play`는 **연출만** 한다. 골드나 게임 데이터를 바꾸지 않는다. 다른 피드백, `Capybara`, `UpgradeManager`를 참조하지 않는다.
 - 조절값은 기본값을 둔 `[SerializeField] private _camelCase` 필드로 둔다(`[Header]`로 묶는다). public 필드는 쓰지 않는다.
 - 고정된 참조(`GetComponent` 등)는 `Awake`에서 한 번 찾아 필드에 저장한다. `Play`에서 매번 찾지 않는다. 원래 값(크기, 색, 위치 등)도 `Awake`에서 저장한다.
 - 같은 대상에 Tween을 다시 시작하면 이전 Tween을 `DOKill()`로 끊고, 저장해둔 기준값으로 되돌린 뒤 시작한다. (기존 `ScaleFeedback`, `FlashFeedback` 방식)

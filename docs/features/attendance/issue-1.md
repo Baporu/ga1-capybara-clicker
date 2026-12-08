@@ -71,7 +71,7 @@
 | --- | --- | --- |
 | `UI_AttendanceButton` | `Button _button`, `UI_AttendancePopup _popup` | `private void Awake()`(onClick 연결), `private void OnClick()`(창 `SetActive(true)`) |
 | `UI_AttendancePopup` | `UI_AttendanceSlot[] _slots`(7), `Button _closeButton`, `Button _claimButton`, `GameObject _messageText` | `private void OnEnable()`(다시 그리기), `private void Refresh()`, `private void Close()` |
-| `UI_AttendanceSlot` | `TMP_Text _dayText`, `TMP_Text _amountText`, `Image _coinImage`, `GameObject _check`, `GameObject _highlight`, `Sprite _goldSprite`, `Sprite _gemSprite` | `public void Set(int day, Currency reward, bool isChecked, bool isHighlighted)` |
+| `UI_AttendanceSlot` | `TMP_Text _dayText`(프리팹의 `Day`가 `Amount`에 Linked라서 `"N일차\n+수량"` 두 줄을 쓴다, 2026-12-08 변경), `Image _coinImage`, `GameObject _check`, `GameObject _highlight`, `Sprite _goldSprite`, `Sprite _gemSprite` | `public void Set(int day, Currency reward, bool isChecked, bool isHighlighted)` |
 
 ### 정한 결정
 
@@ -138,12 +138,12 @@
 
 ## 4. Play로 확인
 
-- [ ] Given 게임 씬에 들어왔을 때, When 아무것도 누르지 않으면, Then 출석 창은 닫혀 있다.
-- [ ] Given 게임 씬에서, When HUD의 출석 버튼을 누르면, Then 출석 창이 열린다.
-- [ ] Given 출석 창이 열렸을 때, When 칸들을 보면, Then 7칸 모두 `Day`에 `N일차`가 적혀 있다.
-- [ ] Given 출석 창이 열렸을 때, When 칸들을 보면, Then `Amount`에 `+수량`(`ToFormattedString()`)이 적혀 있고, `Coin`이 보상 종류에 맞는 골드 또는 젬 아이콘이다. `Slot7`도 다른 칸과 같다.
-- [ ] Given 출석 창이 열렸을 때, When 칸들을 보면, Then 모든 칸의 `Check`가 꺼져 있고 1일차만 `Highlight`가 켜져 있다. 프리팹의 샘플 상태(`Slot1` 체크, `Slot2` 강조)는 남아 있지 않다.
-- [ ] Given 출석 창이 열렸을 때, When 수령 버튼을 보면, Then 회색(비활성)이고 `MessageText`는 숨겨져 있다.
-- [ ] Given 출석 창이 열렸을 때, When 닫기 버튼을 누르면, Then 창이 닫히고, 출석 버튼으로 다시 열 수 있다.
-- [ ] Given 보상 표 에셋의 2일차 수량을 바꿨을 때, When 창을 열면, Then 바꾼 수량이 보인다.
-- [ ] Given `AttendanceManager`에 보상 표가 연결되지 않았을 때, When Play를 시작하면, Then 보상 표가 연결되지 않았다는 예외가 Console에 난다.
+- [x] Given 게임 씬에 들어왔을 때, When 아무것도 누르지 않으면, Then 출석 창은 닫혀 있다.
+- [x] Given 게임 씬에서, When HUD의 출석 버튼을 누르면, Then 출석 창이 열린다.
+- [x] Given 출석 창이 열렸을 때, When 칸들을 보면, Then 7칸 모두 `Day`에 `N일차`가 적혀 있다.
+- [x] Given 출석 창이 열렸을 때, When 칸들을 보면, Then `Amount`에 `+수량`(`ToFormattedString()`)이 적혀 있고, `Coin`이 보상 종류에 맞는 골드 또는 젬 아이콘이다. `Slot7`도 다른 칸과 같다.
+- [x] Given 출석 창이 열렸을 때, When 칸들을 보면, Then 모든 칸의 `Check`가 꺼져 있고 1일차만 `Highlight`가 켜져 있다. 프리팹의 샘플 상태(`Slot1` 체크, `Slot2` 강조)는 남아 있지 않다.
+- [x] Given 출석 창이 열렸을 때, When 수령 버튼을 보면, Then 회색(비활성)이고 `MessageText`는 숨겨져 있다.
+- [x] Given 출석 창이 열렸을 때, When 닫기 버튼을 누르면, Then 창이 닫히고, 출석 버튼으로 다시 열 수 있다.
+- [x] Given 보상 표 에셋의 2일차 수량을 바꿨을 때, When 창을 열면, Then 바꾼 수량이 보인다.
+- [x] Given `AttendanceManager`에 보상 표가 연결되지 않았을 때, When Play를 시작하면, Then 보상 표가 연결되지 않았다는 예외가 Console에 난다.

@@ -19,6 +19,9 @@ public class Attendance : IReadOnlyAttendance
     // 마지막 수령일. null이면 수령 기록이 없다
     private DateTime? _lastClaimDate;
 
+    // 저장된 마지막 수령일을 날짜로 읽지 못했는지 여부. true이면 수령할 수 없다
+    private readonly bool _isLastClaimDateCorrupted;
+
     // 지금 바퀴에서 받은 칸 수
     public int ClaimedCount => _claimedCount;
 
@@ -26,13 +29,26 @@ public class Attendance : IReadOnlyAttendance
     public DateTime? LastClaimDate => _lastClaimDate;
 
 
+    // 보상 표만으로 처음 상태(받은 칸 수 0, 수령 기록 없음)의 출석을 만든다
     public Attendance(IReadOnlyList<AttendanceReward> rewards)
+        : this(rewards, 0, null, false)
+    {
+    }
+
+    // 저장된 받은 칸 수, 마지막 수령일, 날짜 손상 여부로 출석을 만든다
+    public Attendance(IReadOnlyList<AttendanceReward> rewards, int claimedCount, DateTime? lastClaimDate, bool isLastClaimDateCorrupted)
     {
         // 1단계: 보상 표가 규칙에 맞는지 확인한다
         ValidateRewards(rewards);
 
-        // 2단계: 검증을 통과한 보상 표를 저장한다
+        // 2단계: 받은 칸 수가 0부터 한 바퀴의 칸 수 사이인지 확인한다 (범위 보정은 저장소가 먼저 한다)
+        ValidateClaimedCount(claimedCount);
+
+        // 3단계: 검증을 통과한 보상 표와 저장된 상태를 들고 있는다
         _rewards = rewards;
+        _claimedCount = claimedCount;
+        _lastClaimDate = lastClaimDate;
+        _isLastClaimDateCorrupted = isLastClaimDateCorrupted;
     }
 
     // day일차(1~7)의 보상을 재화로 돌려준다
@@ -51,16 +67,22 @@ public class Attendance : IReadOnlyAttendance
     // today에 수령할 수 있는지 돌려준다
     public bool CanClaim(DateTime today)
     {
-        // 1단계: 수령 기록이 없으면 받을 수 있다
+        // 1단계: 마지막 수령일이 손상되었으면 어떤 날짜든 받을 수 없다 (lastClaimDate는 보지 않는다)
+        if (_isLastClaimDateCorrupted)
+        {
+            return false;
+        }
+
+        // 2단계: 수령 기록이 없으면 받을 수 있다
         if (_lastClaimDate == null)
         {
             return true;
         }
 
-        // 2단계: 시각을 버리고 달력 날짜만 남긴다
+        // 3단계: 시각을 버리고 달력 날짜만 남긴다
         DateTime todayDate = today.Date;
 
-        // 3단계: 마지막 수령일보다 뒤의 날짜일 때만 받을 수 있다 (같은 날, 과거 날짜는 막는다)
+        // 4단계: 마지막 수령일보다 뒤의 날짜일 때만 받을 수 있다 (같은 날, 과거 날짜는 막는다)
         return todayDate > _lastClaimDate.Value;
     }
 
@@ -108,6 +130,16 @@ public class Attendance : IReadOnlyAttendance
         if (day < 1 || day > DayCount)
         {
             throw new ArgumentOutOfRangeException(nameof(day), $"일차는 1부터 {DayCount}까지여야 합니다. 현재 값: {day}");
+        }
+    }
+
+    // claimedCount가 0부터 한 바퀴의 칸 수 사이가 아니면 ArgumentOutOfRangeException을 던진다
+    private static void ValidateClaimedCount(int claimedCount)
+    {
+        // 1단계: 범위 밖의 받은 칸 수를 막는다
+        if (claimedCount < 0 || claimedCount > DayCount)
+        {
+            throw new ArgumentOutOfRangeException(nameof(claimedCount), $"받은 칸 수는 0부터 {DayCount}까지여야 합니다. 현재 값: {claimedCount}");
         }
     }
 

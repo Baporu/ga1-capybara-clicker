@@ -146,13 +146,13 @@
 
 ## 4. Play로 확인
 
-- [ ] Given 1일차를 받았을 때, When Play를 멈췄다가 다시 시작해 같은 계정으로 들어오면, Then 1일차 체크, 2일차 강조, 회색 버튼이 그대로다.
-- [ ] Given 계정 A로 1일차를 받았을 때, When 계정 B로 로그인하면, Then 계정 B는 처음 상태(체크 없음, 1일차 강조, 활성 버튼)다.
-- [ ] Given 수령한 뒤, When PlayerPrefs를 보면, Then `{이메일}_Attendance_ClaimedCount`와 `{이메일}_Attendance_LastClaimDate`(`yyyy-MM-dd`)가 저장되어 있다.
-- [ ] Given 저장된 마지막 수령일을 어제 날짜로 바꿨을 때, When Play를 시작해 창을 열면, Then 다음 칸을 받을 수 있다.
-- [ ] Given 저장된 마지막 수령일을 날짜가 아닌 글자로 바꿨을 때, When Play를 시작하면, Then Console에 경고가 나고, 창의 수령 버튼이 회색이고, 받은 칸 체크는 그대로 보인다.
-- [ ] Given 저장된 받은 칸 수를 -3이나 20으로 바꿨을 때, When Play를 시작하면, Then 각각 0과 7로 보정되어 오류 없이 창이 그려진다.
-- [ ] Given 로그인하지 않은 상태로 GameScene에서 Play를 시작했을 때, When 매니저가 깨어나면, Then 경고와 함께 LoginScene이 열린다.
+- [x] Given 1일차를 받았을 때, When Play를 멈췄다가 다시 시작해 같은 계정으로 들어오면, Then 1일차 체크, 2일차 강조, 회색 버튼이 그대로다.
+- [x] Given 계정 A로 1일차를 받았을 때, When 계정 B로 로그인하면, Then 계정 B는 처음 상태(체크 없음, 1일차 강조, 활성 버튼)다.
+- [x] Given 수령한 뒤, When PlayerPrefs를 보면, Then `{이메일}_Attendance_ClaimedCount`와 `{이메일}_Attendance_LastClaimDate`(`yyyy-MM-dd`)가 저장되어 있다.
+- [x] Given 저장된 마지막 수령일을 어제 날짜로 바꿨을 때, When Play를 시작해 창을 열면, Then 다음 칸을 받을 수 있다.
+- [x] Given 저장된 마지막 수령일을 날짜가 아닌 글자로 바꿨을 때, When Play를 시작하면, Then Console에 경고가 나고, 창의 수령 버튼이 회색이고, 받은 칸 체크는 그대로 보인다.
+- [x] Given 저장된 받은 칸 수를 -3이나 20으로 바꿨을 때, When Play를 시작하면, Then 각각 0과 7로 보정되어 오류 없이 창이 그려진다.
+- [x] Given 로그인하지 않은 상태로 GameScene에서 Play를 시작했을 때, When 매니저가 깨어나면, Then 경고와 함께 LoginScene이 열린다.
 
 ## 자율 루프 STOP
 

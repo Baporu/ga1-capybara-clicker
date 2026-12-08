@@ -96,11 +96,17 @@ public class Attendance : IReadOnlyAttendance
             return false;
         }
 
-        // 2단계: 이번에 받을 칸(받은 칸 수 + 1일차)의 보상을 담는다
+        // 2단계: 7칸을 모두 받았으면 새 바퀴로 보고 받은 칸 수를 0부터 다시 센다
+        if (_claimedCount == DayCount)
+        {
+            _claimedCount = 0;
+        }
+
+        // 3단계: 이번에 받을 칸(받은 칸 수 + 1일차)의 보상을 담는다
         int day = _claimedCount + 1;
         reward = GetReward(day);
 
-        // 3단계: 받은 칸 수를 늘리고 마지막 수령일을 오늘의 날짜로 바꾼다
+        // 4단계: 받은 칸 수를 늘리고 마지막 수령일을 오늘의 날짜로 바꾼다
         _claimedCount = day;
         _lastClaimDate = today.Date;
         return true;
@@ -112,15 +118,46 @@ public class Attendance : IReadOnlyAttendance
         // 1단계: day가 1일차부터 한 바퀴의 칸 수 사이인지 확인한다
         ValidateDay(day);
 
-        // 2단계: 받은 칸 수 안의 일차이면 받은 칸이다
+        // 2단계: 새 바퀴로 보는 날이면 받은 칸이 없다
+        if (IsNewRound(today))
+        {
+            return false;
+        }
+
+        // 3단계: 받은 칸 수 안의 일차이면 받은 칸이다
         return day <= _claimedCount;
     }
 
     // today 기준으로 강조할 칸(이번에 받을 칸)을 돌려준다
     public int? GetHighlightedDay(DateTime today)
     {
-        // 1단계: 다음에 받을 칸(받은 칸 수 + 1일차)을 강조한다
+        // 1단계: 새 바퀴로 보는 날이면 새 바퀴의 1일차를 강조한다
+        if (IsNewRound(today))
+        {
+            return 1;
+        }
+
+        // 2단계: 7칸을 모두 받았는데 새 바퀴가 아니면 강조할 칸이 없다 (7일차를 받은 날, 과거 날짜, 날짜 손상)
+        if (_claimedCount == DayCount)
+        {
+            return null;
+        }
+
+        // 3단계: 다음에 받을 칸(받은 칸 수 + 1일차)을 강조한다
         return _claimedCount + 1;
+    }
+
+    // 7칸을 모두 받았고 today에 수령할 수 있어 새 바퀴로 보는지 돌려준다
+    private bool IsNewRound(DateTime today)
+    {
+        // 1단계: 7칸을 모두 받지 않았으면 새 바퀴가 아니다
+        if (_claimedCount != DayCount)
+        {
+            return false;
+        }
+
+        // 2단계: 오늘 수령할 수 있을 때만 새 바퀴로 본다
+        return CanClaim(today);
     }
 
     // day가 1일차부터 한 바퀴의 칸 수 사이가 아니면 ArgumentOutOfRangeException을 던진다

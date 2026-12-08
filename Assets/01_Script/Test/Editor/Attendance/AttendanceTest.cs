@@ -234,6 +234,30 @@ public class AttendanceTest
         Assert.DoesNotThrow(() => new Attendance(rewards));
     }
 
+    [Test]
+    public void 배열로_만든_보상_표에서_day가_0이면_ArgumentOutOfRangeException을_던진다()
+    {
+        // 준비: List가 아닌 배열로 기본 보상 표를 만들어 출석을 만든다.
+        List<AttendanceReward> list = CreateDefaultRewards();
+        AttendanceReward[] rewards = list.ToArray();
+        Attendance attendance = new Attendance(rewards);
+
+        // 실행과 확인: 0일차를 조회하면 예외가 나야 한다.
+        Assert.Throws<ArgumentOutOfRangeException>(() => attendance.GetReward(0));
+    }
+
+    [Test]
+    public void 배열로_만든_보상_표에서_day가_8이면_ArgumentOutOfRangeException을_던진다()
+    {
+        // 준비: List가 아닌 배열로 기본 보상 표를 만들어 출석을 만든다.
+        List<AttendanceReward> list = CreateDefaultRewards();
+        AttendanceReward[] rewards = list.ToArray();
+        Attendance attendance = new Attendance(rewards);
+
+        // 실행과 확인: 8일차를 조회하면 예외가 나야 한다.
+        Assert.Throws<ArgumentOutOfRangeException>(() => attendance.GetReward(8));
+    }
+
     // ---------- 예외 ----------
 
     [Test]
@@ -274,6 +298,19 @@ public class AttendanceTest
     {
         // 준비: 3일차 수량이 양의 무한대인 보상 표를 만든다.
         List<AttendanceReward> rewards = CreateRewardsWithDay3(CurrencyType.Gold, double.PositiveInfinity);
+
+        // 실행: 만들 때 난 예외를 받는다.
+        ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(() => new Attendance(rewards));
+
+        // 확인: 메시지에 3일차가 적혀 있어야 한다.
+        Assert.That(exception.Message, Does.Contain("3일차"));
+    }
+
+    [Test]
+    public void 생성자_3일차_수량이_음의_무한대면_메시지에_3일차가_적힌_ArgumentOutOfRangeException을_던진다()
+    {
+        // 준비: 3일차 수량이 음의 무한대인 보상 표를 만든다.
+        List<AttendanceReward> rewards = CreateRewardsWithDay3(CurrencyType.Gold, double.NegativeInfinity);
 
         // 실행: 만들 때 난 예외를 받는다.
         ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(() => new Attendance(rewards));

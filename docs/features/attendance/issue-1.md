@@ -1,7 +1,7 @@
 # 이슈 1. 출석 창 열고 7일 보상 보기
 
 - 기준 문서: [issues.md](issues.md#이슈-1-출석-창-열고-7일-보상-보기), [prd.md](prd.md)
-- 승인: 시그니처 2026-12-08, 시나리오 2026-12-08
+- 승인: 시그니처 2026-12-08, 시나리오 2026-12-08 (ac-verifier 검증 후 3개 추가 2026-12-08, 테스트 전)
 
 ## 1. 시그니처
 
@@ -103,6 +103,8 @@
 - [x] [경계] Attendance 생성자 — 줄 수가 8이면 ArgumentException을 던진다
 - [x] [경계] Attendance 생성자 — 3일차 수량이 0이면 메시지에 3일차가 적힌 ArgumentOutOfRangeException을 던진다
 - [x] [경계] Attendance 생성자 — 3일차 수량이 1이면 예외 없이 만들어진다
+- [x] [경계] Attendance.GetReward — 배열로 만든 보상 표에서 day가 0이면 ArgumentOutOfRangeException을 던진다
+- [x] [경계] Attendance.GetReward — 배열로 만든 보상 표에서 day가 8이면 ArgumentOutOfRangeException을 던진다
 
 ### 예외
 
@@ -110,6 +112,7 @@
 - [x] [예외] Attendance 생성자 — 3일차 수량이 -1이면 메시지에 3일차가 적힌 ArgumentOutOfRangeException을 던진다
 - [x] [예외] Attendance 생성자 — 3일차 수량이 NaN이면 메시지에 3일차가 적힌 ArgumentOutOfRangeException을 던진다
 - [x] [예외] Attendance 생성자 — 3일차 수량이 양의 무한대면 메시지에 3일차가 적힌 ArgumentOutOfRangeException을 던진다
+- [x] [예외] Attendance 생성자 — 3일차 수량이 음의 무한대면 메시지에 3일차가 적힌 ArgumentOutOfRangeException을 던진다
 - [x] [예외] Attendance 생성자 — 3일차 줄이 null이면 메시지에 3일차가 적힌 ArgumentException을 던진다
 - [x] [예외] Attendance 생성자 — 3일차 재화 종류가 CurrencyType.Count면 메시지에 3일차가 적힌 ArgumentOutOfRangeException을 던진다
 - [x] [예외] Attendance 생성자 — 3일차 재화 종류가 정의되지 않은 값(99)이면 메시지에 3일차가 적힌 ArgumentOutOfRangeException을 던진다
@@ -122,7 +125,7 @@
 | Given 기본 값 보상 표로 만든 `Attendance`가 있을 때, When 1일차와 7일차 보상을 조회하면, Then 각각 젬 10과 젬 100이다. | [경계] GetReward — 1일차면 젬 10 / [경계] GetReward — 7일차면 젬 100 |
 | Given 기본 값 보상 표로 만든 `Attendance`가 있을 때, When 2일차 보상을 조회하면, Then 골드 500이다. | [정상] GetReward — 2일차면 골드 500 |
 | Given 줄 수가 6이나 8인 보상 표가 있을 때, When `Attendance`를 만들면, Then 예외가 난다. | [경계] 생성자 — 줄 수 6 / [경계] 생성자 — 줄 수 8 |
-| Given 수량이 0, 음수, NaN, 무한대인 줄이 있는 보상 표가 있을 때, When `Attendance`를 만들면, Then 예외가 나고 메시지에 몇 일차가 잘못됐는지 적혀 있다. | [경계] 수량 0 / [예외] 수량 -1 / [예외] 수량 NaN / [예외] 수량 양의 무한대 |
+| Given 수량이 0, 음수, NaN, 무한대인 줄이 있는 보상 표가 있을 때, When `Attendance`를 만들면, Then 예외가 나고 메시지에 몇 일차가 잘못됐는지 적혀 있다. | [경계] 수량 0 / [예외] 수량 -1 / [예외] 수량 NaN / [예외] 수량 양의 무한대 / [예외] 수량 음의 무한대 |
 | Given 보상 표가 null일 때, When `Attendance`를 만들면, Then 예외가 난다. | [예외] 생성자 — rewards가 null |
 
 모든 EditMode 완료 조건에 시나리오가 있다.
@@ -131,6 +134,7 @@
 
 - [정상] GetReward — 1~7일차가 표의 같은 순서 줄과 같다
 - [경계] GetReward — day 0, day 8
+- [경계] GetReward — 배열로 만든 보상 표에서 day 0, day 8 (2026-12-08 ac-verifier 검증으로 추가. List로만 만들면 범위 검사가 없어도 List 인덱서 예외로 통과해서, 배열로 빈 곳을 드러낸다)
 - [경계] 생성자 — 3일차 수량 1이면 예외 없음
 - [예외] 생성자 — 3일차 줄 null, 재화 종류 `Count`, 정의되지 않은 재화 종류
 

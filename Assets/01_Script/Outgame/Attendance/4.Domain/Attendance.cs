@@ -62,10 +62,16 @@ public class Attendance : IReadOnlyAttendance
     // day일차(1~7)의 보상을 재화로 돌려준다
     public Currency GetReward(int day)
     {
-        // 1단계: day일차의 줄을 찾는다 (목록은 0부터 센다)
+        // 1단계: day가 1일차부터 한 바퀴의 칸 수 사이인지 확인한다
+        if (day < 1 || day > DayCount)
+        {
+            throw new ArgumentOutOfRangeException(nameof(day), $"일차는 1부터 {DayCount}까지여야 합니다. 현재 값: {day}");
+        }
+
+        // 2단계: day일차의 줄을 찾는다 (목록은 0부터 센다)
         AttendanceReward reward = _rewards[day - 1];
 
-        // 2단계: 줄을 재화로 바꿔 돌려준다
+        // 3단계: 줄을 재화로 바꿔 돌려준다
         return new Currency(reward.Type, reward.Amount);
     }
 }

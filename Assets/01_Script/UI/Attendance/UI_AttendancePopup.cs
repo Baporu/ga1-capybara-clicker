@@ -1,22 +1,29 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// 출석 창을 그리는 UI 클래스. 켜질 때마다 7칸을 다시 그리고 닫기 버튼으로 꺼진다.
+// 출석 창을 그리는 UI 클래스. 켜질 때와 출석 상태가 바뀔 때 7칸을 다시 그리고, 수령·닫기 버튼을 받는다.
 public class UI_AttendancePopup : MonoBehaviour
 {
-    // 이슈 1에서 강조하는 칸. 칸 표시 계산은 이슈 2에서 Attendance로 옮긴다
-    private const int HighlightedDay = 1;
-
     [SerializeField] private UI_AttendanceSlot[] _slots;
     [SerializeField] private Button _closeButton;
     [SerializeField] private Button _claimButton;
     [SerializeField] private GameObject _messageText;
 
+    // 출석 수령 순서를 맡는 유스케이스
+    private ClaimAttendanceUseCase _claimUseCase;
+
 
     private void Awake()
     {
-        // 닫기 버튼에 창 닫기를 연결한다.
+        // 수령 유스케이스를 만든다.
+        _claimUseCase = new ClaimAttendanceUseCase();
+
+        // 닫기 버튼에 창 닫기를, 수령 버튼에 수령을 연결한다.
         _closeButton.onClick.AddListener(Close);
+        _claimButton.onClick.AddListener(OnClaimButtonClicked);
+
+        // 출석 상태가 바뀌면 다시 그리도록 구독한다.
+        AttendanceManager.Instance.OnAttendanceChanged += OnAttendanceChanged;
     }
 
     private void OnEnable()
@@ -25,24 +32,48 @@ public class UI_AttendancePopup : MonoBehaviour
         Refresh();
     }
 
+    private void OnDestroy()
+    {
+        // 매니저가 이미 사라졌을 수 있으니 확인 후 구독을 해제한다.
+        if (AttendanceManager.Instance != null)
+        {
+            AttendanceManager.Instance.OnAttendanceChanged -= OnAttendanceChanged;
+        }
+    }
+
+    private void OnAttendanceChanged(IReadOnlyAttendance attendance)
+    {
+        // 출석 상태가 바뀌었으니 다시 그린다.
+        Refresh();
+    }
+
     private void Refresh()
     {
-        // 1단계: 출석 상태를 읽는다.
-        IReadOnlyAttendance attendance = AttendanceManager.Instance.Get();
+        // 1단계: 출석 상태와 강조할 칸을 읽는다.
+        AttendanceManager manager = AttendanceManager.Instance;
+        IReadOnlyAttendance attendance = manager.Get();
+        int? highlightedDay = manager.GetHighlightedDay();
 
-        // 2단계: 칸마다 일차와 보상을 그린다. 이슈 1에서는 체크를 모두 끄고 1일차만 강조한다.
+        // 2단계: 칸마다 일차, 보상, 받은 칸 체크, 강조를 그린다.
         for (int i = 0; i < _slots.Length; i++)
         {
             int day = i + 1;
             Currency reward = attendance.GetReward(day);
-            bool isChecked = false;
-            bool isHighlighted = day == HighlightedDay;
+            bool isChecked = manager.IsDayClaimed(day);
+            bool isHighlighted = day == highlightedDay;
             _slots[i].Set(day, reward, isChecked, isHighlighted);
         }
 
-        // 3단계: 아직 수령할 수 없으므로 수령 버튼을 끄고 안내 문구를 숨긴다.
-        _claimButton.interactable = false;
-        _messageText.SetActive(false);
+        // 3단계: 오늘 수령할 수 있을 때만 수령 버튼을 켜고 안내 문구를 보인다.
+        bool canClaim = _claimUseCase.CanExecute();
+        _claimButton.interactable = canClaim;
+        _messageText.SetActive(canClaim);
+    }
+
+    private void OnClaimButtonClicked()
+    {
+        // 수령을 유스케이스에 맡긴다. 성공하면 출석·재화 이벤트로 다시 그려진다.
+        _claimUseCase.Execute();
     }
 
     private void Close()

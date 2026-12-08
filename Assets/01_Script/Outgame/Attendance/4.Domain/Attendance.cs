@@ -16,8 +16,14 @@ public class Attendance : IReadOnlyAttendance
     // 받은 칸 수. 0에서 시작한다
     private int _claimedCount;
 
+    // 마지막 수령일. null이면 수령 기록이 없다
+    private DateTime? _lastClaimDate;
+
     // 지금 바퀴에서 받은 칸 수
     public int ClaimedCount => _claimedCount;
+
+    // 마지막 수령일. null이면 수령 기록이 없다
+    public DateTime? LastClaimDate => _lastClaimDate;
 
 
     public Attendance(IReadOnlyList<AttendanceReward> rewards)
@@ -33,16 +39,76 @@ public class Attendance : IReadOnlyAttendance
     public Currency GetReward(int day)
     {
         // 1단계: day가 1일차부터 한 바퀴의 칸 수 사이인지 확인한다
-        if (day < 1 || day > DayCount)
-        {
-            throw new ArgumentOutOfRangeException(nameof(day), $"일차는 1부터 {DayCount}까지여야 합니다. 현재 값: {day}");
-        }
+        ValidateDay(day);
 
         // 2단계: day일차의 줄을 찾는다 (목록은 0부터 센다)
         AttendanceReward reward = _rewards[day - 1];
 
         // 3단계: 줄을 재화로 바꿔 돌려준다
         return new Currency(reward.Type, reward.Amount);
+    }
+
+    // today에 수령할 수 있는지 돌려준다
+    public bool CanClaim(DateTime today)
+    {
+        // 1단계: 수령 기록이 없으면 받을 수 있다
+        if (_lastClaimDate == null)
+        {
+            return true;
+        }
+
+        // 2단계: 시각을 버리고 달력 날짜만 남긴다
+        DateTime todayDate = today.Date;
+
+        // 3단계: 마지막 수령일보다 뒤의 날짜일 때만 받을 수 있다 (같은 날, 과거 날짜는 막는다)
+        return todayDate > _lastClaimDate.Value;
+    }
+
+    // today에 수령할 수 있으면 이번 칸의 보상을 reward에 담고 받은 칸 수와 마지막 수령일을 바꾼다
+    public bool TryClaim(DateTime today, out Currency reward)
+    {
+        // 1단계: 수령할 수 없으면 아무것도 바꾸지 않고 실패한다
+        if (!CanClaim(today))
+        {
+            reward = default;
+            return false;
+        }
+
+        // 2단계: 이번에 받을 칸(받은 칸 수 + 1일차)의 보상을 담는다
+        int day = _claimedCount + 1;
+        reward = GetReward(day);
+
+        // 3단계: 받은 칸 수를 늘리고 마지막 수령일을 오늘의 날짜로 바꾼다
+        _claimedCount = day;
+        _lastClaimDate = today.Date;
+        return true;
+    }
+
+    // today 기준으로 day일차(1~7)가 받은 칸인지 돌려준다
+    public bool IsDayClaimed(int day, DateTime today)
+    {
+        // 1단계: day가 1일차부터 한 바퀴의 칸 수 사이인지 확인한다
+        ValidateDay(day);
+
+        // 2단계: 받은 칸 수 안의 일차이면 받은 칸이다
+        return day <= _claimedCount;
+    }
+
+    // today 기준으로 강조할 칸(이번에 받을 칸)을 돌려준다
+    public int? GetHighlightedDay(DateTime today)
+    {
+        // 1단계: 다음에 받을 칸(받은 칸 수 + 1일차)을 강조한다
+        return _claimedCount + 1;
+    }
+
+    // day가 1일차부터 한 바퀴의 칸 수 사이가 아니면 ArgumentOutOfRangeException을 던진다
+    private static void ValidateDay(int day)
+    {
+        // 1단계: 범위 밖의 일차를 막는다
+        if (day < 1 || day > DayCount)
+        {
+            throw new ArgumentOutOfRangeException(nameof(day), $"일차는 1부터 {DayCount}까지여야 합니다. 현재 값: {day}");
+        }
     }
 
     // 보상 표가 한 바퀴의 칸 수만큼 있고 줄마다 값이 맞는지 확인한다

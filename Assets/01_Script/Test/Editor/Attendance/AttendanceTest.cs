@@ -77,6 +77,31 @@ public class AttendanceTest
         return rewards;
     }
 
+    // 기본 보상 표로 받은 칸 수 0, 마지막 수령일 없음의 출석을 새로 만든다.
+    private static Attendance CreateNewAttendance()
+    {
+        // 1단계: 기본 보상 표를 만든다.
+        List<AttendanceReward> rewards = CreateDefaultRewards();
+
+        // 2단계: 보상 표로 출석을 만들어 돌려준다.
+        return new Attendance(rewards);
+    }
+
+    // 새로 만든 출석에 claimDates를 앞 날짜부터 차례로 TryClaim해 출발 상태를 만든다.
+    private static Attendance CreateClaimedAttendance(params DateTime[] claimDates)
+    {
+        // 1단계: 새로 만든 출석에서 시작한다.
+        Attendance attendance = CreateNewAttendance();
+
+        // 2단계: 날짜마다 한 번씩 수령한다.
+        foreach (DateTime claimDate in claimDates)
+        {
+            attendance.TryClaim(claimDate, out Currency _);
+        }
+
+        return attendance;
+    }
+
     // ---------- 정상 ----------
 
     [Test]
@@ -358,5 +383,545 @@ public class AttendanceTest
 
         // 확인: 메시지에 3일차가 적혀 있어야 한다.
         Assert.That(exception.Message, Does.Contain("3일차"));
+    }
+
+    // ---------- 이슈 2 정상 ----------
+
+    [Test]
+    public void 새로_만든_출석이면_null이다()
+    {
+        // 준비: 새로 만든 출석을 준비한다.
+        Attendance attendance = CreateNewAttendance();
+
+        // 실행: 마지막 수령일을 읽는다.
+        DateTime? lastClaimDate = attendance.LastClaimDate;
+
+        // 확인: null이어야 한다.
+        Assert.That(lastClaimDate, Is.Null);
+    }
+
+    [Test]
+    public void 새로_만든_출석에_2026_12_08로_물으면_true다()
+    {
+        // 준비: 새로 만든 출석과 12월 8일을 준비한다.
+        Attendance attendance = CreateNewAttendance();
+        DateTime today = new DateTime(2026, 12, 8);
+
+        // 실행: 수령할 수 있는지 묻는다.
+        bool canClaim = attendance.CanClaim(today);
+
+        // 확인: true여야 한다.
+        Assert.That(canClaim, Is.True);
+    }
+
+    [Test]
+    public void 새로_만든_출석에_2026_12_08로_하면_true를_돌려준다()
+    {
+        // 준비: 새로 만든 출석과 12월 8일을 준비한다.
+        Attendance attendance = CreateNewAttendance();
+        DateTime today = new DateTime(2026, 12, 8);
+
+        // 실행: 수령한다.
+        bool claimed = attendance.TryClaim(today, out Currency _);
+
+        // 확인: true여야 한다.
+        Assert.That(claimed, Is.True);
+    }
+
+    [Test]
+    public void 새로_만든_출석에_2026_12_08로_하면_보상은_젬_10이다()
+    {
+        // 준비: 새로 만든 출석과 12월 8일을 준비한다.
+        Attendance attendance = CreateNewAttendance();
+        DateTime today = new DateTime(2026, 12, 8);
+
+        // 실행: 수령한다.
+        attendance.TryClaim(today, out Currency reward);
+
+        // 확인: 보상은 젬 10이어야 한다.
+        Currency expected = new Currency(CurrencyType.Gem, 10);
+        Assert.That(reward, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void 새로_만든_출석에_2026_12_08로_하면_ClaimedCount는_1이다()
+    {
+        // 준비: 새로 만든 출석과 12월 8일을 준비한다.
+        Attendance attendance = CreateNewAttendance();
+        DateTime today = new DateTime(2026, 12, 8);
+
+        // 실행: 수령한다.
+        attendance.TryClaim(today, out Currency _);
+
+        // 확인: 받은 칸 수는 1이어야 한다.
+        Assert.That(attendance.ClaimedCount, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void 새로_만든_출석에_2026_12_08로_하면_LastClaimDate는_2026_12_08이다()
+    {
+        // 준비: 새로 만든 출석과 12월 8일을 준비한다.
+        Attendance attendance = CreateNewAttendance();
+        DateTime today = new DateTime(2026, 12, 8);
+
+        // 실행: 수령한다.
+        attendance.TryClaim(today, out Currency _);
+
+        // 확인: 마지막 수령일은 12월 8일이어야 한다.
+        DateTime expected = new DateTime(2026, 12, 8);
+        Assert.That(attendance.LastClaimDate, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void TryClaim_2026_12_08에_받은_뒤_2026_12_09로_하면_보상은_골드_500이다()
+    {
+        // 준비: 12월 8일에 받은 출석과 12월 9일을 준비한다.
+        DateTime claimDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(claimDate);
+        DateTime today = new DateTime(2026, 12, 9);
+
+        // 실행: 수령한다.
+        attendance.TryClaim(today, out Currency reward);
+
+        // 확인: 보상은 골드 500이어야 한다.
+        Currency expected = new Currency(CurrencyType.Gold, 500);
+        Assert.That(reward, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void TryClaim_2026_12_08에_받은_뒤_2026_12_09로_하면_ClaimedCount는_2다()
+    {
+        // 준비: 12월 8일에 받은 출석과 12월 9일을 준비한다.
+        DateTime claimDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(claimDate);
+        DateTime today = new DateTime(2026, 12, 9);
+
+        // 실행: 수령한다.
+        attendance.TryClaim(today, out Currency _);
+
+        // 확인: 받은 칸 수는 2여야 한다.
+        Assert.That(attendance.ClaimedCount, Is.EqualTo(2));
+    }
+
+    [Test]
+    public void TryClaim_2026_12_07과_2026_12_08에_받은_뒤_사흘을_건너_2026_12_12로_하면_보상은_골드_1000이다()
+    {
+        // 준비: 12월 7일과 8일에 받은 출석과 12월 12일을 준비한다.
+        DateTime firstDate = new DateTime(2026, 12, 7);
+        DateTime secondDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(firstDate, secondDate);
+        DateTime today = new DateTime(2026, 12, 12);
+
+        // 실행: 수령한다.
+        attendance.TryClaim(today, out Currency reward);
+
+        // 확인: 보상은 골드 1,000이어야 한다.
+        Currency expected = new Currency(CurrencyType.Gold, 1000);
+        Assert.That(reward, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void TryClaim_2026_12_07과_2026_12_08에_받은_뒤_사흘을_건너_2026_12_12로_하면_ClaimedCount는_3이다()
+    {
+        // 준비: 12월 7일과 8일에 받은 출석과 12월 12일을 준비한다.
+        DateTime firstDate = new DateTime(2026, 12, 7);
+        DateTime secondDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(firstDate, secondDate);
+        DateTime today = new DateTime(2026, 12, 12);
+
+        // 실행: 수령한다.
+        attendance.TryClaim(today, out Currency _);
+
+        // 확인: 받은 칸 수는 3이어야 한다.
+        Assert.That(attendance.ClaimedCount, Is.EqualTo(3));
+    }
+
+    [Test]
+    public void IsDayClaimed_2026_12_06부터_08까지_받아_받은_칸_수가_3일_때_2026_12_08로_1일차부터_3일차까지_물으면_모두_true다()
+    {
+        // 준비: 12월 6일부터 8일까지 받은 출석과 12월 8일을 준비한다.
+        DateTime firstDate = new DateTime(2026, 12, 6);
+        DateTime secondDate = new DateTime(2026, 12, 7);
+        DateTime thirdDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(firstDate, secondDate, thirdDate);
+        DateTime today = new DateTime(2026, 12, 8);
+
+        for (int day = 1; day <= 3; day++)
+        {
+            // 실행: day일차가 받은 칸인지 묻는다.
+            bool isClaimed = attendance.IsDayClaimed(day, today);
+
+            // 확인: true여야 한다.
+            Assert.That(isClaimed, Is.True, $"{day}일차");
+        }
+    }
+
+    [Test]
+    public void IsDayClaimed_2026_12_06부터_08까지_받아_받은_칸_수가_3일_때_2026_12_08로_4일차부터_7일차까지_물으면_모두_false다()
+    {
+        // 준비: 12월 6일부터 8일까지 받은 출석과 12월 8일을 준비한다.
+        DateTime firstDate = new DateTime(2026, 12, 6);
+        DateTime secondDate = new DateTime(2026, 12, 7);
+        DateTime thirdDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(firstDate, secondDate, thirdDate);
+        DateTime today = new DateTime(2026, 12, 8);
+
+        for (int day = 4; day <= Attendance.DayCount; day++)
+        {
+            // 실행: day일차가 받은 칸인지 묻는다.
+            bool isClaimed = attendance.IsDayClaimed(day, today);
+
+            // 확인: false여야 한다.
+            Assert.That(isClaimed, Is.False, $"{day}일차");
+        }
+    }
+
+    [Test]
+    public void GetHighlightedDay_2026_12_06부터_08까지_받아_받은_칸_수가_3일_때_수령할_수_있는_2026_12_09로_물으면_4다()
+    {
+        // 준비: 12월 6일부터 8일까지 받은 출석과 12월 9일을 준비한다.
+        DateTime firstDate = new DateTime(2026, 12, 6);
+        DateTime secondDate = new DateTime(2026, 12, 7);
+        DateTime thirdDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(firstDate, secondDate, thirdDate);
+        DateTime today = new DateTime(2026, 12, 9);
+
+        // 실행: 강조할 칸을 묻는다.
+        int? highlightedDay = attendance.GetHighlightedDay(today);
+
+        // 확인: 4일차여야 한다.
+        Assert.That(highlightedDay, Is.EqualTo(4));
+    }
+
+    [Test]
+    public void GetHighlightedDay_2026_12_06부터_08까지_받아_받은_칸_수가_3일_때_오늘_이미_받은_2026_12_08로_물으면_4다()
+    {
+        // 준비: 12월 6일부터 8일까지 받은 출석과 12월 8일을 준비한다.
+        DateTime firstDate = new DateTime(2026, 12, 6);
+        DateTime secondDate = new DateTime(2026, 12, 7);
+        DateTime thirdDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(firstDate, secondDate, thirdDate);
+        DateTime today = new DateTime(2026, 12, 8);
+
+        // 실행: 강조할 칸을 묻는다.
+        int? highlightedDay = attendance.GetHighlightedDay(today);
+
+        // 확인: 4일차여야 한다.
+        Assert.That(highlightedDay, Is.EqualTo(4));
+    }
+
+    [Test]
+    public void SystemTimeProvider_Today는_시각_부분_TimeOfDay이_0이다()
+    {
+        // 준비: 기기 시계를 쓰는 날짜 제공자를 만든다.
+        SystemTimeProvider timeProvider = new SystemTimeProvider();
+
+        // 실행: 오늘 날짜를 읽는다.
+        DateTime today = timeProvider.Today;
+
+        // 확인: 시각 부분이 0이어야 한다.
+        Assert.That(today.TimeOfDay, Is.EqualTo(TimeSpan.Zero));
+    }
+
+    // ---------- 이슈 2 경계 ----------
+
+    [Test]
+    public void CanClaim_2026_12_08에_받은_뒤_바로_다음_날_2026_12_09로_물으면_true다()
+    {
+        // 준비: 12월 8일에 받은 출석과 12월 9일을 준비한다.
+        DateTime claimDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(claimDate);
+        DateTime today = new DateTime(2026, 12, 9);
+
+        // 실행: 수령할 수 있는지 묻는다.
+        bool canClaim = attendance.CanClaim(today);
+
+        // 확인: true여야 한다.
+        Assert.That(canClaim, Is.True);
+    }
+
+    [Test]
+    public void CanClaim_2026_12_08에_받은_뒤_같은_날_2026_12_08로_물으면_false다()
+    {
+        // 준비: 12월 8일에 받은 출석과 같은 날을 준비한다.
+        DateTime claimDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(claimDate);
+        DateTime today = new DateTime(2026, 12, 8);
+
+        // 실행: 수령할 수 있는지 묻는다.
+        bool canClaim = attendance.CanClaim(today);
+
+        // 확인: false여야 한다.
+        Assert.That(canClaim, Is.False);
+    }
+
+    [Test]
+    public void TryClaim_2026_12_08에_받은_뒤_같은_날_2026_12_08로_하면_false를_돌려준다()
+    {
+        // 준비: 12월 8일에 받은 출석과 같은 날을 준비한다.
+        DateTime claimDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(claimDate);
+        DateTime today = new DateTime(2026, 12, 8);
+
+        // 실행: 다시 수령한다.
+        bool claimed = attendance.TryClaim(today, out Currency _);
+
+        // 확인: false여야 한다.
+        Assert.That(claimed, Is.False);
+    }
+
+    [Test]
+    public void TryClaim_2026_12_08에_받은_뒤_같은_날_2026_12_08로_실패하면_ClaimedCount는_1_그대로다()
+    {
+        // 준비: 12월 8일에 받은 출석과 같은 날을 준비한다.
+        DateTime claimDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(claimDate);
+        DateTime today = new DateTime(2026, 12, 8);
+
+        // 실행: 다시 수령한다.
+        attendance.TryClaim(today, out Currency _);
+
+        // 확인: 받은 칸 수는 1 그대로여야 한다.
+        Assert.That(attendance.ClaimedCount, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void TryClaim_2026_12_08에_받은_뒤_같은_날_2026_12_08로_실패하면_LastClaimDate는_2026_12_08_그대로다()
+    {
+        // 준비: 12월 8일에 받은 출석과 같은 날을 준비한다.
+        DateTime claimDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(claimDate);
+        DateTime today = new DateTime(2026, 12, 8);
+
+        // 실행: 다시 수령한다.
+        attendance.TryClaim(today, out Currency _);
+
+        // 확인: 마지막 수령일은 12월 8일 그대로여야 한다.
+        DateTime expected = new DateTime(2026, 12, 8);
+        Assert.That(attendance.LastClaimDate, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void TryClaim_2026_12_08에_받은_뒤_같은_날_2026_12_08로_실패하면_보상은_default_Currency다()
+    {
+        // 준비: 12월 8일에 받은 출석과 같은 날을 준비한다.
+        DateTime claimDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(claimDate);
+        DateTime today = new DateTime(2026, 12, 8);
+
+        // 실행: 다시 수령한다.
+        attendance.TryClaim(today, out Currency reward);
+
+        // 확인: 보상은 default(Currency)여야 한다.
+        Currency expected = default;
+        Assert.That(reward, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void CanClaim_2026_12_08_09시에_받은_뒤_같은_날_23시_59분으로_물으면_false다()
+    {
+        // 준비: 12월 8일 09:00에 받은 출석과 같은 날 23:59를 준비한다. 시각을 버리고 날짜만 비교해야 한다.
+        DateTime claimDate = new DateTime(2026, 12, 8, 9, 0, 0);
+        Attendance attendance = CreateClaimedAttendance(claimDate);
+        DateTime today = new DateTime(2026, 12, 8, 23, 59, 0);
+
+        // 실행: 수령할 수 있는지 묻는다.
+        bool canClaim = attendance.CanClaim(today);
+
+        // 확인: false여야 한다.
+        Assert.That(canClaim, Is.False);
+    }
+
+    [Test]
+    public void 새로_만든_출석에_2026_12_08_15시_30분으로_하면_LastClaimDate는_2026_12_08_00시_00분이다()
+    {
+        // 준비: 새로 만든 출석과 12월 8일 15:30을 준비한다.
+        Attendance attendance = CreateNewAttendance();
+        DateTime today = new DateTime(2026, 12, 8, 15, 30, 0);
+
+        // 실행: 수령한다.
+        attendance.TryClaim(today, out Currency _);
+
+        // 확인: 마지막 수령일은 12월 8일 00:00이어야 한다.
+        DateTime expected = new DateTime(2026, 12, 8, 0, 0, 0);
+        Assert.That(attendance.LastClaimDate, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void 새로_만든_출석에_2026_12_08로_1일차를_물으면_false다()
+    {
+        // 준비: 새로 만든 출석과 12월 8일을 준비한다.
+        Attendance attendance = CreateNewAttendance();
+        DateTime today = new DateTime(2026, 12, 8);
+
+        // 실행: 1일차가 받은 칸인지 묻는다.
+        bool isClaimed = attendance.IsDayClaimed(1, today);
+
+        // 확인: false여야 한다.
+        Assert.That(isClaimed, Is.False);
+    }
+
+    [Test]
+    public void 새로_만든_출석에_2026_12_08로_물으면_1이다()
+    {
+        // 준비: 새로 만든 출석과 12월 8일을 준비한다.
+        Attendance attendance = CreateNewAttendance();
+        DateTime today = new DateTime(2026, 12, 8);
+
+        // 실행: 강조할 칸을 묻는다.
+        int? highlightedDay = attendance.GetHighlightedDay(today);
+
+        // 확인: 1일차여야 한다.
+        Assert.That(highlightedDay, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void IsDayClaimed_day가_0이면_ArgumentOutOfRangeException을_던진다()
+    {
+        // 준비: 새로 만든 출석과 12월 8일을 준비한다.
+        Attendance attendance = CreateNewAttendance();
+        DateTime today = new DateTime(2026, 12, 8);
+
+        // 실행과 확인: 0일차를 물으면 예외가 나야 한다.
+        Assert.Throws<ArgumentOutOfRangeException>(() => attendance.IsDayClaimed(0, today));
+    }
+
+    [Test]
+    public void IsDayClaimed_day가_8이면_ArgumentOutOfRangeException을_던진다()
+    {
+        // 준비: 새로 만든 출석과 12월 8일을 준비한다.
+        Attendance attendance = CreateNewAttendance();
+        DateTime today = new DateTime(2026, 12, 8);
+
+        // 실행과 확인: 8일차를 물으면 예외가 나야 한다.
+        Assert.Throws<ArgumentOutOfRangeException>(() => attendance.IsDayClaimed(8, today));
+    }
+
+    [Test]
+    public void TryClaim_2026_12_08_23시_59분에_받은_뒤_2026_12_09_00시_00분으로_하면_true를_돌려준다()
+    {
+        // 준비: 12월 8일 23:59에 받은 출석과 다음 날 00:00을 준비한다. 시각을 버리고 날짜만 비교해야 한다.
+        DateTime claimDate = new DateTime(2026, 12, 8, 23, 59, 0);
+        Attendance attendance = CreateClaimedAttendance(claimDate);
+        DateTime today = new DateTime(2026, 12, 9, 0, 0, 0);
+
+        // 실행: 수령한다.
+        bool claimed = attendance.TryClaim(today, out Currency _);
+
+        // 확인: true여야 한다.
+        Assert.That(claimed, Is.True);
+    }
+
+    [Test]
+    public void TryClaim_2026_12_08에_받은_뒤_같은_날_2026_12_08로_두_번_실패하면_ClaimedCount는_1_그대로다()
+    {
+        // 준비: 12월 8일에 받은 출석과 같은 날을 준비한다.
+        DateTime claimDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(claimDate);
+        DateTime today = new DateTime(2026, 12, 8);
+
+        // 실행: 같은 날 두 번 다시 수령한다.
+        attendance.TryClaim(today, out Currency _);
+        attendance.TryClaim(today, out Currency _);
+
+        // 확인: 받은 칸 수는 1 그대로여야 한다.
+        Assert.That(attendance.ClaimedCount, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void TryClaim_2026_12_08에_받은_뒤_같은_날_2026_12_08로_두_번_실패하고_2026_12_09로_하면_보상은_골드_500이다()
+    {
+        // 준비: 12월 8일에 받고 같은 날 두 번 실패한 출석과 12월 9일을 준비한다.
+        DateTime claimDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(claimDate);
+        attendance.TryClaim(claimDate, out Currency _);
+        attendance.TryClaim(claimDate, out Currency _);
+        DateTime today = new DateTime(2026, 12, 9);
+
+        // 실행: 다음 날 수령한다.
+        attendance.TryClaim(today, out Currency reward);
+
+        // 확인: 보상은 2일차 골드 500이어야 한다.
+        Currency expected = new Currency(CurrencyType.Gold, 500);
+        Assert.That(reward, Is.EqualTo(expected));
+    }
+
+    // ---------- 이슈 2 예외 ----------
+
+    [Test]
+    public void CanClaim_2026_12_08에_받은_뒤_시계를_과거로_돌려_2026_12_05로_물으면_false다()
+    {
+        // 준비: 12월 8일에 받은 출석과 과거 날짜 12월 5일을 준비한다.
+        DateTime claimDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(claimDate);
+        DateTime today = new DateTime(2026, 12, 5);
+
+        // 실행: 수령할 수 있는지 묻는다.
+        bool canClaim = attendance.CanClaim(today);
+
+        // 확인: false여야 한다.
+        Assert.That(canClaim, Is.False);
+    }
+
+    [Test]
+    public void TryClaim_2026_12_08에_받은_뒤_2026_12_05로_하면_false를_돌려준다()
+    {
+        // 준비: 12월 8일에 받은 출석과 과거 날짜 12월 5일을 준비한다.
+        DateTime claimDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(claimDate);
+        DateTime today = new DateTime(2026, 12, 5);
+
+        // 실행: 수령한다.
+        bool claimed = attendance.TryClaim(today, out Currency _);
+
+        // 확인: false여야 한다.
+        Assert.That(claimed, Is.False);
+    }
+
+    [Test]
+    public void TryClaim_2026_12_08에_받은_뒤_2026_12_05로_실패하면_ClaimedCount는_1_그대로다()
+    {
+        // 준비: 12월 8일에 받은 출석과 과거 날짜 12월 5일을 준비한다.
+        DateTime claimDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(claimDate);
+        DateTime today = new DateTime(2026, 12, 5);
+
+        // 실행: 수령한다.
+        attendance.TryClaim(today, out Currency _);
+
+        // 확인: 받은 칸 수는 1 그대로여야 한다.
+        Assert.That(attendance.ClaimedCount, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void TryClaim_2026_12_08에_받은_뒤_2026_12_05로_실패하면_LastClaimDate는_2026_12_08_그대로다()
+    {
+        // 준비: 12월 8일에 받은 출석과 과거 날짜 12월 5일을 준비한다.
+        DateTime claimDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(claimDate);
+        DateTime today = new DateTime(2026, 12, 5);
+
+        // 실행: 수령한다.
+        attendance.TryClaim(today, out Currency _);
+
+        // 확인: 마지막 수령일은 12월 8일 그대로여야 한다.
+        DateTime expected = new DateTime(2026, 12, 8);
+        Assert.That(attendance.LastClaimDate, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void TryClaim_2026_12_08에_받은_뒤_2026_12_05로_실패하면_보상은_default_Currency다()
+    {
+        // 준비: 12월 8일에 받은 출석과 과거 날짜 12월 5일을 준비한다.
+        DateTime claimDate = new DateTime(2026, 12, 8);
+        Attendance attendance = CreateClaimedAttendance(claimDate);
+        DateTime today = new DateTime(2026, 12, 5);
+
+        // 실행: 수령한다.
+        attendance.TryClaim(today, out Currency reward);
+
+        // 확인: 보상은 default(Currency)여야 한다.
+        Currency expected = default;
+        Assert.That(reward, Is.EqualTo(expected));
     }
 }

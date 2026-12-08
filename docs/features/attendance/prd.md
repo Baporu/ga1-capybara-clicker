@@ -39,7 +39,8 @@ ADR 형식(Context / Decision / Alternatives / Consequences)으로 적는다. �
 **Decision**
 
 - 하루는 자정 기준 로컬 달력 날짜다. 시각은 버리고 날짜만 비교한다.
-- 오늘 날짜는 `ITimeProvider.Today`로 얻는다. 지금 구현체 `SystemTimeProvider`는 `DateTime.Now.Date`를 돌려준다.
+- 오늘 날짜는 `ITimeProvider.Today`(`DateTime Today { get; }`)로 얻는다. 지금 구현체 `SystemTimeProvider`는 `DateTime.Now.Date`를 돌려준다.
+- 엔티티의 규칙 메서드는 받은 `today`에 시각이 섞여 있어도 `today.Date`로 잘라서 비교한다. 날짜만 비교한다는 규칙을 시간 출처에 맡기지 않고 엔티티가 지킨다.
 - `Attendance` 엔티티의 규칙 메서드는 시계를 읽지 않고 오늘 날짜(`DateTime today`)를 인자로 받는다. 오늘 날짜는 `AttendanceManager`가 `ITimeProvider`에 물어서 넘긴다.
 - 수령 가능 조건은 "마지막 수령 날짜가 없거나 `today > LastClaimDate`"다. 같은 날과 과거 날짜(시계를 과거로 돌린 경우)는 수령할 수 없고, 진행과 체크는 그대로 둔다.
 
@@ -80,6 +81,7 @@ ADR 형식(Context / Decision / Alternatives / Consequences)으로 적는다. �
   - 7일차를 받기 전에는 7일차를 강조한다.
   - 7일차를 받은 날에는 7칸 모두 체크하고, 강조는 어느 칸에도 켜지 않는다. 받을 칸이 체크된 칸뿐이라 강조할 칸이 없다.
   - 다음 날(수령 가능해진 때)부터는 새 바퀴로 보고 체크를 모두 지우고 1일차를 강조한다.
+  - 새 바퀴 표시(체크를 모두 지우고 1일차 강조)는 `CanClaim(today)`가 `true`일 때만 한다. 그 밖에는 받은 칸 수 그대로 체크하고, 받은 칸 수가 1~6이면 다음 칸을, 7이면 어느 칸도 강조하지 않는다.
 
 **Alternatives**
 
@@ -150,6 +152,7 @@ ADR 형식(Context / Decision / Alternatives / Consequences)으로 적는다. �
 - 저장된 날짜가 손상되었으면 수령 불가로 본다.
   - 매니저는 `TryLoadLastClaimDate`가 `false`이면 경고 로그를 남기고, 손상 여부를 엔티티 생성자에 넘긴다.
   - 엔티티는 손상 상태이면 `CanClaim(today)`가 항상 `false`다. 받은 칸 수와 체크 표시는 그대로 보여 준다.
+  - 손상 상태의 칸 표시는 "오늘 이미 받은 상태"와 같다. 받은 칸 수가 1~6이면 다음 칸을 강조하고, 7이면 7칸 모두 체크하고 강조는 없다(`GetHighlightedDay`가 `null`). ADR-002의 "새 바퀴 표시는 `CanClaim(today)`가 `true`일 때만"을 따르면 저절로 이렇게 된다.
 
 **Alternatives**
 
@@ -242,6 +245,12 @@ A안을 고른다. 업그레이드와 같은 모양으로 아래 파일을 만�
 
 - `Attendance`: `ClaimedCount`, `LastClaimDate`, 보상 표를 들고 규칙 메서드를 가진다.
   - 규칙 메서드는 `CanClaim(today)`, `TryClaim(today, out Currency reward)`, 칸 표시 계산이며, 모두 오늘 날짜를 인자로 받는다.
+  - 생성자는 둘이다. 앞 이슈의 테스트가 그대로 컴파일되도록 기존 생성자를 남기고 오버로드를 더한다.
+    - `Attendance(IReadOnlyList<AttendanceReward> rewards)`: 받은 칸 수 0, 마지막 수령일 없음, 손상 아님으로 시작한다. 본문은 `: this(rewards, 0, null, false)`로 넘긴다.
+    - `Attendance(IReadOnlyList<AttendanceReward> rewards, int claimedCount, DateTime? lastClaimDate, bool isLastClaimDateCorrupted)`: 저장된 상태로 만든다(이슈 3).
+    - `claimedCount`가 0~7 밖이면 `ArgumentOutOfRangeException`을 던진다(범위 보정은 저장소가 먼저 한다).
+    - `isLastClaimDateCorrupted`가 `true`이면 `lastClaimDate`는 보지 않는다. 매니저는 이때 `null`을 넘긴다.
+  - `TryClaim`이 실패하면 `reward`는 `default(Currency)`다.
   - `LastClaimDate`는 `DateTime? LastClaimDate { get; }`로 공개한다. `null`은 수령 기록이 없다는 뜻이다(저장소의 `TryLoadLastClaimDate(out DateTime? lastClaimDate)`와 같은 타입).
   - 칸 표시 계산은 메서드 둘이다.
     - `bool IsDayClaimed(int day, DateTime today)`: day일차(1~7)가 받은 칸으로 보이는지. day가 1~7 밖이면 `GetReward`처럼 `ArgumentOutOfRangeException`을 던진다.
@@ -250,6 +259,7 @@ A안을 고른다. 업그레이드와 같은 모양으로 아래 파일을 만�
 - `IReadOnlyAttendance`: 화면과 유스케이스가 엔티티를 읽기만 하게 하는 인터페이스다.
   - 상태를 바꾸지 않는 `ClaimedCount`, `LastClaimDate`, `GetReward(day)`, `CanClaim(today)`, `IsDayClaimed(day, today)`, `GetHighlightedDay(today)`를 둔다. `TryClaim`은 두지 않는다.
 - `AttendanceManager`: 엔티티, `ITimeProvider`, 저장소를 조립하는 싱글톤이다.
+  - `ITimeProvider`는 `Awake`에서 `new SystemTimeProvider()`로 만들어 `_timeProvider` 필드에 둔다. 저장소를 만드는 방식과 같다.
   - `CanClaim()`과 `TryClaim(out Currency reward)`는 오늘 날짜를 `ITimeProvider`에 물어서 엔티티에 넘긴다.
   - 칸 표시도 같은 방식으로 `IsDayClaimed(int day)`와 `GetHighlightedDay()`를 두고 오늘 날짜를 채워 엔티티에 넘긴다. UI는 `ITimeProvider`를 모르므로 이 매니저 메서드를 부른다.
   - 상태가 바뀌면 `event Action<IReadOnlyAttendance> OnAttendanceChanged`를 낸다.

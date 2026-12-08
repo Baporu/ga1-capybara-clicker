@@ -91,6 +91,7 @@ HUD의 출석 버튼을 누르면 출석 창이 열리고, 1일차부터 7일차
 - 7칸을 모두 받은 뒤의 수령(새 바퀴)은 이슈 4에서 만든다.
 - 칸 표시 계산의 이름과 모양은 ADR-006을 따른다. 이 이슈에서는 `IsDayClaimed`가 `day <= ClaimedCount`, `GetHighlightedDay`가 `ClaimedCount + 1`까지만 만든다. `ClaimedCount`가 7일 때의 분기는 이슈 4에서 더한다.
 - 테스트의 출발 상태(받은 칸 수, 마지막 수령일)는 생성자로 넣지 않는다(이슈 3에서 만든다). 앞 날짜부터 `TryClaim`을 차례로 불러 만든다. 예: 받은 칸 수 2, 마지막 수령일 12월 8일은 12월 7일과 12월 8일로 한 번씩 `TryClaim`한다.
+- 완료 조건의 날짜(12월 8일 등)는 2026년으로 쓴다. 이슈 3, 4도 같다.
 
 관련 결정: ADR-001, ADR-002, ADR-005, ADR-006, ADR-007
 
@@ -128,7 +129,7 @@ HUD의 출석 버튼을 누르면 출석 창이 열리고, 1일차부터 7일차
 만드는 것:
 
 - 4.Domain: `IAttendanceRepository`(`LoadClaimedCount`, `TryLoadLastClaimDate`, `Save`)
-- 4.Domain: `Attendance` 생성자가 받은 칸 수, 마지막 수령일, 손상 여부를 받는다.
+- 4.Domain: `Attendance` 생성자가 받은 칸 수, 마지막 수령일, 손상 여부를 받는다. 기존 생성자는 남기고 오버로드를 더한다(이름과 모양은 ADR-006).
 - 5.Repository: `PlayerPrefsAttendanceRepository`
   - 키는 `{이메일}_Attendance_ClaimedCount`, `{이메일}_Attendance_LastClaimDate`다.
   - 날짜는 `yyyy-MM-dd` InvariantCulture 문자열로 저장한다.

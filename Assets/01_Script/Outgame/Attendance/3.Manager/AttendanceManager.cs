@@ -19,7 +19,7 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
     // 오늘 날짜를 알려 주는 시간 공급자
     private ITimeProvider _timeProvider;
 
-    // 수령에 성공하면 바뀐 출석 상태를 담아 낸다
+    // 수령에 성공할 때와 앱이 포커스를 다시 얻을 때 지금 출석 상태를 담아 낸다
     public event Action<IReadOnlyAttendance> OnAttendanceChanged;
 
 
@@ -59,6 +59,19 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
     {
         // 출석 상태를 읽기 전용으로 돌려준다.
         return _attendance;
+    }
+
+    // 앱이 포커스를 다시 얻으면 화면이 오늘 날짜로 다시 그리도록 출석 상태를 한 번 낸다
+    private void OnApplicationFocus(bool hasFocus)
+    {
+        // 1단계: 포커스를 잃었거나 출석 상태를 만들지 못했으면 아무것도 하지 않는다.
+        if (!hasFocus || _attendance == null)
+        {
+            return;
+        }
+
+        // 2단계: 지금 출석 상태를 이벤트로 알린다.
+        OnAttendanceChanged?.Invoke(_attendance);
     }
 
     // 오늘 수령할 수 있는지 돌려준다

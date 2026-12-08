@@ -1495,7 +1495,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_AttendanceSlot
   _dayText: {fileID: 600894702136194796}
-  _amountText: {fileID: 4211521221772222666}
   _coinImage: {fileID: 2658802494499777655}
   _check: {fileID: 2515634476213366687}
   _highlight: {fileID: 8337093536027162986}
@@ -2505,7 +2504,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_AttendanceSlot
   _dayText: {fileID: 5696685657750261717}
-  _amountText: {fileID: 5645574717779706162}
   _coinImage: {fileID: 8393790245787680398}
   _check: {fileID: 3545960024375413545}
   _highlight: {fileID: 227786356711267829}
@@ -3154,7 +3152,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_AttendanceSlot
   _dayText: {fileID: 5152114898840088484}
-  _amountText: {fileID: 5055378624899162435}
   _coinImage: {fileID: 8939073075916840703}
   _check: {fileID: 4529991664441290956}
   _highlight: {fileID: 8036426712072092748}
@@ -3228,14 +3225,14 @@ MonoBehaviour:
   m_text: "2\uC77C\uCC28\n+100 \uACE8\uB4DC"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cf5a46b61da734602b1edf032e468ce9, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 674fde7ec136945cfafcebabf32c09b1, type: 2}
+  m_sharedMaterial: {fileID: -4916932164489078377, guid: cf5a46b61da734602b1edf032e468ce9, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColor: {r: 0.10980392, g: 0.0627451, b: 0.101960786, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4217,7 +4214,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_AttendanceSlot
   _dayText: {fileID: 4121295287224589189}
-  _amountText: {fileID: 4064046890535654754}
   _coinImage: {fileID: 163187967821032158}
   _check: {fileID: 491571072753483435}
   _highlight: {fileID: 2710947669530066531}
@@ -4317,7 +4313,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_AttendanceSlot
   _dayText: {fileID: 4104864038209363384}
-  _amountText: {fileID: 4152535731175510879}
   _coinImage: {fileID: 253717487247092963}
   _check: {fileID: 6962033446622048323}
   _highlight: {fileID: 5577494708770463356}
@@ -5602,7 +5597,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_AttendanceSlot
   _dayText: {fileID: 2320480623612885876}
-  _amountText: {fileID: 2405957881308689811}
   _coinImage: {fileID: 1965269801438480943}
   _check: {fileID: 1249242409777110732}
   _highlight: {fileID: 4766812194821520756}
@@ -7163,7 +7157,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_AttendanceSlot
   _dayText: {fileID: 407902994095203833}
-  _amountText: {fileID: 359870961559218974}
   _coinImage: {fileID: 1278174342618806400}
   _check: {fileID: 1412622934198704085}
   _highlight: {fileID: 2345904187171976887}

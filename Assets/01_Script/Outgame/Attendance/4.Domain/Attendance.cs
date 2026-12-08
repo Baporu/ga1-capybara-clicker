@@ -7,6 +7,9 @@ public class Attendance : IReadOnlyAttendance
     // 한 바퀴의 칸 수
     public const int DayCount = 7;
 
+    // 보상 표 검증 예외에 적는 매개변수 이름 (생성자의 rewards)
+    private const string RewardsParamName = "rewards";
+
     // 1일차부터 7일차까지의 보상 표
     private readonly IReadOnlyList<AttendanceReward> _rewards;
 
@@ -19,43 +22,10 @@ public class Attendance : IReadOnlyAttendance
 
     public Attendance(IReadOnlyList<AttendanceReward> rewards)
     {
-        // 1단계: 보상 표 자체가 있는지 확인한다
-        if (rewards == null)
-        {
-            throw new ArgumentNullException(nameof(rewards), "출석 보상 표가 null입니다.");
-        }
+        // 1단계: 보상 표가 규칙에 맞는지 확인한다
+        ValidateRewards(rewards);
 
-        // 2단계: 줄 수가 한 바퀴의 칸 수와 같은지 확인한다
-        if (rewards.Count != DayCount)
-        {
-            throw new ArgumentException($"출석 보상 표는 {DayCount}줄이어야 합니다. 현재 줄 수: {rewards.Count}", nameof(rewards));
-        }
-
-        // 3단계: 줄마다 줄이 있는지, 재화 종류가 맞는지, 수량이 0보다 큰 유한한 수인지 확인한다 (NaN·무한대도 막는다)
-        for (int i = 0; i < rewards.Count; i++)
-        {
-            int day = i + 1;
-            AttendanceReward reward = rewards[i];
-            if (reward == null)
-            {
-                throw new ArgumentException($"{day}일차: 보상 줄이 null입니다.", nameof(rewards));
-            }
-
-            CurrencyType type = reward.Type;
-            bool isDefined = Enum.IsDefined(typeof(CurrencyType), type);
-            if (!isDefined || type == CurrencyType.Count)
-            {
-                throw new ArgumentOutOfRangeException(nameof(rewards), $"{day}일차: 유효하지 않은 재화 종류입니다. 현재 값: {type}");
-            }
-
-            double amount = reward.Amount;
-            if (!(amount > 0) || double.IsInfinity(amount))
-            {
-                throw new ArgumentOutOfRangeException(nameof(rewards), $"{day}일차: 보상 수량은 0보다 큰 유한한 수여야 합니다. 현재 값: {amount}");
-            }
-        }
-
-        // 4단계: 검증을 통과한 보상 표를 저장한다
+        // 2단계: 검증을 통과한 보상 표를 저장한다
         _rewards = rewards;
     }
 
@@ -73,5 +43,54 @@ public class Attendance : IReadOnlyAttendance
 
         // 3단계: 줄을 재화로 바꿔 돌려준다
         return new Currency(reward.Type, reward.Amount);
+    }
+
+    // 보상 표가 한 바퀴의 칸 수만큼 있고 줄마다 값이 맞는지 확인한다
+    private static void ValidateRewards(IReadOnlyList<AttendanceReward> rewards)
+    {
+        // 1단계: 보상 표 자체가 있는지 확인한다
+        if (rewards == null)
+        {
+            throw new ArgumentNullException(nameof(rewards), "출석 보상 표가 null입니다.");
+        }
+
+        // 2단계: 줄 수가 한 바퀴의 칸 수와 같은지 확인한다
+        if (rewards.Count != DayCount)
+        {
+            throw new ArgumentException($"출석 보상 표는 {DayCount}줄이어야 합니다. 현재 줄 수: {rewards.Count}", nameof(rewards));
+        }
+
+        // 3단계: 1일차부터 줄마다 값이 맞는지 확인한다
+        for (int i = 0; i < rewards.Count; i++)
+        {
+            int day = i + 1;
+            AttendanceReward reward = rewards[i];
+            ValidateReward(day, reward);
+        }
+    }
+
+    // day일차 줄 하나가 있는지, 재화 종류가 맞는지, 수량이 0보다 큰 유한한 수인지 확인한다 (NaN·무한대도 막는다)
+    private static void ValidateReward(int day, AttendanceReward reward)
+    {
+        // 1단계: 줄 자체가 있는지 확인한다. 예외의 매개변수 이름은 생성자의 rewards로 적는다
+        if (reward == null)
+        {
+            throw new ArgumentException($"{day}일차: 보상 줄이 null입니다.", RewardsParamName);
+        }
+
+        // 2단계: 재화 종류가 정의된 값이고 개수 표시용 Count가 아닌지 확인한다
+        CurrencyType type = reward.Type;
+        bool isDefined = Enum.IsDefined(typeof(CurrencyType), type);
+        if (!isDefined || type == CurrencyType.Count)
+        {
+            throw new ArgumentOutOfRangeException(RewardsParamName, $"{day}일차: 유효하지 않은 재화 종류입니다. 현재 값: {type}");
+        }
+
+        // 3단계: 수량이 0보다 큰 유한한 수인지 확인한다 (NaN은 비교가 모두 거짓이라 !(amount > 0)에서 걸린다)
+        double amount = reward.Amount;
+        if (!(amount > 0) || double.IsInfinity(amount))
+        {
+            throw new ArgumentOutOfRangeException(RewardsParamName, $"{day}일차: 보상 수량은 0보다 큰 유한한 수여야 합니다. 현재 값: {amount}");
+        }
     }
 }

@@ -35,8 +35,9 @@ public class UI_AttendancePopup : MonoBehaviour
         {
             int day = i + 1;
             Currency reward = attendance.GetReward(day);
+            bool isChecked = false;
             bool isHighlighted = day == HighlightedDay;
-            _slots[i].Set(day, reward, false, isHighlighted);
+            _slots[i].Set(day, reward, isChecked, isHighlighted);
         }
 
         // 3단계: 아직 수령할 수 없으므로 수령 버튼을 끄고 안내 문구를 숨긴다.

@@ -27,6 +27,7 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
         _attendance = new Attendance(rewards);
     }
 
+    // 출석 상태를 읽기 전용으로 돌려준다
     public IReadOnlyAttendance Get()
     {
         // 출석 상태를 읽기 전용으로 돌려준다.

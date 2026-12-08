@@ -20,15 +20,15 @@ public class UI_AttendanceSlot : MonoBehaviour
         string amount = reward.ToFormattedString();
         _dayText.text = $"{day}일차\n+{amount}";
 
-        // 3단계: 보상 종류에 맞는 아이콘을 넣는다.
+        // 2단계: 보상 종류에 맞는 아이콘을 넣는다.
         _coinImage.sprite = reward.Type == CurrencyType.Gem ? _gemSprite : _goldSprite;
 
-        // 4단계: 프리팹 샘플(Slot1의 받은 칸 모양)에 남은 흐린 색을 지우고 아이콘을 또렷하게 한다.
+        // 3단계: 프리팹 샘플(Slot1의 받은 칸 모양)에 남은 흐린 색을 지우고 아이콘을 또렷하게 한다.
         Color coinColor = _coinImage.color;
         coinColor.a = 1f;
         _coinImage.color = coinColor;
 
-        // 5단계: 체크와 강조를 켜고 끈다.
+        // 4단계: 체크와 강조를 켜고 끈다.
         _check.SetActive(isChecked);
         _highlight.SetActive(isHighlighted);
     }

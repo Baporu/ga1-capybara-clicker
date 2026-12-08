@@ -242,9 +242,16 @@ A안을 고른다. 업그레이드와 같은 모양으로 아래 파일을 만�
 
 - `Attendance`: `ClaimedCount`, `LastClaimDate`, 보상 표를 들고 규칙 메서드를 가진다.
   - 규칙 메서드는 `CanClaim(today)`, `TryClaim(today, out Currency reward)`, 칸 표시 계산이며, 모두 오늘 날짜를 인자로 받는다.
+  - `LastClaimDate`는 `DateTime? LastClaimDate { get; }`로 공개한다. `null`은 수령 기록이 없다는 뜻이다(저장소의 `TryLoadLastClaimDate(out DateTime? lastClaimDate)`와 같은 타입).
+  - 칸 표시 계산은 메서드 둘이다.
+    - `bool IsDayClaimed(int day, DateTime today)`: day일차(1~7)가 받은 칸으로 보이는지. day가 1~7 밖이면 `GetReward`처럼 `ArgumentOutOfRangeException`을 던진다.
+    - `int? GetHighlightedDay(DateTime today)`: 강조할 칸(1~7). 강조할 칸이 없으면(7일차를 받은 날, ADR-002) `null`이다.
+    - 이름은 "이번에 받을 칸"이 아니라 "강조"로 짓는다. 오늘 이미 받았어도 강조는 다음 칸으로 옮기고, 7일차를 받은 날에는 강조가 없어서 ADR-002의 "이번에 받을 칸"과 값이 다른 경우가 있다.
 - `IReadOnlyAttendance`: 화면과 유스케이스가 엔티티를 읽기만 하게 하는 인터페이스다.
+  - 상태를 바꾸지 않는 `ClaimedCount`, `LastClaimDate`, `GetReward(day)`, `CanClaim(today)`, `IsDayClaimed(day, today)`, `GetHighlightedDay(today)`를 둔다. `TryClaim`은 두지 않는다.
 - `AttendanceManager`: 엔티티, `ITimeProvider`, 저장소를 조립하는 싱글톤이다.
   - `CanClaim()`과 `TryClaim(out Currency reward)`는 오늘 날짜를 `ITimeProvider`에 물어서 엔티티에 넘긴다.
+  - 칸 표시도 같은 방식으로 `IsDayClaimed(int day)`와 `GetHighlightedDay()`를 두고 오늘 날짜를 채워 엔티티에 넘긴다. UI는 `ITimeProvider`를 모르므로 이 매니저 메서드를 부른다.
   - 상태가 바뀌면 `event Action<IReadOnlyAttendance> OnAttendanceChanged`를 낸다.
 - `ITimeProvider`: 지금은 출석만 쓰므로 출석 도메인의 `4.Domain`에 둔다.
 

@@ -96,21 +96,6 @@ Unity에서 더 지키는 것:
 - 코드를 고친 뒤에는 Console에 컴파일 오류가 없는지 확인한다.
 - C# 파일을 만들거나 고친 뒤에는 `dotnet format Tools/Lint/Lint.csproj --verify-no-changes --severity warn`을 돌려 통과시킨다.
 
-## TDD 이슈 사이클
-
-`docs/features/{기능}/issues.md`의 이슈는 한 이슈씩 이 순서로 만든다. N은 이슈 번호다.
-
-1. `/test-scenarios N`: 시그니처와 테스트 시나리오를 정한다 (Skill)
-2. `/tdd-red N`: 실패하는 테스트와 stub을 쓴다 (Skill)
-3. `/tdd-green N`: 테스트가 모두 통과하는 만큼만 구현한다 (Skill)
-4. 화면 연결과 Play 확인: Green이 만들지 않은 화면을 연결하고, 「Play로 확인」 완료 조건은 사람이 Play에서 본다
-5. `ac-verifier` 에이전트: 완료 조건을 따로 검증한다. 테스트 통과가 완료 조건 충족은 아니다
-6. `/tdd-refactor N`: 테스트를 지키며 구조를 고친다. 테스트가 깨지면 바로 되돌린다
-7. 커밋
-
-단계마다 사람이 결과를 본다. 사람이 부르지 않은 다음 단계를 스스로 시작하지 않는다.
-완료 조건 검증이나 Play에서 빠진 곳이 나오면, EditMode 테스트로 확인할 수 있는 것은 실패하는 테스트부터 더한다(2단계로 돌아간다).
-
 ## 단위 테스트
 - `Domain`이나 명세 코드를 고친 뒤에는 EditMode 테스트를 돌려 모두 통과해야 끝난 것이다. 테스트가 실패하면 테스트를 고치지 말고 어떤 테스트가 왜 실패했는지 알린다.
 - 테스트는 `Assets/01_Script/Test/Editor`에 둔다.

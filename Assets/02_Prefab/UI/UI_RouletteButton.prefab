@@ -287,3 +287,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UI_RouletteButton
   _button: {fileID: 6466464896774553303}
   _popup: {fileID: 0}
+  _redDot: {fileID: 6498864402261918104}

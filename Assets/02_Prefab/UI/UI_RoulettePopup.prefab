@@ -1085,6 +1085,7 @@ MonoBehaviour:
   _spinButton: {fileID: 4915173708144816353}
   _closeButton: {fileID: 4439931673894102738}
   _messageText: {fileID: 3839495900597076918}
+  _remainingText: {fileID: 4992448499793496733}
   _amountTexts:
   - {fileID: 1053783910527392310}
   - {fileID: 4288483782962729706}

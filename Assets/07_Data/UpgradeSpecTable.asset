@@ -40,7 +40,7 @@ MonoBehaviour:
   - _type: 3
     _name: "\uCE74\uD53C\uBC14\uB77C \uBAA8\uC790"
     _descriptionFormat: "\uC624\uB9AC \uCE5C\uAD6C \uB370\uBBF8\uC9C0 {0}%"
-    _costCurrency: 1
+    _costCurrency: 0
     _baseCost: 200
     _costGrowth: 1.22
     _effectPerLevel: 5

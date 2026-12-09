@@ -31,3 +31,7 @@ MonoBehaviour:
   - _type: 1
     _amount: 50
     _weight: 1
+  _spinSettings:
+    _constantDuration: 1.5
+    _decelerationDuration: 2.5
+    _minTotalAngle: 1800

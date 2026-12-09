@@ -59,6 +59,12 @@ public class RouletteManager : SingletonBehaviour<RouletteManager>
         return _roulette;
     }
 
+    // 회전 연출 설정을 돌려준다
+    public RouletteSpinSettings GetSpinSettings()
+    {
+        return _rouletteTable.SpinSettings;
+    }
+
     // 앱이 포커스를 다시 얻으면 화면이 오늘 날짜로 다시 그리도록 룰렛 상태를 한 번 낸다
     private void OnApplicationFocus(bool hasFocus)
     {

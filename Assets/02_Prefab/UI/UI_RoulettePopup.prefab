@@ -1084,6 +1084,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UI_RoulettePopup
   _spinButton: {fileID: 4915173708144816353}
   _closeButton: {fileID: 4439931673894102738}
+  _wheel: {fileID: 4595371317716614545}
   _messageText: {fileID: 3839495900597076918}
   _remainingText: {fileID: 4992448499793496733}
   _amountTexts:
@@ -1102,6 +1103,7 @@ MonoBehaviour:
   - {fileID: 2839405898460104389}
   _goldSprite: {fileID: 21300000, guid: f7c6283846454684faffe7613c379088, type: 3}
   _gemSprite: {fileID: 21300000, guid: eb46eede900d22f41a88c2a6c2b42730, type: 3}
+  _currencyDisplay: {fileID: 0}
 --- !u!1 &3634577003896439134
 GameObject:
   m_ObjectHideFlags: 0

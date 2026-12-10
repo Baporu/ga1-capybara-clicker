@@ -401,7 +401,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21d00b4494f24fd45912850f73fdf67e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TextureRequestTest
-  _url: https://upload.wikimedia.org/wikipedia/ko/a/a6/Pok%C3%A9mon_Pikachu_art.png?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled
+  _url: http://10.20.0.21:8000/image/turtle
   _rawImage: {fileID: 44829165}
 --- !u!4 &328438031
 Transform:
@@ -434,7 +434,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &854377912
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -447,7 +447,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cebb92fa23c314646a16b75d358fa8df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TextRequestTest
-  _url: https://www.google.com
+  _url: http://10.20.0.21:8000/hello
 --- !u!4 &854377913
 Transform:
   m_ObjectHideFlags: 0

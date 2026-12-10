@@ -39,11 +39,13 @@
 
 ### 만드는 것과 대조
 
-| 만드는 것 | 정한 타입 | 파일 |
-| --- | --- | --- |
-| 4.Domain `Attendance`의 받은 칸 수 7에서의 수령(새 바퀴) | `Attendance.TryClaim` 분기 | `Outgame/Attendance/4.Domain/Attendance.cs` |
-| 4.Domain `Attendance`의 받은 칸 수 7에서의 칸 표시 계산 | `Attendance.IsDayClaimed`, `Attendance.GetHighlightedDay` 분기 | `Outgame/Attendance/4.Domain/Attendance.cs` |
-| UI 칸 표시 계산 결과를 그대로 그린다 | 변경 없음 (`UI_AttendancePopup`) | `UI/Attendance/UI_AttendancePopup.cs` |
+
+| 만드는 것                                       | 정한 타입                                                        | 파일                                          |
+| ------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------- |
+| 4.Domain `Attendance`의 받은 칸 수 7에서의 수령(새 바퀴) | `Attendance.TryClaim` 분기                                     | `Outgame/Attendance/4.Domain/Attendance.cs` |
+| 4.Domain `Attendance`의 받은 칸 수 7에서의 칸 표시 계산  | `Attendance.IsDayClaimed`, `Attendance.GetHighlightedDay` 분기 | `Outgame/Attendance/4.Domain/Attendance.cs` |
+| UI 칸 표시 계산 결과를 그대로 그린다                      | 변경 없음 (`UI_AttendancePopup`)                                 | `UI/Attendance/UI_AttendancePopup.cs`       |
+
 
 ## 2. 테스트 시나리오
 
@@ -85,15 +87,17 @@
 
 ## 3. 완료 조건 대조
 
-| 완료 조건 (EditMode) | 시나리오 |
-| --- | --- |
-| Given 받은 칸 수 6, 마지막 수령일 12월 8일일 때, When 12월 9일로 칸 표시를 계산하면, Then 1~6일차는 받은 칸이고 이번에 받을 칸(강조)은 7일차다. | [정상] IsDayClaimed — 6, 12-09면 1~6일차 true / 7일차 false / [정상] GetHighlightedDay — 6, 12-09면 7 |
-| Given 받은 칸 수 6, 마지막 수령일 12월 8일일 때, When 12월 9일로 `TryClaim`을 하면, Then 보상은 젬 100(7일차)이고 받은 칸 수는 7이다. | [정상] TryClaim — 6, 12-09면 젬 100 / ClaimedCount 7 |
-| Given 받은 칸 수 7, 마지막 수령일 12월 9일일 때, When 12월 9일로 칸 표시를 계산하면, Then 7칸 모두 받은 칸이고 강조할 칸은 없다. | [정상] IsDayClaimed — 7, 12-09면 1~7일차 true / [정상] GetHighlightedDay — 7, 12-09면 null |
-| Given 받은 칸 수 7, 마지막 수령일 12월 9일일 때, When 12월 10일로 칸 표시를 계산하면, Then 받은 칸이 없고 이번에 받을 칸은 1일차다. | [정상] IsDayClaimed — 7, 12-10이면 1~7일차 false / [정상] GetHighlightedDay — 7, 12-10이면 1 |
-| Given 받은 칸 수 7, 마지막 수령일 12월 9일일 때, When 12월 10일로 `TryClaim`을 하면, Then 보상은 젬 10(1일차)이고 받은 칸 수는 1이다. | [정상] TryClaim — 7, 12-10이면 true, 젬 10 / ClaimedCount 1 |
-| Given 받은 칸 수 7, 마지막 수령일 12월 9일일 때, When 12월 9일로 `TryClaim`을 하면, Then 실패하고 받은 칸 수는 7 그대로다. | [경계] TryClaim — 7, 같은 날 12-09면 false / ClaimedCount 7 그대로 |
-| Given 받은 칸 수 7, 마지막 수령일 12월 9일일 때, When 며칠을 건너 12월 20일로 `TryClaim`을 하면, Then 보상은 1일차 보상이고 받은 칸 수는 1이다. | [경계] TryClaim — 7, 12-20이면 젬 10 / ClaimedCount 1 |
+
+| 완료 조건 (EditMode)                                                                                       | 시나리오                                                                                             |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| Given 받은 칸 수 6, 마지막 수령일 12월 8일일 때, When 12월 9일로 칸 표시를 계산하면, Then 1\~6일차는 받은 칸이고 이번에 받을 칸(강조)은 7일차다.    | \[정상\] IsDayClaimed — 6, 12-09면 1\~6일차 true / 7일차 false / \[정상\] GetHighlightedDay — 6, 12-09면 7 |
+| Given 받은 칸 수 6, 마지막 수령일 12월 8일일 때, When 12월 9일로 `TryClaim`을 하면, Then 보상은 젬 100(7일차)이고 받은 칸 수는 7이다.     | \[정상\] TryClaim — 6, 12-09면 젬 100 / ClaimedCount 7                                               |
+| Given 받은 칸 수 7, 마지막 수령일 12월 9일일 때, When 12월 9일로 칸 표시를 계산하면, Then 7칸 모두 받은 칸이고 강조할 칸은 없다.               | \[정상\] IsDayClaimed — 7, 12-09면 1\~7일차 true / \[정상\] GetHighlightedDay — 7, 12-09면 null          |
+| Given 받은 칸 수 7, 마지막 수령일 12월 9일일 때, When 12월 10일로 칸 표시를 계산하면, Then 받은 칸이 없고 이번에 받을 칸은 1일차다.             | \[정상\] IsDayClaimed — 7, 12-10이면 1\~7일차 false / \[정상\] GetHighlightedDay — 7, 12-10이면 1          |
+| Given 받은 칸 수 7, 마지막 수령일 12월 9일일 때, When 12월 10일로 `TryClaim`을 하면, Then 보상은 젬 10(1일차)이고 받은 칸 수는 1이다.     | \[정상\] TryClaim — 7, 12-10이면 true, 젬 10 / ClaimedCount 1                                         |
+| Given 받은 칸 수 7, 마지막 수령일 12월 9일일 때, When 12월 9일로 `TryClaim`을 하면, Then 실패하고 받은 칸 수는 7 그대로다.              | \[경계\] TryClaim — 7, 같은 날 12-09면 false / ClaimedCount 7 그대로                                      |
+| Given 받은 칸 수 7, 마지막 수령일 12월 9일일 때, When 며칠을 건너 12월 20일로 `TryClaim`을 하면, Then 보상은 1일차 보상이고 받은 칸 수는 1이다. | \[경계\] TryClaim — 7, 12-20이면 젬 10 / ClaimedCount 1                                               |
+
 
 모든 EditMode 완료 조건에 시나리오가 있다.
 
@@ -108,7 +112,7 @@
 
 ## 4. Play로 확인
 
-- [ ] Given 저장된 받은 칸 수를 6, 마지막 수령일을 어제로 바꿨을 때, When 창을 열면, Then 1~6일차가 체크되고 7일차가 강조되고 수령 버튼이 활성이다.
-- [ ] Given 위 상태에서, When 수령 버튼을 누르면, Then 젬이 100 늘고, 7칸 모두 체크되고, 어느 칸도 강조되지 않고, 수령 버튼이 회색이다.
-- [ ] Given 7일차를 받은 상태에서 저장된 마지막 수령일을 어제로 바꿨을 때, When Play를 시작해 창을 열면, Then 체크가 모두 꺼지고, 1일차가 강조되고, 수령 버튼이 활성이다.
-- [ ] Given 위 상태에서, When 수령 버튼을 누르면, Then 젬이 10 늘고 1일차만 체크된다.
+- [x] Given 저장된 받은 칸 수를 6, 마지막 수령일을 어제로 바꿨을 때, When 창을 열면, Then 1~6일차가 체크되고 7일차가 강조되고 수령 버튼이 활성이다.
+- [x] Given 위 상태에서, When 수령 버튼을 누르면, Then 젬이 100 늘고, 7칸 모두 체크되고, 어느 칸도 강조되지 않고, 수령 버튼이 회색이다.
+- [x] Given 7일차를 받은 상태에서 저장된 마지막 수령일을 어제로 바꿨을 때, When Play를 시작해 창을 열면, Then 체크가 모두 꺼지고, 1일차가 강조되고, 수령 버튼이 활성이다.
+- [x] Given 위 상태에서, When 수령 버튼을 누르면, Then 젬이 10 늘고 1일차만 체크된다.

@@ -8,6 +8,14 @@ public class AttendanceReward
     [SerializeField] private CurrencyType _type;
     [SerializeField] private double _amount;
 
+    // 서버 표처럼 코드에서 만들 때 쓰는 생성자 (값 검증은 Attendance가 한다)
+    public AttendanceReward(CurrencyType type, double amount)
+    {
+        // 재화 종류와 수량을 담는다.
+        _type = type;
+        _amount = amount;
+    }
+
     // 보상 재화 종류
     public CurrencyType Type => _type;
 

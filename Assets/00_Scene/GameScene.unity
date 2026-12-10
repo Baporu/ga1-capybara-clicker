@@ -318,7 +318,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e9eae5af6cd94d4f95ae8edffb230f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttendanceManager
-  _rewardTable: {fileID: 11400000, guid: f340a285f420a404783d1726622b42be, type: 2}
+  _rewardCsvUrl: http://127.0.0.1:8000/tables/attendance_reward
+  _fallbackRewardTable: {fileID: 11400000, guid: f340a285f420a404783d1726622b42be, type: 2}
 --- !u!1 &241105800 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5172437073193110396, guid: 4ced09bd9296043bdb27a59093ee7ae1, type: 3}

@@ -49,12 +49,20 @@ public class UI_AttendancePopup : MonoBehaviour
 
     private void Refresh()
     {
-        // 1단계: 출석 상태와 강조할 칸을 읽는다.
+        // 1단계: 출석 상태를 읽는다. 보상 표를 아직 받지 못했으면 수령을 막고 그리지 않는다.
         AttendanceManager manager = AttendanceManager.Instance;
         IReadOnlyAttendance attendance = manager.Get();
+        if (attendance == null)
+        {
+            _claimButton.interactable = false;
+            _messageText.SetActive(false);
+            return;
+        }
+
+        // 2단계: 강조할 칸을 읽는다.
         int? highlightedDay = manager.GetHighlightedDay();
 
-        // 2단계: 칸마다 일차, 보상, 받은 칸 체크, 강조를 그린다.
+        // 3단계: 칸마다 일차, 보상, 받은 칸 체크, 강조를 그린다.
         for (int i = 0; i < _slots.Length; i++)
         {
             int day = i + 1;
@@ -64,7 +72,7 @@ public class UI_AttendancePopup : MonoBehaviour
             _slots[i].Set(day, reward, isChecked, isHighlighted);
         }
 
-        // 3단계: 오늘 수령할 수 있을 때만 수령 버튼을 켜고 안내 문구를 보인다.
+        // 4단계: 오늘 수령할 수 있을 때만 수령 버튼을 켜고 안내 문구를 보인다.
         bool canClaim = _claimUseCase.CanExecute();
         _claimButton.interactable = canClaim;
         _messageText.SetActive(canClaim);

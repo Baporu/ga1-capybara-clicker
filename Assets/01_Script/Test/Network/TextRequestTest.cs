@@ -7,6 +7,11 @@ public class TextRequestTest : MonoBehaviour
 {
     // 0. URL: 특정 데이터가 있는 '주소'
     [SerializeField] private string _url = "https://www.google.com";
+    // add, sub, mul, div
+    [SerializeField] private string _operation = "add";
+    [SerializeField] private int _number1 = 20;
+    [SerializeField] private int _number2 = 30;
+
 
     private void Start()
     {
@@ -21,8 +26,10 @@ public class TextRequestTest : MonoBehaviour
 
         // Hyper Text = 링크가 있는 문자열
 
+        string finalUrl = $"{_url}/{_operation}?number1={_number1}&number2={_number2}";
+
         // 1. 주소로 보낼 요청 객체를 만든다.
-        UnityWebRequest request = UnityWebRequest.Get(_url);
+        UnityWebRequest request = UnityWebRequest.Get(finalUrl);
 
         // 2. 요청을 보낸다.
         yield return request.SendWebRequest();

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -33,7 +34,7 @@ public class UI_Calculate : MonoBehaviour
         }
     }
 
-    private void Calculate(OperationType operation)
+    private async void Calculate(OperationType operation)
     {
         if (!int.TryParse(_inputField1.text, out int number1) || !int.TryParse(_inputField2.text, out int number2))
         {
@@ -47,11 +48,15 @@ public class UI_Calculate : MonoBehaviour
             return;
         }
 
-        StopAllCoroutines();
-        StartCoroutine(GetCalculation(operation, number1, number2));
+        // 1. 결과 값을 네트워크로 받아오고
+        // 호출과 결과 값을 기다릴 수 있고 UI와 분리할 수도 있다.
+        string result = await GetCalculation(operation, number1, number2);
+
+        // 2. 그 결과 값을 UI에 적용하고 싶다.
+        _resultText.text = result;
     }
 
-    private IEnumerator GetCalculation(OperationType operation, int number1, int number2)
+    private async Task<string> GetCalculation(OperationType operation, int number1, int number2)
     {
         string finalUrl = $"{_url}/{operation.ToString()}?number1={number1}&number2={number2}";
         Debug.Log(finalUrl);
@@ -60,16 +65,15 @@ public class UI_Calculate : MonoBehaviour
         UnityWebRequest request = UnityWebRequest.Get(finalUrl);
 
         // 2. 요청을 보낸다.
-        yield return request.SendWebRequest();
+        await request.SendWebRequest();
 
         // 3. 요청이 실패한다면 이유를 확인한다.
         if (request.result != UnityWebRequest.Result.Success)
         {
             Debug.LogError($"텍스트를 받지 못 했습니다: {request.result}, {request.error}");
-            yield break;
+            return null;
         }
 
-        // 4. 응답의 데이터를 확인한다.
-        _resultText.text = request.downloadHandler.text;
+        return request.downloadHandler.text;
     }
 }

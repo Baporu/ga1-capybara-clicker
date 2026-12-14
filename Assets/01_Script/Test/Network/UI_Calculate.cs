@@ -1,20 +1,28 @@
-using System.Collections;
+using System;
 using System.Threading.Tasks;
+using Newtonsoft.Json.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.UI;
 
-public enum OperationType
+// Calculate/Add가 반환해주는 JSON <-> Class 직렬화 객체
+[Serializable]
+public class CalculateResult
 {
-    add,
-    sub,
-    mul,
-    div
+    public float result;
 }
 
 public class UI_Calculate : MonoBehaviour
 {
+    public enum OperationType
+    {
+        add,
+        sub,
+        mul,
+        div
+    }
+
     [SerializeField] private string _url = "http://127.0.0.1:8000/calculate";
     [SerializeField] private TMP_InputField _inputField1;
     [SerializeField] private TMP_InputField _inputField2;
@@ -53,7 +61,15 @@ public class UI_Calculate : MonoBehaviour
         string result = await GetCalculation(operation, number1, number2);
 
         // 2. 그 결과 값을 UI에 적용하고 싶다.
-        _resultText.text = result;
+        // result = {"result" : 50}
+
+        /*
+         * JObject jsonText = result;
+         * _resultText.text = jsonText["result"].ToString();
+         */
+
+        CalculateResult calculateResult = JsonUtility.FromJson<CalculateResult>(result);
+        _resultText.text = calculateResult.result.ToString();
     }
 
     private async Task<string> GetCalculation(OperationType operation, int number1, int number2)

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-// lol.stringtable.json의 entries 객체를 키-값 사전으로 읽는 경량 파서 (36MB라 JsonUtility로는 못 읽는다)
+// lol.stringtable.json의 entries 객체를 키-값 사전으로 읽는 경량 파서 (36MB라 JsonUtility로는 못 읽는다). 해시 키도 그대로 담는다.
 public static class StringTableParser
 {
     public static Dictionary<string, string> ParseEntries(string json)
@@ -32,16 +32,10 @@ public static class StringTableParser
                 break;
             }
 
+            // 3. 해시 키({...})도 버리지 않는다. 단계별 문장 등은 해시 키로만 들어 있다.
             string key = ReadString(json, ref index);
             SkipSeparators(json, ref index);
             string value = ReadString(json, ref index);
-
-            // 3. 이름을 알 수 없는 해시 키({...})는 버린다.
-            if (key.StartsWith("{", StringComparison.Ordinal))
-            {
-                continue;
-            }
-
             result[key] = value;
         }
 

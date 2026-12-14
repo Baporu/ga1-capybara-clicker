@@ -13,6 +13,8 @@ public class AugmentTooltipEntry
     public string augmentLargeIconPath;
     public string key;
     public string text;
+    public string summaryKey;
+    public string summary;
 }
 
 

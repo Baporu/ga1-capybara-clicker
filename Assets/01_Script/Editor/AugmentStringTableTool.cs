@@ -1,35 +1,43 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using Newtonsoft.Json.Linq;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Networking;
 
-// 증강 목록과 스트링 테이블을 받아 증강별 설명문 JSON을 만들거나, 스트링 테이블 원본만 받는 에디터 창
+// 증강 목록, 아수라장 모드 데이터, 스트링 테이블을 받아 변수를 채운 증강별 설명문 JSON을 만들거나, 스트링 테이블 원본만 받는 에디터 창
 public class AugmentStringTableTool : EditorWindow
 {
     private const string BaseUrl = "https://raw.communitydragon.org";
     private const string AugmentListPath = "plugins/rcp-be-lol-game-data/global/ko_kr/v1/cherry-augments.json";
     private const string ModeListPath = "plugins/rcp-be-lol-game-data/global/ko_kr/v1/augment-lists.json";
+    private const string KiwiBinPath = "game/maps/modespecificdata/kiwi.bin.json";
     private const string AramModeName = "KIWI";
     private const string StringTablePath = "game/ko_kr/data/menu/en_us/lol.stringtable.json";
     private const string OutputPath = "Assets/07_Data/AugmentTooltips.json";
     private const string RawFolder = "Library/AugmentData";
     private const string RawFileName = "lol.stringtable.json";
+    private const string SpellNameKey = "SpellName";
+    private const string QuestRequirementKey = "QuestRequirement";
     private const int TimeoutSeconds = 300;
+
+    // 툴팁이 이 글자 수(공백 제외)보다 짧으면 요약을 대신 쓴다.
+    private const int MinTooltipLength = 10;
 
     private enum Step
     {
         Idle,
         AugmentList,
         ModeList,
+        KiwiBin,
         StringTable
     }
 
     // 스트링 테이블을 받을 패치 버전
     [SerializeField] private string _stringTablePatch = "latest";
 
-    // 증강 목록을 받을 패치 버전
+    // 증강 목록과 아수라장 모드 데이터를 받을 패치 버전
     [SerializeField] private string _augmentPatch = "16.24";
 
     private Step _step = Step.Idle;
@@ -38,6 +46,7 @@ public class AugmentStringTableTool : EditorWindow
     private string _currentUrl;
     private string _augmentJson;
     private string _modeListJson;
+    private string _kiwiBinJson;
 
 
     [MenuItem("Tools/Augment/String Table")]
@@ -52,7 +61,7 @@ public class AugmentStringTableTool : EditorWindow
         // 1. 패치 버전 입력칸을 그린다.
         EditorGUILayout.LabelField("패치 버전", EditorStyles.boldLabel);
         _stringTablePatch = EditorGUILayout.TextField("스트링 테이블", _stringTablePatch);
-        _augmentPatch = EditorGUILayout.TextField("증강 목록", _augmentPatch);
+        _augmentPatch = EditorGUILayout.TextField("증강 목록·모드 데이터", _augmentPatch);
         EditorGUILayout.Space();
 
         // 2. 받는 중에는 버튼을 막는다.
@@ -157,6 +166,15 @@ public class AugmentStringTableTool : EditorWindow
         if (finishedStep == Step.ModeList)
         {
             _modeListJson = _request.downloadHandler.text;
+            string kiwiBinUrl = GetKiwiBinUrl();
+            DisposeRequest();
+            BeginRequest(Step.KiwiBin, kiwiBinUrl);
+            return;
+        }
+
+        if (finishedStep == Step.KiwiBin)
+        {
+            _kiwiBinJson = _request.downloadHandler.text;
             string tableUrl = GetStringTableUrl();
             DisposeRequest();
             BeginRequest(Step.StringTable, tableUrl);
@@ -172,7 +190,7 @@ public class AugmentStringTableTool : EditorWindow
             return;
         }
 
-        BuildAndSave(_augmentJson, _modeListJson, tableJson);
+        BuildAndSave(_augmentJson, _modeListJson, _kiwiBinJson, tableJson);
     }
 
     private void SaveRaw(byte[] bytes)
@@ -185,7 +203,7 @@ public class AugmentStringTableTool : EditorWindow
         Debug.Log($"스트링 테이블 원본 저장: {path} ({megabytes:F1}MB)");
     }
 
-    private void BuildAndSave(string augmentJson, string modeListJson, string tableJson)
+    private void BuildAndSave(string augmentJson, string modeListJson, string kiwiBinJson, string tableJson)
     {
         // 1. 증강 목록을 읽는다. 루트가 배열이라 감싸서 파싱한다.
         string wrapped = $"{{\"items\":{augmentJson}}}";
@@ -203,52 +221,196 @@ public class AugmentStringTableTool : EditorWindow
             return;
         }
 
-        // 3. 스트링 테이블을 읽는다.
+        // 3. 아수라장 모드 데이터와 스트링 테이블을 읽는다.
+        KiwiBinData bin = new KiwiBinData(kiwiBinJson);
         Dictionary<string, string> table = StringTableParser.ParseEntries(tableJson);
-        Debug.Log($"스트링 테이블 {table.Count}개 읽음 (해시 키 제외)");
+        Debug.Log($"모드 데이터 증강 {bin.AugmentCount}개, 스트링 테이블 {table.Count}개 읽음");
 
-        // 4. 증강마다 키를 찾아 결과 목록을 만든다.
-        AugmentKeyMatcher matcher = new AugmentKeyMatcher(table);
+        // 4. 다른 스펠의 값을 찾을 때 같은 스펠을 다시 계산하지 않도록 담아 둔다.
+        Dictionary<string, SpellValueTable> spellCache = new Dictionary<string, SpellValueTable>();
+        AugmentTooltipBuilder builder = new AugmentTooltipBuilder(
+            key => LookupString(table, key),
+            scriptName => LookupSpellValues(bin, spellCache, scriptName));
+
+        // 5. 증강마다 모드 데이터에 적힌 키로 설명을 만든다.
         AugmentTooltipFile file = new AugmentTooltipFile();
         file.patch = _augmentPatch;
         file.entries = new List<AugmentTooltipEntry>();
-        List<string> unmatched = new List<string>();
+        List<string> missing = new List<string>();
+        List<string> fallbacks = new List<string>();
+        List<string> partials = new List<string>();
         foreach (AugmentData augment in filtered)
         {
-            bool found = matcher.TryMatch(augment, out string key, out string text);
-            if (!found)
+            if (!bin.TryGetAugment(augment.id, out JObject binAugment))
             {
-                unmatched.Add($"{augment.augmentNameId}({augment.nameTRA})");
+                missing.Add($"{augment.augmentNameId}({augment.nameTRA})");
                 continue;
             }
 
-            AugmentTooltipEntry entry = new AugmentTooltipEntry();
-            entry.id = augment.id;
-            entry.augmentNameId = augment.augmentNameId;
-            entry.nameKo = augment.nameTRA;
-            entry.rarity = augment.rarity;
-            entry.augmentSmallIconPath = augment.augmentSmallIconPath;
-            entry.augmentLargeIconPath = augment.augmentLargeIconPath;
-            entry.key = key;
-            entry.text = text;
+            List<string> unresolved = new List<string>();
+            AugmentTooltipEntry entry = CreateEntry(augment, binAugment, bin, builder, table, unresolved, out bool usedSummary);
             file.entries.Add(entry);
+            if (usedSummary)
+            {
+                fallbacks.Add(augment.nameTRA);
+            }
+
+            if (unresolved.Count > 0)
+            {
+                string names = string.Join(", ", unresolved);
+                partials.Add($"{augment.nameTRA}({augment.id}): {names}");
+            }
         }
 
         file.entries.Sort((a, b) => a.id.CompareTo(b.id));
 
-        // 5. JSON으로 저장하고 에셋을 갱신한다.
+        // 6. JSON으로 저장하고 에셋을 갱신한다.
         string output = JsonUtility.ToJson(file, true);
         File.WriteAllText(OutputPath, output, new UTF8Encoding(false));
         AssetDatabase.ImportAsset(OutputPath);
 
-        // 6. 결과를 요약해 로그로 남긴다.
-        int total = filtered.Count;
-        int matched = file.entries.Count;
-        Debug.Log($"증강 설명 저장: {OutputPath}, 매칭 {matched}/{total}");
-        if (unmatched.Count > 0)
+        // 7. 결과를 요약해 로그로 남긴다.
+        LogResult(filtered.Count, file.entries.Count, missing, fallbacks, partials);
+    }
+
+    private static AugmentTooltipEntry CreateEntry(AugmentData augment, JObject binAugment, KiwiBinData bin, AugmentTooltipBuilder builder,
+        Dictionary<string, string> table, List<string> unresolved, out bool usedSummary)
+    {
+        // 1. 증강의 스펠 값과 계산식으로 변수 사전을 만든다.
+        List<JObject> spells = bin.GetSpells(binAugment);
+        SpellValueTable values = new SpellValueTable();
+        SpellCalculationRenderer.Fill(values, spells);
+
+        // 2. 퀘스트 목표와 스킬 슬롯을 더한다.
+        if (bin.TryGetQuestRequirement(binAugment, out string requirement))
         {
-            string names = string.Join(", ", unmatched);
-            Debug.LogWarning($"설명 없음 {unmatched.Count}개 (AugmentKeyOverrides에 추가하세요): {names}");
+            values.TryAddText(QuestRequirementKey, requirement);
+        }
+
+        string slot = AugmentTooltipBuilder.GuessSpellSlot(augment.augmentNameId, values);
+        if (slot != null)
+        {
+            values.TryAddText(SpellNameKey, slot);
+        }
+
+        // 3. 모드 데이터에 적힌 툴팁 키와 요약 키로 원문을 찾는다.
+        string tooltipKey = GetLowerKey(binAugment, "AugmentTooltipTra");
+        string summaryKey = GetLowerKey(binAugment, "DescriptionTra");
+        string tooltipRaw = LookupString(table, tooltipKey);
+        string summaryRaw = LookupString(table, summaryKey);
+
+        // 4. 변수를 채운 일반 텍스트를 만든다.
+        List<string> tooltipUnresolved = new List<string>();
+        List<string> summaryUnresolved = new List<string>();
+        string tooltip = builder.Build(tooltipRaw, values, tooltipUnresolved);
+        string summary = builder.Build(summaryRaw, values, summaryUnresolved);
+
+        // 5. 툴팁이 거의 비었으면 요약을 대신 쓴다.
+        string compact = tooltip.Replace(" ", string.Empty);
+        usedSummary = compact.Length < MinTooltipLength;
+        List<string> textUnresolved = usedSummary ? summaryUnresolved : tooltipUnresolved;
+        AddDistinct(unresolved, textUnresolved);
+        AddDistinct(unresolved, summaryUnresolved);
+
+        // 6. 결과 항목을 채운다. 이름, 등급, 아이콘은 증강 목록의 값을 쓴다.
+        AugmentTooltipEntry entry = new AugmentTooltipEntry();
+        entry.id = augment.id;
+        entry.augmentNameId = augment.augmentNameId;
+        entry.nameKo = augment.nameTRA;
+        entry.rarity = augment.rarity;
+        entry.augmentSmallIconPath = augment.augmentSmallIconPath;
+        entry.augmentLargeIconPath = augment.augmentLargeIconPath;
+        entry.key = tooltipKey;
+        entry.text = usedSummary ? summary : tooltip;
+        entry.summaryKey = summaryKey;
+        entry.summary = summary;
+        return entry;
+    }
+
+    private static string LookupString(Dictionary<string, string> table, string key)
+    {
+        // 1. 키가 없으면 찾지 않는다.
+        if (string.IsNullOrEmpty(key))
+        {
+            return null;
+        }
+
+        // 2. 평문 키로 먼저 찾는다.
+        string lower = key.ToLowerInvariant();
+        if (table.TryGetValue(lower, out string text))
+        {
+            return text;
+        }
+
+        // 3. 없으면 해시 키로 찾는다.
+        string hashKey = StringTableHash.GetStringKey(lower);
+        table.TryGetValue(hashKey, out text);
+        return text;
+    }
+
+    private static SpellValueTable LookupSpellValues(KiwiBinData bin, Dictionary<string, SpellValueTable> cache, string scriptName)
+    {
+        // 1. 이미 계산했으면 그것을 쓴다.
+        if (cache.TryGetValue(scriptName, out SpellValueTable cached))
+        {
+            return cached;
+        }
+
+        // 2. 스펠을 찾아 변수 사전을 만든다. 없으면 null을 기억한다.
+        JObject spell = bin.FindSpellByScript(scriptName);
+        SpellValueTable values = null;
+        if (spell != null)
+        {
+            values = new SpellValueTable();
+            List<JObject> spells = new List<JObject> { spell };
+            SpellCalculationRenderer.Fill(values, spells);
+        }
+
+        cache[scriptName] = values;
+        return values;
+    }
+
+    private static string GetLowerKey(JObject binAugment, string field)
+    {
+        // 모드 데이터의 키를 스트링 테이블 형식(소문자)으로 꺼낸다.
+        string key = (string)binAugment[field];
+        return key?.ToLowerInvariant();
+    }
+
+    private static void AddDistinct(List<string> target, List<string> source)
+    {
+        // 겹치지 않게 더한다.
+        foreach (string item in source)
+        {
+            if (!target.Contains(item))
+            {
+                target.Add(item);
+            }
+        }
+    }
+
+    private static void LogResult(int total, int saved, List<string> missing, List<string> fallbacks, List<string> partials)
+    {
+        // 1. 저장 결과를 알린다.
+        Debug.Log($"증강 설명 저장: {OutputPath}, {saved}/{total}개");
+
+        // 2. 모드 데이터에 없는 증강, 요약으로 대신한 증강, 변수가 빠진 증강을 알린다.
+        if (missing.Count > 0)
+        {
+            string names = string.Join(", ", missing);
+            Debug.LogWarning($"모드 데이터에 없어 뺀 증강 {missing.Count}개: {names}");
+        }
+
+        if (fallbacks.Count > 0)
+        {
+            string names = string.Join(", ", fallbacks);
+            Debug.LogWarning($"툴팁이 비어 요약을 쓴 증강 {fallbacks.Count}개: {names}");
+        }
+
+        if (partials.Count > 0)
+        {
+            string lines = string.Join("\n", partials);
+            Debug.LogWarning($"채우지 못한 변수가 있는 증강 {partials.Count}개 (그 자리는 비웠습니다):\n{lines}");
         }
     }
 
@@ -322,6 +484,8 @@ public class AugmentStringTableTool : EditorWindow
                 return "증강 목록 받는 중";
             case Step.ModeList:
                 return "모드별 증강 목록 받는 중";
+            case Step.KiwiBin:
+                return "아수라장 모드 데이터 받는 중";
             default:
                 return "스트링 테이블 받는 중";
         }
@@ -331,6 +495,12 @@ public class AugmentStringTableTool : EditorWindow
     {
         // 패치 버전을 끼워 모드별 증강 목록 주소를 만든다.
         return $"{BaseUrl}/{_augmentPatch}/{ModeListPath}";
+    }
+
+    private string GetKiwiBinUrl()
+    {
+        // 패치 버전을 끼워 아수라장 모드 데이터 주소를 만든다.
+        return $"{BaseUrl}/{_augmentPatch}/{KiwiBinPath}";
     }
 
     private string GetStringTableUrl()

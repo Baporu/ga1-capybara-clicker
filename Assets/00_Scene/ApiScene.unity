@@ -1169,7 +1169,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AramDataManager
   _tooltipJson: {fileID: 4900000, guid: a47582f0567f56d46b76fbf647c6e08b, type: 3}
-  _sheetCsvUrl: https://docs.google.com/spreadsheets/d/18h4zR0VqhQxCxZhWqZamsLGDYwhB0XAWDBxCtiYSaX4/export?format=csv&gid=2101323146
+  _sheetCsvUrl: https://docs.google.com/spreadsheets/d/1GnhOm9Vbfn0jZxRNMBlSzv456MUUtY83wcU5hY8WFQQ/export?format=csv
 --- !u!4 &224198735
 Transform:
   m_ObjectHideFlags: 0

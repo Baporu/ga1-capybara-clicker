@@ -1,0 +1,2445 @@
+{
+    "patch": "16.24",
+    "entries": [
+        {
+            "id": 1001,
+            "augmentNameId": "ARAM_ImTheJuggernaut",
+            "nameKo": "거인의 결의",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/IAmTheJuggernaut_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/IAmTheJuggernaut_large.png",
+            "key": "kiwi_augment_imthejuggernaut_tooltip",
+            "text": "챔피언에게 피해를 입히거나 받으면 @Stack_Duration@초 동안 <keyword>전쟁기계 출동</keyword> @StacksPerHit@중첩을 얻습니다. <keyword>전쟁기계 출동</keyword> @Stacks_Max@중첩마다 <attention>적응형 능력치를 @Calc_AF@</attention>, <scaleArmor>방어력을 @Calc_Defenses@</scaleArmor>, <scaleMR>마법 저항력을 @Calc_Defenses@</scaleMR>, <attention>크기를 @Calc_Size@</attention>, <status>강인함을 @Calc_Tenacity@</status> 얻습니다.<br><br><rules>중첩 수가 많을수록 중첩이 빠르게 사라집니다.<br>최대 전쟁기계 출동 레벨: @f1.0@</rules>"
+        },
+        {
+            "id": 1002,
+            "augmentNameId": "ARAM_ApexInventor",
+            "nameKo": "최첨단 발명가",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ApexInventor_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ApexInventor_large.png",
+            "key": "cherry_apexinventor_tooltip",
+            "text": "<scaleBonus>아이템 가속이 @ItemHaste@</scaleBonus> 증가합니다. (@TooltipCDR@%의 아이템 재사용 대기시간 감소 효과와 동일)<br><br><rules>아이템 가속은 모든 아이템 스킬의 재사용 대기시간%i:cooldown%을 감소시킵니다.</rules>"
+        },
+        {
+            "id": 1004,
+            "augmentNameId": "ARAM_BacktoBasics",
+            "nameKo": "기본으로 돌아가기",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BackToBasics_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BackToBasics_large.png",
+            "key": "cherry_backtobasics_tooltip",
+            "text": "궁극기가 봉인됩니다. 스킬 피해량이 @DamageAmp*100@% 증가합니다. <healing>체력 회복량</healing>, <shield>보호막 흡수량</shield>이 증가하고 <scaleAbilityHaste>@Haste@의 스킬 가속</scaleAbilityHaste>을 얻습니다."
+        },
+        {
+            "id": 1005,
+            "augmentNameId": "ARAM_WeeWooWeeWoo",
+            "nameKo": "삐뽀삐뽀",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/WeeWooWeeWoo_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/WeeWooWeeWoo_large.png",
+            "key": "kiwi_augment_weeewooweewoo_tooltip",
+            "text": "주변 아군을 향해 이동할 때 해당 아군의 <scaleHealth>잃은 체력</scaleHealth>에 비례해 <speed>이동 속도가 @Calc_Move_Speed_Max@</speed>까지 증가합니다. 또한 <scaleHealth>대상 잃은 체력</scaleHealth>에 비례해 <healing>체력 회복량</healing> 및 <shield>보호막 흡수량</shield>이 @Calc_HS_Amp_Max@까지 증가합니다.<br><br><rules>추가 체력 회복량: @f1.0@<br>추가 보호막 흡수량: @f2.0@</rules>"
+        },
+        {
+            "id": 1006,
+            "augmentNameId": "ARAM_BladeWaltz",
+            "nameKo": "검무",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BladeWaltz_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BladeWaltz_large.png",
+            "key": "kiwi_bladewaltz_tooltip",
+            "text": "적에게 돌진해 반복해서 @Damage@의 피해를 @TotalHits@회 입히는 동안 대상으로 지정되지 않습니다. (적중 시 피해량의 50%)"
+        },
+        {
+            "id": 1007,
+            "augmentNameId": "ARAM_BluntForce",
+            "nameKo": "육중한 힘",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BluntForce_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BluntForce_large.png",
+            "key": "cherry_bluntforce_tooltip",
+            "text": "<scaleAD>공격력이 @ADAmp*100@% (@f1@)</scaleAD> 증가합니다."
+        },
+        {
+            "id": 1011,
+            "augmentNameId": "ARAM_CantTouchThis",
+            "nameKo": "난공불락",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/CantTouchThis_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/CantTouchThis_large.png",
+            "key": "cherry_canttouchthis_tooltip",
+            "text": "<attention>궁극기</attention>를 사용하면 @InvulnDuration@초 동안 <status>무적</status> 상태가 됩니다. (재사용 대기시간 @Cooldown@초)"
+        },
+        {
+            "id": 1013,
+            "augmentNameId": "ARAM_CelestialBody",
+            "nameKo": "천상의 신체",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/CelestialBody_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/CelestialBody_large.png",
+            "key": "cherry_celestialbody_tooltip",
+            "text": "<scaleHealth>@Health@의 체력</scaleHealth>을 얻지만, 피해량이 @DamageReduction*100@% 감소합니다."
+        },
+        {
+            "id": 1015,
+            "augmentNameId": "ARAM_CircleofDeath",
+            "nameKo": "죽음의 순환",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/CircleOfDeath_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/CircleOfDeath_large.png",
+            "key": "kiwi_circleofdeath_tooltip",
+            "text": "<health>체력을 회복</health>하거나 <health>체력을 재생</health>하면 가장 가까운 적 챔피언에게 <magicDamage>해당 수치의 @HealToDamageConversion*100@%만큼 마법 피해</magicDamage>를 입힙니다.<br><br>입힌 피해량: @f2@"
+        },
+        {
+            "id": 1018,
+            "augmentNameId": "ARAM_CourageoftheColossus",
+            "nameKo": "거석상의 용기",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/CourageOfTheColossus_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/CourageOfTheColossus_large.png",
+            "key": "cherry_courageofthecolossus_tooltip",
+            "text": "적 챔피언을 <status>이동 불가</status> 상태로 만들거나 <status>이동 스킬을 사용할 수 없게</status> 하면 <shield>@TotalShield@의 보호막</shield>을 얻습니다.<br><br>이번 라운드에 생성한 보호막: @f1@<br>생성한 총 보호막: @f2@"
+        },
+        {
+            "id": 1019,
+            "augmentNameId": "ARAM_Dashing",
+            "nameKo": "돌진",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Dashing_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Dashing_large.png",
+            "key": "cherry_dashing_tooltip",
+            "text": "돌진, 도약, 점멸, 순간이동 스킬의 <scaleAbilityHaste>스킬 가속이 @Haste@</scaleAbilityHaste>만큼 증가합니다."
+        },
+        {
+            "id": 1020,
+            "augmentNameId": "ARAM_DawnbringersResolve",
+            "nameKo": "빛의 인도자 결의",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DawnbringersResolve_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DawnbringersResolve_large.png",
+            "key": "cherry_dawnbringersresolve_tooltip",
+            "text": "{{Cherry_DawnbringersResolve_Summary}}"
+        },
+        {
+            "id": 1022,
+            "augmentNameId": "ARAM_Deft",
+            "nameKo": "능수능란",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Deft_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Deft_large.png",
+            "key": "cherry_deft_tooltip",
+            "text": "%i:scaleAS% @AttackSpeed*100@%의 <speed>공격 속도</speed>를 얻습니다."
+        },
+        {
+            "id": 1025,
+            "augmentNameId": "ARAM_DiveBomber",
+            "nameKo": "폭격기",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DiveBomber_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DiveBomber_large.png",
+            "key": "kiwi_divebomber_tooltip",
+            "text": "사망 시 폭발하여 주변 적에게 <trueDamage>대상 최대 체력의 @PercentMaxHPDamage*100@%에 해당하는 고정 피해</trueDamage>를 입힙니다.<br><br>입힌 피해량: @f2@"
+        },
+        {
+            "id": 1026,
+            "augmentNameId": "ARAM_DontBlink",
+            "nameKo": "속전속결",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DontBlink_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DontBlink_large.png",
+            "key": "kiwi_dontblink_tooltip",
+            "text": "대상보다 <speed>이동 속도가 10</speed> 높을 때마다 추가 피해량이 @BonusDamagePerMSDifference*1000@% 증가합니다.<br><br>추가 피해량: @f2@"
+        },
+        {
+            "id": 1027,
+            "augmentNameId": "ARAM_Earthwake",
+            "nameKo": "대지의 각성",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Earthwake_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Earthwake_large.png",
+            "key": "kiwi_earthwake_tooltip",
+            "text": "돌진, 도약, 점멸, 순간이동 스킬이 1초 후에 폭발하는 흔적을 남기고 <physicalDamage>@Damage@의 물리 피해</physicalDamage>를 입힙니다.<br><br>입힌 피해량: 총 @f2@"
+        },
+        {
+            "id": 1028,
+            "augmentNameId": "ARAM_Erosion",
+            "nameKo": "부식",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Erosion_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Erosion_large.png",
+            "key": "cherry_erosion_tooltip",
+            "text": "적에게 피해를 입히면 @ShredDuration@초 동안 <scaleArmor>방어력</scaleArmor> 및 <scaleMR>마법 저항력</scaleMR>을 @Shred*100@% 감소시킵니다. 최대 @MaxStacks@회 중첩되어 @MaxShredTooltipOnly@%까지 감소합니다. "
+        },
+        {
+            "id": 1029,
+            "augmentNameId": "ARAM_EtherealWeapon",
+            "nameKo": "환영 무기",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/EtherealWeapon_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/EtherealWeapon_large.png",
+            "key": "kiwi_etherealweapon_tooltip",
+            "text": "스킬이 {{ Item_Keyword_OnHit }} 효과를 적용합니다. 대상마다 1초의 재사용 대기시간이 적용됩니다.<br><br>발동 횟수: @f2@"
+        },
+        {
+            "id": 1030,
+            "augmentNameId": "ARAM_Eureka",
+            "nameKo": "유레카",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Eureka_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Eureka_large.png",
+            "key": "cherry_eureka_tooltip",
+            "text": "<scaleAbilityHaste>스킬 가속이 @APToHasteConversionCalc@</scaleAbilityHaste> 증가합니다."
+        },
+        {
+            "id": 1034,
+            "augmentNameId": "VeilOfWarding",
+            "nameKo": "감시의 장막",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Poltergeist_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Poltergeist_large.png",
+            "key": "kiwi_veilofwarding_summary",
+            "text": "@Cooldown@초마다 적의 다음 스킬을 막아 주는 <attention>주문 방어막</attention>을 생성합니다."
+        },
+        {
+            "id": 1036,
+            "augmentNameId": "ARAM_Firebrand",
+            "nameKo": "화염 낙인",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Firebrand_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Firebrand_large.png",
+            "key": "kiwi_firebrand_tooltip",
+            "text": "기본 공격 시 적에게 <keywordMajor>화상</keywordMajor> 효과를 적용해 @BleedDuration@초 동안 초당 <magicDamage>최대 체력의 @PercentMaxHPDamagePer5Seconds*20@%에 해당하는 마법 피해</magicDamage>를 입힙니다. <keywordMajor>화상</keywordMajor> 효과는 무한히 중첩됩니다.<br><br>입힌 피해량: @f2@"
+        },
+        {
+            "id": 1037,
+            "augmentNameId": "ARAM_FirstAidKit",
+            "nameKo": "응급처치 키트",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/FirstAidKit_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/FirstAidKit_large.png",
+            "key": "cherry_firstaidkit_tooltip",
+            "text": "<healing>체력 회복 및 보호막 효과가 @HealShieldAmp*100@%</healing> 증가합니다."
+        },
+        {
+            "id": 1038,
+            "augmentNameId": "ARAM_FromBeginningToEnd",
+            "nameKo": "시작부터 끝까지",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/FromBeginningToEnd_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/FromBeginningToEnd_large.png",
+            "key": "kiwi_frombeginningtoend_tooltip",
+            "text": "<spellName>선제공격</spellName>과 <spellName>어둠의 수확</spellName> 핵심 룬을 얻습니다.<br><li><spellName>선제공격</spellName>: 적 챔피언과 전투 개시 시 @AugDuration@초 동안 @DamageAmp*100@%의 추가 피해를 입히고 입힌 피해에 따라 골드를 획득합니다.<br><li><spellName>어둠의 수확</spellName>: 체력이 낮은 챔피언에게 피해를 입히면 <lol-uikit-tooltipped-keyword key='LinkTooltip_Description_AdaptiveDmg'>적응형 피해</lol-uikit-tooltipped-keyword>를 입히고 해당 챔피언의 영혼을 수확합니다.<br><br>입힌 피해량: @f2@<br>획득한 골드: @f3@"
+        },
+        {
+            "id": 1041,
+            "augmentNameId": "ARAM_Goliath",
+            "nameKo": "거인",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Goliath_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Goliath_large.png",
+            "key": "cherry_goliath_tooltip",
+            "text": "크기가 커져 <scaleHealth>체력이 @HealthAmp*100@%</scaleHealth> 증가하고 <scaleAF>적응형 능력치가 @AFAmp*100@%</scaleAF> 증가합니다."
+        },
+        {
+            "id": 1044,
+            "augmentNameId": "ARAM_IceCold",
+            "nameKo": "차가운 냉기",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/IceCold_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/IceCold_large.png",
+            "key": "kiwi_icecold_summary",
+            "text": "<status>둔화</status> 효과가 <speed>이동 속도</speed>를 추가로 @ExtraSlowAmount@ 감소시킵니다."
+        },
+        {
+            "id": 1045,
+            "augmentNameId": "ARAM_InfernalConduit",
+            "nameKo": "지옥의 전도체",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/InfernalConduit_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/InfernalConduit_large.png",
+            "key": "kiwi_infernalconduit_tooltip",
+            "text": "스킬 사용 시 무한히 중첩되는 <keywordMajor>화상</keywordMajor> 효과를 적용해 @BleedDuration@초 동안 매초 <magicDamage>@BleedDamagePerSecond@의 마법 피해</magicDamage>를 입힙니다.<br><br>모든 <keywordMajor>화상</keywordMajor> 효과가 적 챔피언에게 피해를 입힐 때마다 기본 스킬의 재사용 대기시간을 @FlatCooldownRefundPerTick@초 감소시킵니다.<br><br>입힌 피해량: @f2@ "
+        },
+        {
+            "id": 1046,
+            "augmentNameId": "ARAM_InfernalSoul",
+            "nameKo": "지옥불 영혼",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/InfernalSoul_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/InfernalSoul_large.png",
+            "key": "cherry_infernalsoul_tooltip",
+            "text": "스킬 또는 기본 공격으로 적을 공격할 때마다 추가 피해를 입히는 지옥불 영혼을 얻습니다."
+        },
+        {
+            "id": 1047,
+            "augmentNameId": "ARAM_ItsCritical",
+            "nameKo": "치명적인 공격",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ItsCritical_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ItsCritical_large.png",
+            "key": "cherry_itscritical_summary",
+            "text": "<crit>%i:scaleCrit% 치명타 확률이 @CritChance*100@%</crit> 증가합니다."
+        },
+        {
+            "id": 1048,
+            "augmentNameId": "ARAM_JeweledGauntlet",
+            "nameKo": "보석 건틀릿",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/JeweledGauntlet_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/JeweledGauntlet_large.png",
+            "key": "kiwi_jeweledgauntlet_tooltip",
+            "text": "스킬에 <crit>치명타</crit>가 적용되어 @CritDamageTooltip@% 증가한 피해를 입힐 수 있습니다.<br><br><crit>치명타 확률%i:scaleCrit%을 @CritGranted@</crit> 얻습니다.<br><br>챔피언에게 입힌 피해량: @f2@"
+        },
+        {
+            "id": 1051,
+            "augmentNameId": "ARAM_LightemUp",
+            "nameKo": "불을 밝혀",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/LightEmUp_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/LightEmUp_large.png",
+            "key": "kiwi_aram_lightemup_tooltip",
+            "text": "4번째 기본 공격마다 투사체 4개를 발사해 <magicDamage>@TOOLTIPONLYDamage@의 마법 피해</magicDamage>를 입힙니다.<br><br>입힌 피해량: @f2@"
+        },
+        {
+            "id": 1053,
+            "augmentNameId": "ARAM_MadScientist",
+            "nameKo": "미친 과학자",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/MadScientist_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/MadScientist_large.png",
+            "key": "kiwi_madscientist_tooltip",
+            "text": "부활할 때마다 크기가 커져 <font color = '#8347ff'>@ADAmp*100@%의 적응형 능력치</font>와 <scaleHealth>@HealthAmp*100@%의 체력</scaleHealth>을 얻거나, 크기가 작아져 @Haste@의 스킬 가속과 <speed>@MovespeedAmp*100@%의 이동 속도</speed>를 얻습니다."
+        },
+        {
+            "id": 1054,
+            "augmentNameId": "ARAM_MasterofDuality",
+            "nameKo": "결투의 대가",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/MasterOfDuality_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/MasterOfDuality_large.png",
+            "key": "kiwi_masterofduality_tooltip",
+            "text": "기본 공격 시 <scaleAP>@APGained@의 주문력</scaleAP>을 얻고 스킬로 적에게 피해를 입히면 <scaleAD>@ADGained@의 공격력</scaleAD>을 얻습니다.<br><br><rule>이 효과는 @StackDuration@초 동안 지속되지만 무한히 초기화 및 중첩됩니다.</rule>"
+        },
+        {
+            "id": 1056,
+            "augmentNameId": "ARAM_MindtoMatter",
+            "nameKo": "정신 변환",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/MindToMatter_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/MindToMatter_large.png",
+            "key": "cherry_mindtomatter_tooltip",
+            "text": "<scaleHealth>체력이 @ManaToHealthCalc@</scaleHealth> 증가합니다."
+        },
+        {
+            "id": 1057,
+            "augmentNameId": "ARAM_MountainSoul",
+            "nameKo": "대지의 영혼",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/MountainSoul_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/MountainSoul_large.png",
+            "key": "cherry_mountainsoul_tooltip",
+            "text": "전투에서 벗어나면 잠시 동안 <shield>보호막</shield>을 획득하는 대지의 영혼을 얻습니다.<br><br>생성한 총 보호막: @f1@"
+        },
+        {
+            "id": 1058,
+            "augmentNameId": "ARAM_MysticPunch",
+            "nameKo": "신비한 주먹",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/MysticPunch_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/MysticPunch_large.png",
+            "key": "cherry_mysticpunch_summary",
+            "text": "{{ Item_Keyword_OnHit }} 스킬의 재사용 대기시간이 @CooldownRefund@초 %i:scaleCooldown% 감소합니다."
+        },
+        {
+            "id": 1060,
+            "augmentNameId": "ARAM_OceanSoul",
+            "nameKo": "바다의 영혼",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/OceanSoul_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/OceanSoul_large.png",
+            "key": "kiwi_aram_oceansoul_tooltip",
+            "text": "적에게 피해를 입힌 후 높은 <healing>체력</healing> 및 <scaleMana>마나 재생</scaleMana> 효과를 얻는 바다의 영혼을 획득합니다.<br><br>체력 회복량: 총 @f2@"
+        },
+        {
+            "id": 1061,
+            "augmentNameId": "ARAM_OkBoomerang",
+            "nameKo": "부메랑 투척",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/OKBoomerang_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/OKBoomerang_large.png",
+            "key": "kiwi_okboomerang_tooltip",
+            "text": "@BaseCooldown@초마다 근처 적에게 부메랑을 <keywordMajor>자동 사용</keywordMajor>하여 적중한 적에게 @Damage@의 적응형 피해를 입힙니다.<br><br>입힌 피해량: @f2@"
+        },
+        {
+            "id": 1062,
+            "augmentNameId": "ARAM_OmniSoul",
+            "nameKo": "전능의 영혼",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/OmniSoul_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/OmniSoul_large.png",
+            "key": "cherry_omnisoul_summary",
+            "text": "무작위 <attention>드래곤 영혼</attention> @SoulsToAdd@개를 획득합니다."
+        },
+        {
+            "id": 1063,
+            "augmentNameId": "ARAM_OutlawsGrit",
+            "nameKo": "무법자의 투지",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/OutlawsGrit_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/OutlawsGrit_large.png",
+            "key": "kiwi_outlawsgrit_tooltip",
+            "text": "돌진, 점멸, 순간이동 스킬을 사용한 후 <scaleArmor>@ResistsPerStack@의 방어력</scaleArmor> 및 <scaleMR>마법 저항력</scaleMR>을 얻습니다. 최대 @MaxStacks@회 중첩되어 @MaxResistTooltipOnly@까지 증가합니다. <br>@Refresh@초마다 초기화됩니다."
+        },
+        {
+            "id": 1067,
+            "augmentNameId": "ARAM_RabbleRousing",
+            "nameKo": "원기 회복",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/RabbleRousing_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/RabbleRousing_large.png",
+            "key": "kiwi_rabblerousing_tooltip",
+            "text": "{{SpellName}} 사용 시 <healing>@f1@의 체력</healing>을 회복합니다.<br><br>체력 회복량: 총 @f2@<br><rules>@HealAmount@만큼 체력을 회복하며 스킬 재사용 대기시간이 길수록 @BonusPercentMax*100@%까지 증가합니다.</rules>"
+        },
+        {
+            "id": 1068,
+            "augmentNameId": "ARAM_Recursion",
+            "nameKo": "되풀이",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Recursion_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Recursion_large.png",
+            "key": "cherry_recursion_summary",
+            "text": "스킬 가속이 @AbilityHaste@ 증가합니다."
+        },
+        {
+            "id": 1071,
+            "augmentNameId": "ARAM_ScopierWeapons",
+            "nameKo": "상급 조준경 부착",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ScopierWeapons_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ScopierWeapons_large.png",
+            "key": "cherry_scopierweapons_summary",
+            "text": "공격 사거리가 @RangeIncrease@ 증가합니다."
+        },
+        {
+            "id": 1072,
+            "augmentNameId": "ARAM_SearingDawn",
+            "nameKo": "타오르는 새벽",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SearingDawn_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SearingDawn_large.png",
+            "key": "kiwi_searingdawn_tooltip",
+            "text": "스킬이 적에게 표식을 남깁니다. 적은 아군의 다음 기본 공격 또는 스킬로부터 추가로 <magicDamage>@Damage@의 마법 피해</magicDamage>를 입습니다.<br><br>입힌 피해량: 총 @f2@"
+        },
+        {
+            "id": 1073,
+            "augmentNameId": "ARAM_ShadowRunner",
+            "nameKo": "그림자 질주",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ShadowRunner_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ShadowRunner_large.png",
+            "key": "kiwi_shadowrunner_tooltip",
+            "text": "돌진, 점멸, 순간이동 스킬을 사용하거나 <stealth>은신</stealth> 상태에서 벗어난 후 @BuffDuration@초 동안 <speed>이동 속도가 @MSAmount@</speed> 증가합니다."
+        },
+        {
+            "id": 1074,
+            "augmentNameId": "ARAM_ShrinkRay",
+            "nameKo": "감쇠 광선",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ShrinkRay_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ShrinkRay_large.png",
+            "key": "kiwi_shrinkray_tooltip",
+            "text": "기본 공격 시 3초 동안 적의 피해량이 @DamageReduction*100@% 감소합니다.<br><br>감소한 피해량: @f2@"
+        },
+        {
+            "id": 1076,
+            "augmentNameId": "ARAM_SonicBoom",
+            "nameKo": "음속 폭발",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SonicBoom_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SonicBoom_large.png",
+            "key": "cherry_sonicboom_tooltip",
+            "text": "아군에게 이로운 효과, <healing>체력 회복</healing>, <shield>보호막</shield>을 부여하면 아군 주변 적들에게 <trueDamage>@Damage@의 고정 피해</trueDamage>를 입히고 @SlowDuration@초 동안 @SlowAmount*-100@% <status>둔화</status>시킵니다.<br><br><rules>스킬 사용당 @ProcCooldown@초의 재사용 대기시간이 적용됩니다.</rules><br><br>이 라운드에 입힌 피해량: @f1@<br>입힌 피해량: 총 @f2@"
+        },
+        {
+            "id": 1077,
+            "augmentNameId": "ARAM_SoulSiphon",
+            "nameKo": "영혼 흡수",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SoulSiphon_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SoulSiphon_large.png",
+            "key": "kiwi_soulsiphon_tooltip",
+            "text": "<crit>치명타 확률이 @CritChance*100@%</crit> 증가하고 <lifeSteal><crit>치명타</crit> 적중 시 @HealPercentage*100@%의 생명력 흡수</lifeSteal>를 얻습니다.<br><br>체력 회복량: 총 @f2@"
+        },
+        {
+            "id": 1079,
+            "augmentNameId": "ARAM_SymphonyofWar",
+            "nameKo": "전장의 교향곡",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SymphonyOfWar_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SymphonyOfWar_large.png",
+            "key": "kiwi_symphonyofwar_tooltip",
+            "text": "<spellName>치명적 속도</spellName>와 <spellName>정복자</spellName> 핵심 룬을 얻습니다.<br><li><spellName>치명적 속도</spellName> - 챔피언을 기본 공격하면 <attackSpeed>공격 속도</attackSpeed>가 증가합니다. 이 효과는 6회까지 중첩됩니다. 6회 중첩되면 기본 공격 시 투사체를 날려 추가 피해를 입힙니다.<br><li><spellName>정복자</spellName>: 적 챔피언 공격 시 적응형 능력치 중첩을 획득합니다. @MaxStacks@회 중첩 시 챔피언 대상 피해량의 일부만큼 체력을 회복합니다."
+        },
+        {
+            "id": 1080,
+            "augmentNameId": "ARAM_TankItOrLeaveIt",
+            "nameKo": "확률적 방어",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/TankItOrLeaveIt_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/TankItOrLeaveIt_large.png",
+            "key": "kiwi_aram_tankitorleaveit_tooltip",
+            "text": "공격당할 때 치명타 확률(최대 @MaxChance*100@%)에 따라 <crit>치명 방어</crit>가 발동해 받는 피해가 @DamageReduction*100@% 감소할 수 있습니다. 치명타 확률이 @CritChance*100@% 증가합니다.<br><br>감소한 피해량: @f2@"
+        },
+        {
+            "id": 1081,
+            "augmentNameId": "ARAM_TapDancer",
+            "nameKo": "탭 댄서",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/TapDancer_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/TapDancer_large.png",
+            "key": "kiwi_tapdancer_tooltip",
+            "text": "기본 공격 시 <speed>이동 속도가 @MSPerHit@</speed> 증가합니다. <attackSpeed>공격 속도가 @MSToASConversionCalc@</attackSpeed> 증가합니다.<br><br><rule>이 효과는 @StackDuration@초 동안 지속되지만 무한히 초기화 및 중첩됩니다.</rule>"
+        },
+        {
+            "id": 1084,
+            "augmentNameId": "ARAM_ThreadtheNeedle",
+            "nameKo": "바늘에 실 끼우기",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ThreadTheNeedle_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ThreadTheNeedle_large.png",
+            "key": "cherry_threadtheneedle_summary",
+            "text": "<armorPen>%i:scaleAPen% 방어구 관통력</armorPen> 및 <magicPen>%i:scaleMPen% 마법 관통력</magicPen> @PercentPen*100@%를 얻습니다."
+        },
+        {
+            "id": 1087,
+            "augmentNameId": "ARAM_Typhoon",
+            "nameKo": "태풍",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Typhoon_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Typhoon_large.png",
+            "key": "kiwi_typhoon_tooltip",
+            "text": "기본 공격 시 추가 대상에게 투사체를 발사해 @ADRatio*100@%의 피해를 입히고 {{ Item_Keyword_OnHit }} 효과를 적용합니다."
+        },
+        {
+            "id": 1088,
+            "augmentNameId": "ARAM_UltimateRevolution",
+            "nameKo": "궁극기 대변혁",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/UltimateRevolution_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/UltimateRevolution_large.png",
+            "key": "cherry_ultimaterevolution_tooltip",
+            "text": "라운드마다 한 번 <attention>궁극기</attention>를 사용한 다음 초기화합니다."
+        },
+        {
+            "id": 1092,
+            "augmentNameId": "ARAM_Vulnerability",
+            "nameKo": "취약",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Vulnerability_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Vulnerability_large.png",
+            "key": "kiwi_vulnerability_tooltip",
+            "text": "아이템 및 지속 피해 효과에 <crit>@CritDamage*100@%의 추가 피해를 입히는 치명타</crit>가 적용될 수 있습니다. <br><br><crit>%i:scaleCrit% 치명타 확률을 @CritChance*100@%</crit> 획득합니다.<br><br>입힌 피해량: @f2@"
+        },
+        {
+            "id": 1095,
+            "augmentNameId": "ARAM_WindspeakersBlessing",
+            "nameKo": "바람전달자의 축복",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/WindspeakersBlessing_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/WindspeakersBlessing_large.png",
+            "key": "cherry_windspeakersblessing_tooltip",
+            "text": "<healing>회복</healing> 및 <shield>보호막</shield> 효과를 부여하면 3초 동안 대상의 <scaleArmor>방어력</scaleArmor> 및 <scaleMR>마법 저항력</scaleMR>이 @Resists@ 증가합니다."
+        },
+        {
+            "id": 1097,
+            "augmentNameId": "ARAM_WitchfulThinking",
+            "nameKo": "사악한 정신",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/WitchfulThinking_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/WitchfulThinking_large.png",
+            "key": "cherry_witchfulthinking_summary",
+            "text": "%i:scaleAP% <scaleAP>주문력이 @AP@</scaleAP> 증가합니다."
+        },
+        {
+            "id": 1098,
+            "augmentNameId": "ARAM_WithHaste",
+            "nameKo": "속행",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/WithHaste_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/WithHaste_large.png",
+            "key": "cherry_withhaste_tooltip",
+            "text": "<speed>이동 속도가 @AbilityHasteToMSConversionCalc@</speed> 증가합니다."
+        },
+        {
+            "id": 1103,
+            "augmentNameId": "ARAM_BreadAndButter",
+            "nameKo": "빵과 버터",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "key": "kiwi_breadandbutter_tooltip",
+            "text": "{{SpellName}} 스킬 가속을 @QAbilityHaste@ 얻습니다."
+        },
+        {
+            "id": 1104,
+            "augmentNameId": "ARAM_Minionmancer",
+            "nameKo": "소환술사",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Minionmancer_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Minionmancer_large.png",
+            "key": "cherry_minionmancer_tooltip",
+            "text": "소환물의 크기, 체력, 피해량이 @MinionAmp*100@% 증가합니다."
+        },
+        {
+            "id": 1105,
+            "augmentNameId": "ARAM_Homeguard",
+            "nameKo": "민병대",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Homeguard_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Homeguard_large.png",
+            "key": "cherry_homeguard_tooltip",
+            "text": "<speed>이동 속도가 @spell.Augment_Homeguard:MovementSpeed*100@%</speed> 증가합니다. 피해를 입은 후 @spell.Augment_Homeguard:DisableCooldown@초 동안은 효과가 멈춥니다."
+        },
+        {
+            "id": 1112,
+            "augmentNameId": "ARAM_UltimateUnstoppable",
+            "nameKo": "궁극의 저지 불가",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/UltimateUnstoppable_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/UltimateUnstoppable_large.png",
+            "key": "cherry_ultimateunstoppable_tooltip",
+            "text": "궁극기 사용 시 @UnstoppableDuration@초 동안 <status>군중 제어 효과</status>에 면역이 됩니다. (재사용 대기시간 @Cooldown@초)"
+        },
+        {
+            "id": 1113,
+            "augmentNameId": "ARAM_SkilledSniper",
+            "nameKo": "노련한 저격수",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SkilledSniper_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SkilledSniper_large.png",
+            "key": "kiwi_skilledsniper_tooltip",
+            "text": "기본 스킬로 적을 <keywordMajor>저격</keywordMajor>하면 해당 스킬 재사용 대기시간의 @ReducedCooldownPercent*100@%를 돌려받습니다. (지속 스킬의 경우 @PeriodicReductionAmount*100@%)<br><br><rules><keywordMajor>저격</keywordMajor> - @SnipeDistance@ 거리 이상 떨어진 적에게 피해 입히기</rules><br><br>"
+        },
+        {
+            "id": 1115,
+            "augmentNameId": "ARAM_ScopiestWeapons",
+            "nameKo": "최상급 조준경 부착",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ScopiestWeapons_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ScopiestWeapons_large.png",
+            "key": "cherry_scopiestweapons_tooltip",
+            "text": "공격 사거리가 @RangeIncrease@ 증가합니다."
+        },
+        {
+            "id": 1116,
+            "augmentNameId": "ARAM_Flashy",
+            "nameKo": "점멸 난사",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Flashy_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Flashy_large.png",
+            "key": "kiwi_flashy_tooltip",
+            "text": "점멸 사용 가능 횟수가 @FlashAmmoTooltip@번이 됩니다. @AmmoRechargeTime@초 후 횟수가 모두 충전됩니다."
+        },
+        {
+            "id": 1118,
+            "augmentNameId": "ARAM_CriticalHealing",
+            "nameKo": "치명적 치유",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/CriticalHealing_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/CriticalHealing_large.png",
+            "key": "cherry_criticalhealing_tooltip",
+            "text": "{{Cherry_CriticalHealing_Summary}}"
+        },
+        {
+            "id": 1129,
+            "augmentNameId": "ARAM_Marksmage",
+            "nameKo": "마법 명사수",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Marksmage_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Marksmage_large.png",
+            "key": "kiwi_marksmage_tooltip",
+            "text": "기본 공격 시 <physicalDamage>@APDamage@의 물리 피해</physicalDamage>를 추가로 입힙니다.<br><br>입힌 피해량: 총 @f2@"
+        },
+        {
+            "id": 1133,
+            "augmentNameId": "ARAM_MagicMissile",
+            "nameKo": "마법 미사일",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/Maps/Particles/Kiwi/MagicMissile_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/Maps/Particles/Kiwi/MagicMissile_large.png",
+            "key": "kiwi_magicmissile_tooltip",
+            "text": "스킬 피해를 입히면 적중한 적마다 투사체 @NumberOfMissiles@개를 발사해 이동한 거리에 따라 최대 각각 <trueDamage>최대 체력의 @MaxHealthDamageTooltip@%에 해당하는 고정 피해</trueDamage>를 입힙니다.<br><br>입힌 피해량: @f2@"
+        },
+        {
+            "id": 1134,
+            "augmentNameId": "ARAM_DrawYourSword",
+            "nameKo": "검을 뽑아라",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DrawYourSword_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DrawYourSword_large.png",
+            "key": "cherry_drawyoursword_tooltip",
+            "text": "이제 근접 챔피언으로 간주됩니다. <physicalDamage>@BonusAD*100@%의 공격력</physicalDamage>, <healing>@BonusHP*100@%의 체력</healing>, <attackSpeed>@BonusAS*100@%의 공격 속도</attackSpeed>, <lifesteal>@BonusLifesteal*100@%의 생명력 흡수 효과</lifesteal>, <speed>@BonusMS*100@%의 이동 속도</speed>를 얻습니다. 각 능력치는 잃은 공격 사거리에 따라 추가로 증가합니다."
+        },
+        {
+            "id": 1136,
+            "augmentNameId": "ARAM_SlapAround",
+            "nameKo": "우당탕탕",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SlapAround_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SlapAround_large.png",
+            "key": "kiwi_slaparound_tooltip",
+            "text": "적을 <status>이동 불가</status> 상태로 만들거나 <status>이동 스킬을 사용할 수 없게</status> 할 때마다 <scaleAF>@AdaptiveForce@의 적응형 능력치</scaleAF>를 부여하는 중첩을 얻습니다. 사망 시 중첩의 @PercentOfStacksLost*100@%를 잃습니다.<br>"
+        },
+        {
+            "id": 1138,
+            "augmentNameId": "ARAM_Goredrink",
+            "nameKo": "선혈포식",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/GoreDrink_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/GoreDrink_large.png",
+            "key": "cherry_goredrink_tooltip",
+            "text": "모든 피해 흡혈 @Omnivamp*100@%를 얻습니다."
+        },
+        {
+            "id": 1141,
+            "augmentNameId": "ARAM_AllForYou",
+            "nameKo": "너만을 위해",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/AllForYou_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/AllForYou_large.png",
+            "key": "cherry_allforyou_tooltip",
+            "text": "아군에게 사용하는 <healing>체력 회복</healing> 및 <shield>보호막</shield> 효과가 @HealShieldAmp*100@% 증가합니다."
+        },
+        {
+            "id": 1149,
+            "augmentNameId": "ARAM_Impassable",
+            "nameKo": "넘을 수 없는 벽",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Impassable_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Impassable_large.png",
+            "key": "kiwi_impassable_tooltip",
+            "text": "<spellName>여진</spellName>과 <spellName>빙결 강화</spellName> 핵심 룬을 얻습니다.<br><li><spellName>여진</spellName>: 적 챔피언을 <lol-uikit-tooltipped-keyword key='LinkTooltip_Description_Immobilize'>이동 불가</lol-uikit-tooltipped-keyword> 상태로 만들면 방어력/마법 저항력이 증가하고 잠시 후 주변에 큰 마법 피해를 입힙니다.<li><spellName>빙결 강화</spellName>: 적 챔피언을 이동 불가 상태로 만들면 @RayCount@줄기의 빙결 광선이 뻗어 나와 근처 적들을 둔화하고 아군에게 입히는 피해를 감소시킵니다."
+        },
+        {
+            "id": 1150,
+            "augmentNameId": "ARAM_BreadAndJam",
+            "nameKo": "빵과 잼",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "key": "cherry_breadandjam_tooltip",
+            "text": "W 스킬 가속을 @WAbilityHaste@ 얻습니다."
+        },
+        {
+            "id": 1151,
+            "augmentNameId": "ARAM_BreadAndCheese",
+            "nameKo": "빵과 치즈",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "key": "cherry_breadandcheese_tooltip",
+            "text": "E 스킬 가속을 @EAbilityHaste@ 얻습니다."
+        },
+        {
+            "id": 1152,
+            "augmentNameId": "ARAM_Quest_SteelYourHeart",
+            "nameKo": "강철 같은 심장",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Quest_SteelYourHeart_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Quest_SteelYourHeart_large.png",
+            "key": "kiwi_quest_steelyourheart_summary",
+            "text": "<font color='#F0C200'>퀘스트:</font> @StackThreshold@중첩 이상 적용된 강철심장을 보유해야 합니다.<br><br>보상: 강철심장 중첩이 @StackMultiplication@배가 됩니다."
+        },
+        {
+            "id": 1154,
+            "augmentNameId": "ARAM_Quest_UrfsChampion",
+            "nameKo": "우르프의 챔피언",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Quest_UrfsChampion_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Quest_UrfsChampion_large.png",
+            "key": "kiwi_quest_urfschampion_tooltip",
+            "text": "{{Kiwi_Quest_UrfsChampion_Summary}}<br><br>처치 관여: @f1@"
+        },
+        {
+            "id": 1156,
+            "augmentNameId": "ARAM_Quest_WoogletsWitchcap",
+            "nameKo": "우글렛의 마녀 모자",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Quest_WoogletsWitchcap_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Quest_WoogletsWitchcap_large.png",
+            "key": "cherry_quest_woogletswitchcap_summary",
+            "text": "즉시: <attention>쓸데없이 큰 지팡이</attention>를 획득합니다.<br><br>조건: <attention>라바돈의 죽음모자</attention>와 <attention>존야의 모래시계</attention>를 보유해야 합니다.<br><br>보상: <attention>우글렛의 마녀 모자</attention>를 획득합니다."
+        },
+        {
+            "id": 1170,
+            "augmentNameId": "ARAM_ScopedWeapons",
+            "nameKo": "조준경 부착",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ScopedWeapons_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ScopedWeapons_large.png",
+            "key": "cherry_scopedweapons_summary",
+            "text": "공격 사거리가 @RangeIncrease@ 증가합니다."
+        },
+        {
+            "id": 1180,
+            "augmentNameId": "ARAM_BigBrain",
+            "nameKo": "전술적 대비",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BigBrain_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BigBrain_large.png",
+            "key": "kiwi_bigbrain_tooltip",
+            "text": "<shield>@TotalShield@의 보호막</shield>을 얻습니다. 사망 시 또는 만료 70초 후 초기화됩니다."
+        },
+        {
+            "id": 1181,
+            "augmentNameId": "ARAM_HeavyHitter",
+            "nameKo": "강타자",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/HeavyHitter_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/HeavyHitter_large.png",
+            "key": "cherry_heavyhitter_tooltip",
+            "text": "기본 공격 시 <physicalDamage>@HealthPercentDamage@의 물리 피해</physicalDamage>를 추가로 입힙니다."
+        },
+        {
+            "id": 1187,
+            "augmentNameId": "ARAM_Flashbang",
+            "nameKo": "점멸탄",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Flashbang_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Flashbang_large.png",
+            "key": "kiwi_flashbang_tooltip",
+            "text": "점멸 시 폭발을 일으켜 @ExplosiveDamage@의 피해를 입히고 <status>둔화</status>시킵니다. (사망 시 초기화)<br><br>입힌 피해량: @f2@"
+        },
+        {
+            "id": 1194,
+            "augmentNameId": "ARAM_FeyMagic",
+            "nameKo": "요정 마법",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/FeyMagic_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/FeyMagic_large.png",
+            "key": "cherry_feymagic_tooltip",
+            "text": "<attention>궁극기</attention>로 적에게 피해를 입히면 @PolyDuration@초 동안 <status>변이</status>시킵니다. (재사용 대기시간 @PolyCooldown@초)"
+        },
+        {
+            "id": 1195,
+            "augmentNameId": "ARAM_GiantSlayer",
+            "nameKo": "거인 학살자",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/GiantSlayer_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/GiantSlayer_large.png",
+            "key": "kiwi_giantslayer_tooltip",
+            "text": "크기가 작아져 <speed>@MovespeedMod*100@%의 이동 속도</speed>를 얻으며, 상대가 자신보다 큰 정도에 비례해 챔피언에게 @SmallBonusDamage*100@%~@XLargeBonusDamage*100@%의 추가 피해를 입힙니다.<br><br>입힌 피해량: @f2@"
+        },
+        {
+            "id": 1204,
+            "augmentNameId": "ARAM_StackosaurusRex",
+            "nameKo": "다단 중첩",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/StackosaurusRex_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/StackosaurusRex_large.png",
+            "key": "cherry_stackosaurusrex_tooltip",
+            "text": "{{ Cherry_StackosaurusRex_Summary }}<br><br>얻은 중첩: @f1@"
+        },
+        {
+            "id": 1205,
+            "augmentNameId": "ARAM_ADAPt",
+            "nameKo": "적응형 능력치",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ADAPt_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ADAPt_large.png",
+            "key": "kiwi_aram_adapt_tooltip",
+            "text": "<scaleAD>추가 공격력</scaleAD>을 <scaleAP>주문력</scaleAP>으로 전환합니다. 또한 <scaleAP>주문력이 @f2@</scaleAP> 증가합니다.<br><br>현재 전환 수치: @f1@<br><br><rules>전환 비율은 <scaleAD>공격력</scaleAD> 1당 <scaleAP>주문력 @ConversionRate@</scaleAP>입니다.</rules>"
+        },
+        {
+            "id": 1206,
+            "augmentNameId": "ARAM_escAPADe",
+            "nameKo": "마법사 (물리)",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Escapade_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Escapade_large.png",
+            "key": "cherry_escapade_tooltip",
+            "text": "<scaleAP>주문력</scaleAP>을 <scaleAD>추가 공격력</scaleAD>으로 전환합니다. 또한 <scaleAD>공격력이 @ADAmpCalcTooltip@</scaleAD> 증가합니다.<br><br>현재 전환 수치: @f1@<br><br><rules>전환 비율은 <scaleAP>주문력</scaleAP> 1당 <scaleAD>공격력 @ConversionRate@</scaleAD>입니다.</rules>"
+        },
+        {
+            "id": 1211,
+            "augmentNameId": "ARAM_ItsKillingTime",
+            "nameKo": "처형 시간",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ItsKillingTime_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ItsKillingTime_large.png",
+            "key": "kiwi_aram_itskillingtime_tooltip",
+            "text": "궁극기 사용 후 모든 적에게 표식을 남깁니다. 표식은 대상에게 입히는 피해의 @DamageStorePercentage*100@%를 비축합니다. @MarkDuration@초 후에 비축한 피해를 폭발시킵니다. (재사용 대기시간 @Cooldown@초)<br><br>입힌 피해량: @f2@"
+        },
+        {
+            "id": 1214,
+            "augmentNameId": "ARAM_SpinToWin",
+            "nameKo": "승리를 위한 회전",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SpinToWin_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SpinToWin_large.png",
+            "key": "kiwi_spintowin_tooltip",
+            "text": "{{ Kiwi_SpinToWin_Summary }}<br><br>입힌 피해량: @f2@"
+        },
+        {
+            "id": 1225,
+            "augmentNameId": "ARAM_DualWield",
+            "nameKo": "양손잡이",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DualWield_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DualWield_large.png",
+            "key": "cherry_dualwield_tooltip",
+            "text": "기본 공격 시 @AttackReduction*100@%의 피해를 입히고 {{ Item_Keyword_OnHit }} 효과를 @OnHitMod*100@%만큼 적용하는 투사체를 발사합니다. <br><br><attackSpeed>총 공격 속도가 @AttackSpeed*100@%</attackSpeed> 증가합니다."
+        },
+        {
+            "id": 1237,
+            "augmentNameId": "ARAM_TransmuteGold",
+            "nameKo": "전환: 골드",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/TransmuteGold_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/TransmuteGold_large.png",
+            "key": "cherry_transmutegold_tooltip",
+            "text": "무작위 <keywordMajor>%i:Augment% 골드 증강</keywordMajor>을 획득합니다."
+        },
+        {
+            "id": 1238,
+            "augmentNameId": "ARAM_TransmutePrismatic",
+            "nameKo": "전환: 프리즘",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/TransmutePrismatic_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/TransmutePrismatic_large.png",
+            "key": "cherry_transmuteprismatic_tooltip",
+            "text": "무작위 <keywordMajor>%i:Augment% 프리즘 증강</keywordMajor>을 획득합니다."
+        },
+        {
+            "id": 1243,
+            "augmentNameId": "ARAM_TransmuteChaos",
+            "nameKo": "전환: 혼돈",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/TransmuteChaos_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/TransmuteChaos_large.png",
+            "key": "cherry_transmutechaos_tooltip",
+            "text": "<keywordMajor>무작위 %i:Augment%증강 @AugmentsToGrantToolTipOnly@개</keywordMajor>를 획득합니다."
+        },
+        {
+            "id": 1301,
+            "augmentNameId": "ARAM_DivineIntervention",
+            "nameKo": "신성한 중재",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SlowActingPainkillers_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SlowActingPainkillers_large.png",
+            "key": "kiwi_divineintervention_tooltip",
+            "text": "@BaseCD@초마다 보호의 별을 <keywordMajor>자동 사용</keywordMajor>해 자신에게 서서히 내려오게 합니다. 별이 착지하면 자신과 주변 아군이 @InvulnerabilityDuration@초 동안 <keywordMajor>무적</keywordMajor> 상태가 됩니다. "
+        },
+        {
+            "id": 1305,
+            "augmentNameId": "ARAM_LegDay",
+            "nameKo": "하체 운동의 날",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/LegDay_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/LegDay_large.png",
+            "key": "cherry_legday_tooltip",
+            "text": "<speed>@MovementSpeed@의 이동 속도</speed>와 <speed>@SlowResist*100@%의 둔화 저항</speed>을 얻습니다."
+        },
+        {
+            "id": 1308,
+            "augmentNameId": "ARAM_Firefox",
+            "nameKo": "불여우",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Firfox_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Firfox_large.png",
+            "key": "kiwi_firefox_tooltip",
+            "text": "<keywordMajor>자동 사용</keywordMajor>: <speed>이동 속도가 @MovementSpeed*100@%</speed> 증가하고 @Cooldown@초마다 주위를 빙빙 도는 불꽃 3개를 생성합니다. 불꽃은 시야에 들어오는 가장 가까운 적을 대상으로 지정해 @SingleFireDamage@의 적응형 피해를 입힙니다. 연달아 적중하면 @RepeatDamageMod*100@%의 피해를 입힙니다.<br><br>입힌 피해량: 총 @f1@"
+        },
+        {
+            "id": 1310,
+            "augmentNameId": "ARAM_ClownCollege",
+            "nameKo": "광대 대학",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ClownCollege_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ClownCollege_large.png",
+            "key": "kiwi_clowncollege_tooltip",
+            "text": "<spellName>속임수</spellName> 소환사 주문을 얻습니다.<br><spellName>암습</spellName> 기본 지속 효과를 얻습니다.<br><br>사망 시, 엄청난 <trueDamage>고정 피해</trueDamage>를 입히고 주변 적을 <status>공포</status>에 빠뜨립니다."
+        },
+        {
+            "id": 1311,
+            "augmentNameId": "ARAM_Overflow",
+            "nameKo": "범람",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Overflow_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Overflow_large.png",
+            "key": "cherry_overflow_tooltip",
+            "text": "<scaleMana>마나</scaleMana> 소모량이 2배가 됩니다. 스킬의 <healing>체력 회복량</healing>, <shield>보호막 흡수량</shield> 및 피해량이 <scaleMana>@ManaCalc@</scaleMana> 증가합니다."
+        },
+        {
+            "id": 1314,
+            "augmentNameId": "MightyShield",
+            "nameKo": "강력한 방패",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/MightyShield_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/MightyShield_large.png",
+            "key": "kiwi_mightyshield_summary",
+            "text": "보호막을 얻으면 @ShieldDuration@초 동안 <font color = '#8347ff'>@AdaptiveAmp@의 적응형 능력치</font>%i:miniAdaptiveForce%를 얻습니다. (재사용 대기시간 @Cooldown@초)"
+        },
+        {
+            "id": 1315,
+            "augmentNameId": "SwiftAndSafe",
+            "nameKo": "빠르고 안전하게",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SwiftandSafe_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SwiftandSafe_large.png",
+            "key": "kiwi_swiftandsafe_tooltip",
+            "text": "돌진하거나 점멸한 후에 @ShieldDuration@초 동안 <shield>@ShieldAmount@의 보호막</shield>을 얻습니다. (재사용 대기시간 @Cooldown@초)<br>"
+        },
+        {
+            "id": 1318,
+            "augmentNameId": "ARAM_Upgrade_ZH",
+            "nameKo": "존야 업그레이드",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeZH_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeZH_large.png",
+            "key": "kiwi_upgrade_zh_tooltip",
+            "text": "<attention>존야의 모래시계</attention> 재사용 대기시간이 @UpgradeCD@초로 감소합니다. 이제 <attention>존야의 모래시계, 추적자의 팔목 보호대</attention> 또는 <attention>우글렛의 마녀모자</attention> 경직 상태에서 이동할 수 있으며 지속시간 동안 <speed>이동 속도가 @UpgradeMS*100@%</speed> 증가합니다.<br>"
+        },
+        {
+            "id": 1319,
+            "augmentNameId": "ARAM_Upgrade_Immolate",
+            "nameKo": "불사르기 업그레이드",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeImmolate_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeImmolate_large.png",
+            "key": "kiwi_upgrade_immolate_tooltip",
+            "text": "<attention>공허한 광휘</attention> 및 <attention>태양불꽃 방패</attention>가 불사르기 효과가 적용된 대상 수에 비례하여 <gold>@GoldPerTick@골드</gold>를 제공합니다. <gold>250골드</gold>를 획득합니다.<br><br>획득한 골드: @f1@"
+        },
+        {
+            "id": 1320,
+            "augmentNameId": "ARAM_Upgrade_Collector",
+            "nameKo": "징수의 총 업그레이드",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeCollector_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeCollector_large.png",
+            "key": "kiwi_upgrade_collector_tooltip",
+            "text": "징수의 총 기본 지속 효과로 적을 처형하면 처형 기준치가 @ExecutionInc*100@% 높아지며 추가로 <gold>@UpgradedGoldAmount@골드</gold>를 얻습니다. <br><br><gold>250골드</gold>를 획득합니다."
+        },
+        {
+            "id": 1322,
+            "augmentNameId": "ARAM_GetExcited",
+            "nameKo": "신난다!",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GetExcited_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GetExcited_large.png",
+            "key": "kiwi_getexcited_tooltip",
+            "text": "처치 관여 시 @BuffDuration@초 동안 <speed>@MSBuff*100@%의 이동 속도</speed> 및 <attackSpeed>@ASBuff*100@%의 공격 속도</attackSpeed>를 얻습니다."
+        },
+        {
+            "id": 1323,
+            "augmentNameId": "ARAM_Cruelty",
+            "nameKo": "잔혹 행위",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Cruelty_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Cruelty_large.png",
+            "key": "kiwi_cruelty_tooltip",
+            "text": "적 챔피언을 <status>이동 불가</status> 상태로 만들거나 <status>이동 스킬을 사용할 수 없게</status> 하면 대상 위로 혜성을 소환합니다. 혜성은 @DelayTime@초 후 떨어지며, 주변 적에게 <magicDamage>@TotalDamage@의 마법 피해</magicDamage>를 입힙니다. <br><rules>스킬 사용 1회당 대상별 재사용 대기시간이 @PerSpellLockout@초입니다.</rules><br><br>입힌 피해량: @f1@"
+        },
+        {
+            "id": 1324,
+            "augmentNameId": "ARAM_ProteinShake",
+            "nameKo": "프로틴 음료",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ProteinShake_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ProteinShake_large.png",
+            "key": "kiwi_proteinshake_tooltip",
+            "text": "추가 <scaleArmor>방어력</scaleArmor> 및 <scaleMR>마법 저항력</scaleMR>에 비례하여 <healing>%i:scaleHealShield%@BonusHSPower@%의 체력 회복 및 보호막 효과</healing>를 얻습니다."
+        },
+        {
+            "id": 1325,
+            "augmentNameId": "GlassCannon",
+            "nameKo": "유리 대포",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GlassCannon_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GlassCannon_large.png",
+            "key": "kiwi_glasscannon_tooltip",
+            "text": "{{Kiwi_GlassCannon_Summary}}<br><br>입힌 피해량: @f1@"
+        },
+        {
+            "id": 1326,
+            "augmentNameId": "Nightstalking",
+            "nameKo": "밤의 추적",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Nightstalking_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Nightstalking_large.png",
+            "key": "kiwi_nightstalking_tooltip",
+            "text": "자신이 피해를 입힌 챔피언이 @TakedownWindow@초 안에 죽으면 @StealthDuration@초 동안 <speed>이동 속도가 @StealthMoveSpeed*100@%</speed> 증가하고 투명 상태가 됩니다."
+        },
+        {
+            "id": 1328,
+            "augmentNameId": "CriticalRhythm",
+            "nameKo": "치명적 리듬",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/CriticalRhythm_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/CriticalRhythm_large.png",
+            "key": "kiwi_criticalrhythm_tooltip",
+            "text": "기본 공격 시 <crit>치명타</crit>가 발동하면 <attackSpeed>@ASPerStack*100@%의 공격 속도</attackSpeed> 중첩을 획득합니다. (최대 @MaxStack@회 중첩)<br><br><crit>%i:scaleCrit% 치명타 확률을 @CritChance*100@%</crit> 획득합니다."
+        },
+        {
+            "id": 1329,
+            "augmentNameId": "BiggestSnowballEver",
+            "nameKo": "데굴데굴 눈덩이!",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/BiggestSnowballEver_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/BiggestSnowballEver_large.png",
+            "key": "kiwi_biggestsnowballever_tooltip",
+            "text": "<spellName>눈덩이</spellName>의 스킬 가속이 @Haste@만큼 증가합니다. <br><br>눈덩이가 <attention>거대해지고</attention> 미니언을 관통합니다. 눈덩이는 챔피언을 @SlowDuration@초 동안 @MoveSpeedModTooltip*100@%만큼 <status>둔화</status>시키고, @KnockUpDuration@초 동안 <status>공중에 띄우며</status>, <magicDamage>@SnowballDamage@의 피해</magicDamage>를 추가로 입힙니다.<br><br><rules>눈덩이를 보유하지 않은 경우 <spellName>눈덩이</spellName>를 얻습니다.</rules>"
+        },
+        {
+            "id": 1331,
+            "augmentNameId": "EmpyreanPromise",
+            "nameKo": "창공의 서약",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/EmpyreamPromise_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/EmpyreamPromise_large.png",
+            "key": "item_447105_tooltip",
+            "text": "이 유닛은 보호받고 있습니다."
+        },
+        {
+            "id": 1332,
+            "augmentNameId": "OminousPact",
+            "nameKo": "불길한 서약",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/WisdomOfAges_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/WisdomOfAges_large.png",
+            "key": "cherry_wisdomofages_tooltip",
+            "text": "지금 1레벨이 증가하고 두 라운드마다 추가로 1레벨이 증가합니다. <br><br>레벨 제한이 사라집니다.<br><br><rules>@RoundCounterForBonus@라운드 이후 이 증강을 선택할 경우, @BonusForLatePick@레벨이 추가로 증가합니다.</rules><br><br><rules>이 증강을 레벨 업하면 즉시 레벨이 오릅니다.</rules>"
+        },
+        {
+            "id": 1333,
+            "augmentNameId": "EscapePlan",
+            "nameKo": "도주 계획",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/EscapePlan_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/EscapePlan_large.png",
+            "key": "kiwi_escapeplan_tooltip",
+            "text": "<scaleHealth>체력이 @HealthThreshold*100@%</scaleHealth>가 되면 <shield>@ShieldAmount@만큼의 막대한 보호막</shield>, <speed>@MovespeedModEnhanced*100@%의 이동 속도</speed>, 축소 효과를 얻습니다. 이러한 효과는 시간이 지나면 점차 사라집니다. (재사용 대기시간 @Cooldown@초)"
+        },
+        {
+            "id": 1335,
+            "augmentNameId": "Goldrend",
+            "nameKo": "골드 강탈",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Goldrend_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Goldrend_large.png",
+            "key": "kiwi_goldrend_tooltip",
+            "text": "기본 공격이나 스킬로 챔피언에게 피해를 입히면 추가로 <magicDamage>@ReaperDamage@의 마법 피해</magicDamage>를 입히고 <gold>@TotalGoldPerProcTooltip@</gold>골드를 획득하며 @MovementSpeedDuration@초 동안 <speed>@PercentMovespeedGain*100@%의 이동 속도</speed>를 얻습니다. (챔피언별 재사용 대기시간 @TimerDuration@초)<br><br>입힌 피해량: @f1@<br>획득한 골드: @f2@"
+        },
+        {
+            "id": 1336,
+            "augmentNameId": "ARAM_Upgrade_IE",
+            "nameKo": "무한의 대검 업그레이드",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeIE_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeIE_large.png",
+            "key": "kiwi_upgrade_ie_tooltip",
+            "text": "<gold>500골드</gold>를 얻습니다.<br>무한의 대검을 보유하고 있으면 치명타가 무작위로 <keyword>추가 치명타 피해</keyword>를 입힙니다. 이 피해는 치명타 확률에 비례하여 @CritChanceToDamage*100@%까지 증가합니다.<br><br>입힌 치명타 피해량: <attention>@f1@</attention><br><br><br>"
+        },
+        {
+            "id": 1337,
+            "augmentNameId": "KingMe",
+            "nameKo": "나는 왕이다",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/KingMe_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/KingMe_large.png",
+            "key": "kiwi_kingme_tooltip",
+            "text": "<attention>전설급 아이템을 소지하고</attention> 처음으로 적 이동 수단을 사용하면 <font color = '#d158f9'>왕</font>이 되어 아이템이 업그레이드되며, 무작위 프리즘 증강을 얻습니다."
+        },
+        {
+            "id": 1343,
+            "augmentNameId": "Quest_Sneakerhead",
+            "nameKo": "신발 수집가",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Sneakerhead_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Sneakerhead_large.png",
+            "key": "kiwi_quest_sneakerhead_tooltip",
+            "text": "<mainText><font color='#a327ef'>다음 퀘스트를 완료하고 초강력 보상을 얻으세요. </font></mainText><br><br>퀘스트 1: 광전사의 군화를 착용하고 기본 공격 <attackSpeed>@f1@/@BGAttacks@회</attackSpeed><br>퀘스트 2: 신속의 장화를 착용하고 내딛은 걸음 <speed>@f2@/@BOSSteps@회</speed><br>퀘스트 3: 명석함의 아이오니아 장화를 착용하고 스킬 사용 <scaleAP>@f3@/@IBOLSpells@회</scaleAP><br>퀘스트 4: 헤르메스의 발걸음을 착용하고 당한 군중 제어 효과 <status>@f4@/@MTCCs@회</status><br>퀘스트 5: 판금 장화를 착용하고 감소시킨 기본 공격 피해 <scaleAD>@f5@/@PSDamageMelee@</scaleAD><br>퀘스트 6: 마법사의 신발을 착용하고 입힌 스킬 피해 <attention>@f6@/@SSSDamage@</attention><br>"
+        },
+        {
+            "id": 1344,
+            "augmentNameId": "FinalForm",
+            "nameKo": "최종 형태",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/FinalForm_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/FinalForm_large.png",
+            "key": "kiwi_finalform_tooltip",
+            "text": "<attention>궁극기</attention>를 사용하면 @AugDuration@초 동안 <shield>최대 체력의 @MaxHealthShield*100@%에 해당하는 보호막</shield>, <lifeSteal>@OmniVamp*100@%의 모든 피해 흡혈</lifeSteal>, <speed>@MSBonus*100@%의 추가 이동 속도</speed>를 얻습니다. (재사용 대기시간 @Cooldown@초)"
+        },
+        {
+            "id": 1347,
+            "augmentNameId": "Poltergeist",
+            "nameKo": "폴터가이스트",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Poltergeist_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Poltergeist_large.png",
+            "key": "kiwi_poltergeist_summary",
+            "text": "폴터가이스트 소환사 주문을 얻습니다.<br><br>폴터가이스트는 방어막과 유체화를 동시에 사용합니다."
+        },
+        {
+            "id": 1348,
+            "augmentNameId": "Flash2",
+            "nameKo": "점멸 2",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Flash2_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Flash2_large.png",
+            "key": "kiwi_flash2_summary",
+            "text": "두 번째 점멸 소환사 주문을 얻고 소환사 주문 가속이 @SummonerHaste@ 증가합니다."
+        },
+        {
+            "id": 1349,
+            "augmentNameId": "UltimateAwakening",
+            "nameKo": "궁극의 각성",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ZeroHour_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ZeroHour_large.png",
+            "key": "kiwi_ultimateawakening_summary",
+            "text": "궁극기 가속이 @AH@ 증가합니다. <br><keyword>궁극기</keyword> 사용 시 기본 스킬이 초기화되고 @BuffDuration@초 동안 기본 스킬 가속이 @AdditionalHaste@ 증가합니다. (재사용 대기시간 @Cooldown@초)"
+        },
+        {
+            "id": 1353,
+            "augmentNameId": "ARAM_TankEngine",
+            "nameKo": "탱크 엔진",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Tank_Engine_Small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Tank_Engine_Large.png",
+            "key": "kiwi_tankengine_tooltip",
+            "text": "처치 관여 시 중첩을 얻어 크기가 @SizeIncrement*100@% 커지고 <scaleHealth>최대 체력이 @MaxHPIncrement*100@%</scaleHealth> 증가합니다. 사망 시 @PercentOfStacksLost*100@%의 중첩을 잃습니다.<br><br>체력 획득량: 총 @f1@<br>"
+        },
+        {
+            "id": 1358,
+            "augmentNameId": "PinballSnowball",
+            "nameKo": "핀볼",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/PinballSnowball_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/PinballSnowball_large.png",
+            "key": "kiwi_pinballsnowball_tooltip",
+            "text": "<spellName>눈덩이</spellName>의 스킬 가속이 @AbilityHaste@ 증가하고 추가로 @TrueDamage@의 <trueDamage>고정 피해</trueDamage>를 입히며 벽에 튕깁니다. 튕길 때마다 눈덩이의 크기가 @SizeAmp*100@%, 피해량이 @DamageAmp*100@% 증가하고 재사용 대기시간이 @CDRefundOnBounce*100@% 감소합니다.<br><br>튕긴 횟수: <statTracking>@f1@</statTracking>"
+        },
+        {
+            "id": 1361,
+            "augmentNameId": "ARAM_Quest_VoidImmolation",
+            "nameKo": "이케시아의 몰락",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Quest_VoidImmolation_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Quest_VoidImmolation_large.png",
+            "key": "kiwi_aram_quest_voidimmolation_tooltip",
+            "text": "즉시: 바미의 불씨를 획득합니다.<br><br>조건: <keywordMajor>태양불꽃 방패</keywordMajor>와 <keywordMajor>공허한 광휘</keywordMajor>를 보유해야 합니다.<br><br>보상: <keywordMajor>태양불꽃 방패</keywordMajor>와 <keywordMajor>공허한 광휘</keywordMajor>가 <keywordMajor>공허의 불길</keywordMajor>로 합쳐집니다."
+        },
+        {
+            "id": 1373,
+            "augmentNameId": "ShrinkEngine",
+            "nameKo": "축소 엔진",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ShrinkEngine_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ShrinkEngine_large.png",
+            "key": "kiwi_shrinkengine_tooltip",
+            "text": "처치 관여 시 중첩을 얻습니다. 중첩당 크기가 @SizeReductionPerStack*100@% 작아지고 <speed>스킬 가속을 @HastePerStack@</speed>, <speed>이동 속도를 @MoveSpeedAmpPerStack*100@%</speed> 얻습니다.<br><br>사망 시 중첩을 @PercentOfStacksLost*100@% 잃습니다.<br>------------------------------------------------------------<br>현재 <font color=\"#80eeff\">@f3@</font>중첩을 보유 중이며, 다음 능력치를 얻습니다.<br>스킬 가속 +<font color=\"#f2deff\">@f1@</font><br>이동 속도 +<font color=\"#f2deff\">@f2@%</font>"
+        },
+        {
+            "id": 1375,
+            "augmentNameId": "SoulEater",
+            "nameKo": "영혼의 포식자",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SoulEater_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SoulEater_large.png",
+            "key": "kiwi_souleater_tooltip",
+            "text": "적 챔피언을 <status>이동 불가</status> 상태로 만들면 <scaleHealth>최대 체력을 @HealthGainPerStack@</scaleHealth> 얻습니다.<br><br>체력 획득량: 총 <scaleHealth>@HealthGained@</scaleHealth><br><rules>두 번째 증강일 경우 <scaleHealth>@StartingHPIfSecondAugmentTT@의 체력</scaleHealth>으로 시작합니다.</rules>"
+        },
+        {
+            "id": 1379,
+            "augmentNameId": "Upgrade_SwordOfBlossom",
+            "nameKo": "꽃피는 새벽의 검 업그레이드",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeMikaelsBlessing_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeMikaelsBlessing_large.png",
+            "key": "kiwi_upgrade_swordofblossom_tooltip",
+            "text": "{{Kiwi_Upgrade_SwordOfBlossom_Summary}}"
+        },
+        {
+            "id": 1384,
+            "augmentNameId": "Donation",
+            "nameKo": "후원",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Donation_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Donation_large.png",
+            "key": "kiwi_donation_tooltip",
+            "text": "<font color=\"#ffd138\">@GoldAmount@</font>골드를 획득합니다. 채팅창 여러분 고마워요! :)"
+        },
+        {
+            "id": 1386,
+            "augmentNameId": "YouSpinMeRightRound",
+            "nameKo": "빙글빙글",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/YouSpinMeRightRound_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/YouSpinMeRightRound_large.png",
+            "key": "kiwi_aram_youspinmerightround_tooltip",
+            "text": "소환사 주문이 <spellName>영웅의 비상</spellName>으로 변경됩니다.<br><br><rules><spellName>영웅의 비상</spellName>을 사용하면 갈고리총을 발사해 지형에 고정시키며, 이후 스킬을 <recast>재사용</recast>하면 갈고리에 매달려 이동합니다. 매달려 이동하는 동안 주변 적을 자동 공격합니다. 적 챔피언에게 부딪히거나 스킬을 <recast>재사용</recast>하면 영웅의 비상이 끝납니다.</rules>"
+        },
+        {
+            "id": 1388,
+            "augmentNameId": "InfiniteRecursion",
+            "nameKo": "무한 반복",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/InfiniteRecursion_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/InfiniteRecursion_large.png",
+            "key": "kiwi_infiniterecursion_tooltip",
+            "text": "스킬 가속을 @StartingHaste@+처치 관여당 @HastePerStack@ 얻습니다.<br><br>현재 스킬 가속: @CurrentHaste@"
+        },
+        {
+            "id": 1389,
+            "augmentNameId": "HandOfBaron",
+            "nameKo": "남작의 도움",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/HandofBaron_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/HandofBaron_large.png",
+            "key": "kiwi_aram_handofbaron_tooltip",
+            "text": "<scaleAP>적응형 능력치를 @AFAmp*100@%</scaleAP> 얻습니다. 주변 아군 미니언이 대폭 강화됩니다."
+        },
+        {
+            "id": 1390,
+            "augmentNameId": "ARAM_PhenomenalEvil",
+            "nameKo": "극악무도",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ARAM_PhenomenalEvil_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ARAM_PhenomenalEvil_large.png",
+            "key": "kiwi_aram_phenomenalevil_tooltip",
+            "text": "스킬로 적 챔피언에게 피해를 입히면 영구적으로 <scaleAP>@APPerProc@의 주문력</scaleAP>을 얻습니다.<br><br>두 번째 증강일 경우 <scaleAP>@StartingAPIfSecondAugment@의 주문력</scaleAP>으로 시작합니다.<br><br><scaleAP>@f1@의 주문력</scaleAP>을 얻었습니다. 베이가도 뿌듯하겠네요!"
+        },
+        {
+            "id": 1392,
+            "augmentNameId": "GoldenSnowball",
+            "nameKo": "신성한 눈덩이",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GoldenSnowball_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GoldenSnowball_large.png",
+            "key": "kiwi_goldensnowball_tooltip",
+            "text": "<spellName>눈덩이</spellName>의 스킬 가속이 @Haste@만큼 증가합니다. <br><br>눈덩이로 돌진하면 @InvulnerabilityDuration@초 동안 <keywordMajor>무적</keywordMajor> 상태가 됩니다.<br><br><rules>눈덩이를 보유하지 않은 경우 <spellName>눈덩이</spellName>를 얻습니다.</rules><br><br>"
+        },
+        {
+            "id": 1401,
+            "augmentNameId": "GrowthSpurt",
+            "nameKo": "급속 성장",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GrowthSpurt_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GrowthSpurt_large.png",
+            "key": "kiwi_growthspurt_tooltip",
+            "text": "<active>급속 성장</active> 소환사 주문을 얻습니다.<br><br>급속 성장으로 급격히 크기가 커져 주변 적을 @KnockbackDuration@초 동안 <status>공중으로 띄워 올리고</status>, @BuffDuration@초 동안 <scaleHealth>최대 체력을 @TotalBonusHealth@</scaleHealth> 얻습니다."
+        },
+        {
+            "id": 1402,
+            "augmentNameId": "ARAM_StatsOnStatsOnStats",
+            "nameKo": "능력치 더하기 능력치 더하기 능력치!",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/StatsOnStatsOnStats_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/StatsOnStatsOnStats_large.png",
+            "key": "kiwi_aram_statsonstatsonstats_tooltip",
+            "text": "능력치 모루 @AmountOfStatAnvils@개를 획득합니다. 골드 및 프리즘 모루를 획득할 확률이 더 높습니다!<br><br>다음 증강 선택 시 슬롯마다 새로고침 1회를 추가로 얻습니다."
+        },
+        {
+            "id": 1403,
+            "augmentNameId": "ARAM_StatsOnStats",
+            "nameKo": "능력치 더하기 능력치!",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/StatsOnStats_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/StatsOnStats_large.png",
+            "key": "cherry_statsonstats_tooltip",
+            "text": "%i:StatAnvil% 능력치 모루를 @AmountOfStatAnvils@개 획득합니다."
+        },
+        {
+            "id": 1404,
+            "augmentNameId": "ARAM_Stats",
+            "nameKo": "능력치!",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Stats_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Stats_large.png",
+            "key": "kiwi_aram_stats_tooltip",
+            "text": "능력치 모루 @AmountOfStatAnvils@개를 획득합니다. 골드 및 프리즘 모루를 획득할 확률이 더 높습니다!"
+        },
+        {
+            "id": 1413,
+            "augmentNameId": "ARAM_StuckInHereWithMe",
+            "nameKo": "도망갈 수 없어",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/StuckInHereWithMe_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/StuckInHereWithMe_large.png",
+            "key": "kiwi_stuckinherewithme_tooltip",
+            "text": "<keywordMajor>궁극기</keywordMajor>를 사용한 후 @TauntChannelTime@초 동안 피해량 감소를 @DamageMitigation@ 획득합니다. 이후 안에 있는 적을 @TauntDuration@초 동안 <status>도발</status>합니다.<br><br>궁극기 스킬 가속이 @UltimateHaste@ 증가합니다."
+        },
+        {
+            "id": 1415,
+            "augmentNameId": "Twinfire",
+            "nameKo": "쌍둥이 불꽃",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/TwinFire_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/TwinFire_large.png",
+            "key": "kiwi_twinfire_tooltip",
+            "text": "{{Kiwi_TwinFire_Summary}}"
+        },
+        {
+            "id": 1416,
+            "augmentNameId": "HextechSoul",
+            "nameKo": "마법공학의 영혼",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/InfernalSoul_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/InfernalSoul_large.png",
+            "key": "cherry_infernalsoul_tooltip",
+            "text": "스킬 또는 기본 공격으로 적을 공격할 때마다 추가 피해를 입히는 지옥불 영혼을 얻습니다."
+        },
+        {
+            "id": 1420,
+            "augmentNameId": "Sonata",
+            "nameKo": "소나타",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Sonata_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Sonata_large.png",
+            "key": "kiwi_aram_sonata_summary",
+            "text": "@Cooldown@초마다 <spellName>인내의 아리아</spellName>와 <spellName>기민함의 노래</spellName>를 번갈아 <keywordMajor>자동 사용</keywordMajor>합니다.<br><br><rules><spellName>인내의 아리아</spellName>는 주변 아군의 <healing>체력을 회복</healing>시키고 일시적으로 <shield>보호막 오라</shield>를 부여합니다.</rules><br><br><rules><spellName>기민함의 노래</spellName>는 <speed>추가 이동 속도</speed>를 부여하는 오라를 잠시 동안 생성합니다.</rules>"
+        },
+        {
+            "id": 1421,
+            "augmentNameId": "PromQueen",
+            "nameKo": "퀸카",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/PromQueen_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/PromQueen_large.png",
+            "key": "kiwi_aram_promqueen_summary",
+            "text": "@BaseCD@초마다 반짝이는 티아라를 <keywordMajor>자동 사용</keywordMajor>해 자신에게 내려오게 합니다. 티아라를 쓰면 라칸의 궁극기를 얻어 닿는 적을 매혹합니다."
+        },
+        {
+            "id": 1996,
+            "augmentNameId": "ARAM_Upgrade_Sheen",
+            "nameKo": "광휘의 검 업그레이드",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeSheen_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeSheen_large.png",
+            "key": "kiwi_upgrade_sheen_tooltip",
+            "text": "<passive>주문 검</passive> 효과가 대상 체력의 @DamageMaxHP*100@%만큼 <physicalDamage>추가 피해</physicalDamage>를 입히고 대상 체력의 @HealMaxHP*100@%만큼 <healing>체력을 회복</healing>합니다. 추가로 <gold>250골드</gold>를 획득합니다.<br><br>입힌 피해량: @f1@<br>체력 회복량: 총 @f2@"
+        },
+        {
+            "id": 2004,
+            "augmentNameId": "ARAM_EmpoweredByTheFaithful",
+            "nameKo": "신념을 통한 강화",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/EmpoweredByTheFaithful_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/EmpoweredByTheFaithful_large.png",
+            "key": "kiwi_augment_empoweredbythefaithful_tooltip",
+            "text": "아군을 상대로 <healing>체력을 회복</healing>시키거나 <shield>보호막을 씌우면</shield> 대상을 @Buff_Duration@초 동안 축복합니다. 축복받은 아군이 적 챔피언에게 피해를 입히면 <keywordMajor>헌신</keywordMajor> 중첩을 얻습니다. <keywordMajor>헌신</keywordMajor>이 @Devotion_Threshold@중첩이 되면 충격파를 내보내 <magicDamage>@Calc_Damage@의 마법 피해</magicDamage>를 입히고 <scaleHealth>체력이 @Calc_Execute_Threshold@</scaleHealth> 아래인 적을 처형합니다.<br><br><rules>입힌 피해량: @f1.0@<br>처치한 불신자: @f2.0@</rules>"
+        },
+        {
+            "id": 2005,
+            "augmentNameId": "ARAM_InfernoTriggered",
+            "nameKo": "지옥불 난사 발동",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/MadScientist_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/MadScientist_large.png",
+            "key": "kiwi_augment_infernotriggered_tooltip",
+            "text": "이전 공격과 다른 기본 공격 또는 스킬로 적 챔피언에게 피해를 입히면 <keywordMajor>스타일</keywordMajor>(F~S)을 얻습니다.<br><br><keywordMajor>스타일</keywordMajor> 등급마다 <speed>이동 속도를 @Calc_Style_MS_Per_Stack@</speed> 얻습니다.<br><br><keywordMajor>스타일</keywordMajor>이 S등급에 도달하면 <keywordMajor>스타일</keywordMajor>을 소모하고 총을 난사해 2초 동안 10회에 걸쳐 주변의 모든 적에게 공격을 퍼붓습니다. 각 사격은 <physicalDamage>@Calc_Damage_Per_Shot@의 물리 피해</physicalDamage>를 입힙니다. <scaleHealth>체력이 @Calc_Crit_Threshold@</scaleHealth> 아래인 적에게는 치명타가 적용되어 <physicalDamage>@Calc_Crit_Damage_Per_Shot@의 물리 피해</physicalDamage>를 입힙니다. 이 효과는 @Cooldown@초의 재사용 대기시간이 적용됩니다.<br><br><rules>사격에는 생명력 흡수가 적용되며, 미니언을 대상으로 @MinionDamageMod*100@%의 피해를 입힙니다.<br><br>입힌 피해량: @f1.0@<br>지옥불 난사 발동: @f2.0@</rules>"
+        },
+        {
+            "id": 2009,
+            "augmentNameId": "ARAM_Zealot",
+            "nameKo": "광신자",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Zealot_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Zealot_large.png",
+            "key": "kiwi_zealot_tooltip",
+            "text": "<attention>치명타 확률을 @Calc_Crit_Chance@</attention>, <attackSpeed>공격 속도를 @Calc_AS@</attackSpeed> 얻습니다."
+        },
+        {
+            "id": 2010,
+            "augmentNameId": "ARAM_DoubleTap",
+            "nameKo": "한 발에 두 놈",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DualWield_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DualWield_large.png",
+            "key": "kiwi_doubletap_tooltip",
+            "text": "치명타 발동 시 <OnHit>%i:OnHit% 적중 시</OnHit> 효과를 한 번 더 적용합니다.<br><br><attention>%i:scaleCrit% 치명타 확률을 @Calc_Crit_Chance@</attention> 획득합니다."
+        },
+        {
+            "id": 2016,
+            "augmentNameId": "ARAM_Juiced",
+            "nameKo": "도취",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Juiced_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Juiced_large.png",
+            "key": "kiwi_juiced_tooltip",
+            "text": "<OnHit> %i:OnHit% 적중 시</OnHit> <magicDamage>@Calc_Damage@의 마법 피해</magicDamage>를 입힙니다. 이 피해에는 <crit>치명타</crit>가 적용될 수 있습니다.<br><br><rules>입힌 피해량: @f1.0@</rules>"
+        },
+        {
+            "id": 2018,
+            "augmentNameId": "ARAM_Purist_Caster",
+            "nameKo": "순수주의자 - 마법사",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/PuristCaster_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/PuristCaster_large.png",
+            "key": "kiwi_purist_caster_tooltip",
+            "text": "재사용 대기시간 감소를 @Calc_CDR@ 얻고 모든 <attackSpeed>공격 속도</attackSpeed>를 스킬 가속으로 전환합니다. (현재: 스킬 가속 @f1.1@)<br><br><rules>전환 비율: <attackSpeed>공격 속도 1%</attackSpeed>당 스킬 가속 @Haste_Per_AS@</rules>"
+        },
+        {
+            "id": 2026,
+            "augmentNameId": "KillSecured",
+            "nameKo": "확보된 킬",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/KillSecure_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/KillSecure_large.png",
+            "key": "kiwi_aram_killsecured_tooltip",
+            "text": "<health>체력이 @HealthThreshold*100@%</health> 아래인 적에게 접근 시 <speed>이동 속도가 @MovementSpeed*100@%</speed> 증가합니다."
+        },
+        {
+            "id": 2032,
+            "augmentNameId": "FishBait",
+            "nameKo": "상어 미끼",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/FishBait_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/FishBait_large.png",
+            "key": "kiwi_fishbait_tooltip",
+            "text": "사망 시 <keyword>상어 미끼</keyword> 상태가 됩니다. 이동 외에 다른 행동은 할 수 없으며 <status>주변 적을 @Slow*100@% 둔화</status>시킵니다. 몇 초 후 <keyword>상어</keyword>가 나타나 주변 모든 적을 <status>공중에 띄우고</status> 물어뜯어, <magicDamage>@BaseDamageToApply@+잃은 체력의 @MissingHealthPercentDamage@에 해당하는 마법 피해</magicDamage>를 입힙니다.<br><br>상어가 적 챔피언을 삼킨 횟수: <attention>@f2.0@</attention>"
+        },
+        {
+            "id": 2043,
+            "augmentNameId": "NatureIsHealing",
+            "nameKo": "자연의 회복",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/NatureIsHealing_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/NatureIsHealing_large.png",
+            "key": "kiwi_augment_natureishealing_tooltip",
+            "text": "<keyword>수풀</keyword>에 들어가면 <healing>@FlatHeal@+잃은 체력의 @MissingHealthHeal@</healing>만큼 체력을 회복합니다. 수풀마다 @BrushCooldown@초의 재사용 대기시간이 적용됩니다.<br><br>체력 회복량: 총 @f1.0@"
+        },
+        {
+            "id": 2054,
+            "augmentNameId": "SpellVolley",
+            "nameKo": "3연발",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Prismatic.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Prismatic.png",
+            "key": "kiwi_spellvolley_tooltip",
+            "text": "{{Kiwi_SpellVolley_Summary}}<br><br>추가 대상 적중: @f1@<br><rules>같은 스킬에 여러 번 적중 시 유닛이 받는 피해가 감소합니다.</rules>"
+        },
+        {
+            "id": 2055,
+            "augmentNameId": "ARAM_Multishot",
+            "nameKo": "다중 공격",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Prismatic.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Prismatic.png",
+            "key": "multishot_quest_desc",
+            "text": "<font color='#F0C200'>퀘스트:</font> @SpellName@ 스킬로 적 챔피언을 @QuestRequirement@회 맞혀야 합니다.<br><br><font color='#F0C200'>보상:</font> @SpellName@ 사용 시 투사체를 추가로 발사합니다.<br><br>맞힌 적: @QuestProgress@/@QuestRequirement@<br>추가 투사체 획득: @QuestTier@<br><br><flavorText>빗나가는 법이 없군요. 빗나갔다면, 그건 착각일 뿐입니다.</flavorText>"
+        },
+        {
+            "id": 2062,
+            "augmentNameId": "EchoCast",
+            "nameKo": "메아리 시전",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Prismatic.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Prismatic.png",
+            "key": "kiwi_echocast_tooltip",
+            "text": "{{SpellName}} 스킬을 사용하면 마우스 커서 위치로 스킬의 분신을 보내고, @DelayTime@초 후 스킬을 다시 사용합니다."
+        },
+        {
+            "id": 2064,
+            "augmentNameId": "ARAM_Quickstep",
+            "nameKo": "날쌘걸음",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "key": "kiwi_augment_vanguard_tooltip",
+            "text": "{{Kiwi_Augment_Vanguard_Desc}}"
+        },
+        {
+            "id": 2065,
+            "augmentNameId": "ARAM_Terror",
+            "nameKo": "공포",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Desecrator_large.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Desecrator_large.png",
+            "key": "kiwi_aram_augment_terror_tooltip",
+            "text": "{{SpellName}} 스킬을 사용할 때마다 @MaximumFearDuration@초 동안 주변 적을 <status>공포</status>에 빠뜨립니다."
+        },
+        {
+            "id": 2072,
+            "augmentNameId": "Missile_Split",
+            "nameKo": "주문 분산",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Prismatic.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Prismatic.png",
+            "key": "kiwi_missile_split_summary",
+            "text": "{{SpellName}} 투사체가 적중하거나 최대 사거리에 도달하거나 <recast>재사용</recast> 시 두 개로 나뉩니다. "
+        },
+        {
+            "id": 2073,
+            "augmentNameId": "ARAM_SustainingStrike",
+            "nameKo": "흡수",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Silver.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Silver.png",
+            "key": "spell_fiddlesticksw_jade_tooltip",
+            "text": "피들스틱이 @DrainDuration@초 동안 정신을 집중해 적의 생명력을 흡수합니다. 대상에게 매초 <magicDamage>@TotalDamagePerSecond@의 마법 피해</magicDamage>를 입히고 <healing>피해량의 @VampPercentage*100@%만큼 체력</healing>을 회복합니다."
+        },
+        {
+            "id": 2076,
+            "augmentNameId": "TitansPulse",
+            "nameKo": "확고한 의지로",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Silver.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Silver.png",
+            "key": "kiwi_titanspulse_tooltip",
+            "text": "{{SpellName}} 스킬로 적 챔피언에게 피해를 입히면 대상의 %i:miniAdaptiveForce% 피해 유형에 따라 <scaleArmor>방어력</scaleArmor> 또는 <scaleMR>마법 저항력</scaleMR>을 @ARMR_Inc@ 얻습니다. <br><br>추가 <scaleArmor>방어력</scaleArmor>: @f1@<br>추가 <scaleMR>마법 저항력</scaleMR>: @f2@<br><br><br><rules>이 증강이 첫 번째 증강이 아닐 경우 <scaleArmor>방어력</scaleArmor> 및 <scaleMR>마법 저항력</scaleMR>을 @AdditionalARMR@ 얻습니다.</rules>"
+        },
+        {
+            "id": 2077,
+            "augmentNameId": "DarkWind",
+            "nameKo": "굶주린 속박",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeHubris_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeHubris_large.png",
+            "key": "kiwi_augment_darkwind_tooltip",
+            "text": "{{SpellName}} 스킬로 적 챔피언을 <status>이동 불가</status> 상태로 만들거나 <status>이동 스킬을 사용할 수 없게</status> 하면 추가로 <magicDamage>@Damage@의 마법 피해</magicDamage>를 입히고 <healing>@f3@의 체력</healing>을 회복합니다.<br><br>피해량: 총 <magicDamage>@f2@</magicDamage><br>최소 체력 회복량: <healing>@Heal@</healing><br>체력 회복량: 총 <healing>@f1@</healing><br><br><rules>체력 회복량은 스킬 재사용 대기시간에 비례해 @BonusHealingPercent_Max*100@%까지 증가합니다.</rules>"
+        },
+        {
+            "id": 2078,
+            "augmentNameId": "ChainReaction",
+            "nameKo": "연쇄 반응",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "key": "kiwi_chainreaction_tooltip",
+            "text": "{{SpellName}} 스킬로 <status>뒤로 밀어낸</status> 챔피언이 다른 챔피언과 부딪히면 둘 다 @ChampCollideKnockupDuration@초 동안 <status>공중에 뜨며</status> <magicDamage>@EnemyHitDamage@의 마법 피해</magicDamage>를 입습니다. 적 챔피언이 지형에 충돌하면 @MinKnockUpDuration@초 동안 <status>공중에 뜨며</status> <magicDamage>@WallCollisionDamage@의 마법 피해</magicDamage>를 입습니다.<br><br>공중에 뜬 적: @f1@<br>벽 충돌: @f2@<br><br><rules>공중에 뜬 시간 및 높이는 스킬 재사용 대기시간에 비례합니다.<br><rules>궁극기 피해량이 @Ult_DamageAmp@ 증가합니다.</rules></rules>"
+        },
+        {
+            "id": 2080,
+            "augmentNameId": "Snowbomb",
+            "nameKo": "눈 폭발",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Snowbomb_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Snowbomb_large.png",
+            "key": "kiwi_alonetime_tooltip",
+            "text": "<spellName>눈덩이</spellName> 스킬 가속이 @AbilityHaste@ 증가합니다. 스킬을 다시 사용하면 @DamageAmp@ 증가한 <magicDamage>피해</magicDamage>를 입히고 대상을 <status>공중에 띄우며</status>, 주변 적들을 뒤로 밀어냅니다.<br><br>뒤로 밀려난 유닛: @f1@"
+        },
+        {
+            "id": 2083,
+            "augmentNameId": "BurstingTeeth",
+            "nameKo": "이빨 요정",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/QuestBurstingTeeth_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/QuestBurstingTeeth_large.png",
+            "key": "kiwi_augment_burstingteeth_tooltip",
+            "text": "<attention>@BurstDurationCheck@</attention>초 안에 적 챔피언 체력의 <attention>@BurstRequirement@</attention> 이상 피해를 입히면 해당 적이 <keyword>이빨</keyword>을 떨어뜨립니다.<br><br><attention>@f1@</attention>개의 <keyword>이빨</keyword> 수집품이 현재 <scaleLethality>물리 관통력을 @LethalityPerTooth@</scaleLethality>, <magicPen>마법 관통력을 @MPenPerTooth@</magicPen> 부여합니다.<br><br><rules> 대상당 @PerTargetCooldown@초의 재사용 대기시간이 적용됩니다.</rules>"
+        },
+        {
+            "id": 2087,
+            "augmentNameId": "ARAM_Archmage",
+            "nameKo": "대마법사",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Eureka_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Eureka_large.png",
+            "key": "cherry_eureka_tooltip",
+            "text": "<scaleAbilityHaste>스킬 가속이 @APToHasteConversionCalc@</scaleAbilityHaste> 증가합니다."
+        },
+        {
+            "id": 2088,
+            "augmentNameId": "ARAM_Snowday",
+            "nameKo": "눈 오는 날",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Snowday_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Snowday_large.png",
+            "key": "kiwi_snowday_tooltip",
+            "text": "<spellName>눈덩이</spellName> 스킬 가속이 @AH@ 증가하고 <magicDamage>피해량</magicDamage>이 100% 증가합니다."
+        },
+        {
+            "id": 2091,
+            "augmentNameId": "EndlessDecimation",
+            "nameKo": "끝없는 학살",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/EndlessDecimate_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/EndlessDecimate_large.png",
+            "key": "kiwi_endlessdecimation_tooltip",
+            "text": "전투 중 @Cooldown@초마다 <keywordMajor>자동 사용</keywordMajor>으로 도끼를 원형으로 휘둘러 <physicalDamage>물리 피해</physicalDamage>를 입힙니다. 바깥쪽 칼날에 적 적중 시 증가한 피해(@FullDamage@)를 입히고 <healing>잃은 체력의 @BaseHealPercent*100@%만큼 체력을 회복</healing>합니다. 바깥쪽 칼날에 적중한 적 하나당 이 스킬의 재사용 대기시간이 10% 감소합니다. (최소 3초)"
+        },
+        {
+            "id": 2096,
+            "augmentNameId": "LittleExtraHelp",
+            "nameKo": "작은 도움",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "key": "kiwi_littleextrahelp_tooltip",
+            "text": "{{SpellName}} 지속시간 동안 공격 사거리가 @RangeIncrease@, <attackSpeed>공격 속도</attackSpeed>가 @ExtraAttackSpeed@ 증가합니다."
+        },
+        {
+            "id": 2098,
+            "augmentNameId": "ARAM_EndlessHunt",
+            "nameKo": "앙파상",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Dashing_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Dashing_large.png",
+            "key": "kiwi_aram_endlesshunt_tooltip",
+            "text": "주기적으로 적 챔피언의 <keywordMajor>급소</keywordMajor>를 파악합니다. <keywordMajor>급소</keywordMajor>를 기본 공격 또는 스킬로 타격하면 추가로 <trueDamage>최대 체력의 @BaseVitalDamage*100@%+중첩당 @StackDamage*100@%에 해당하는 고정 피해</trueDamage>를 입히고, <healing>@VitalHeal@+잃은 체력의 @MissingHealthHeal*100@%</healing>만큼 체력을 회복하며, <speed>이동 속도가 @MovementSpeed@+중첩당 5%</speed>만큼 증가합니다. 이동 속도는 @MSDuration@초에 걸쳐 원래대로 돌아옵니다.<br><br>연속으로 타격한 최대 급소 수: @f1@"
+        },
+        {
+            "id": 2099,
+            "augmentNameId": "ARAM_DivineDomain",
+            "nameKo": "초월 의식",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GlassCannon_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GlassCannon_large.png",
+            "key": "kiwi_augment_divinedomain_tooltip",
+            "text": "적 챔피언에게 피해를 입힌 후 @Kill_Track_Duration@초 안에 해당 챔피언 처치에 관여하면 @Soul_Duration@초 동안 <keywordMajor>정수</keywordMajor>를 남깁니다. <keywordMajor>정수</keywordMajor>를 공격하면 소모됩니다.<br><br><keywordMajor>정수</keywordMajor>를 소모하면 해당 위치로 순간적으로 이동하며 <attention>대상 지정 불가</attention> 및 <attention>저지 불가</attention> 상태가 되고, <speed>이동 속도가 @Calc_Move_Speed@</speed> 증가했다가 @Move_Speed_Duration@초에 걸쳐 원래대로 돌아오며, <healing>잃은 체력에 비례해 @Calc_Heal_Min@~@Calc_Heal_Max@의 체력을 회복</healing>합니다. 또한 기본 스킬의 재사용 대기시간이 초기화됩니다. <br><br><rules>체력 회복량: @f1.0@<br>돌려받은 재사용 대기시간: @f3.0@</rules><br><br><flavorText>오늘, 경들은 초월의 힘을 목도하게 될 것이네! - 사막의 황제 아지르</flavorText>"
+        },
+        {
+            "id": 2100,
+            "augmentNameId": "ARAM_SpecializedRecursion",
+            "nameKo": "가속 추구",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "key": "augment_aram_qqquest_tooltip",
+            "text": "{{Augment_ARAM_QQQuest_Tooltip@f6@}}"
+        },
+        {
+            "id": 2102,
+            "augmentNameId": "PressureCooker",
+            "nameKo": "압력솥",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/QuestPressureCooker_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/QuestPressureCooker_large.png",
+            "key": "kiwi_burnbabyburn_tooltip",
+            "text": "{{Kiwi_PressureCooker_Tooltip@f4@}}"
+        },
+        {
+            "id": 2103,
+            "augmentNameId": "ARAM_BangBang",
+            "nameKo": "초장거리 저격",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/QuestBangBang_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/QuestBangBang_large.png",
+            "key": "augment_bangbang_tooltip",
+            "text": "{{Augment_BangBang_Tooltip@f3@}}<br><br><flavorText>빵야! 빵야! 멋진 사격이군요!</flavorText>"
+        },
+        {
+            "id": 2104,
+            "augmentNameId": "ARAM_SpiritBomb",
+            "nameKo": "영혼 폭탄",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SpiritBomb_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SpiritBomb_large.png",
+            "key": "kiwi_augment_spiritbomb_tooltip",
+            "text": "<healing>체력을 회복</healing>시키거나 <shield>보호막을 씌우면</shield> <keywordMajor>영혼 폭탄</keywordMajor>이 중첩됩니다. 최대 중첩 시 <scaleHealth>체력이 가장 낮은 아군</scaleHealth>에게 <keywordMajor>영혼 폭탄</keywordMajor>을 던집니다. 폭탄이 대상에게 도달하면 <healing>주변 아군 체력을 잃은 체력의 @Calc_Heal@만큼 회복</healing>시키고 @Shield_Duration@초 동안 <shield>현재 체력의 @Calc_Shield@에 해당하는 보호막</shield>을 부여합니다.<br><br><rules>던진 영혼 폭탄: @f1.0@<br>체력 회복량: @f2.0@<br>보호막 흡수량: @f3.0@</rules>"
+        },
+        {
+            "id": 2107,
+            "augmentNameId": "ARAM_Hellbent",
+            "nameKo": "열의",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Hellbent_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Hellbent_large.png",
+            "key": "kiwi_augment_hellbent_tooltip",
+            "text": "기본 공격 또는 스킬로 적 챔피언을 타격하면 @Stacks_Duration@초 동안 <attention>부활 극대화</attention> 중첩을 얻습니다. 최대 @Stacks_Max@회 중첩되며, 최대 중첩 시 <danger>열의</danger> 상태가 됩니다.<br><br><danger>열의</danger>: 사망 시 @Revive_Duration@초에 걸쳐 <scaleHealth>@Calc_Revive_Max_Health@의 최대 체력</scaleHealth>으로 <attention>부활</attention>합니다. 이후 @Buff_Duration@초 동안 <attention>적응형 능력치를 @Calc_AdaptiveForce@</attention> 얻고 <speed>적 챔피언을 향해 이동 시 이동 속도가 @Calc_MoveSpeed@</speed> 증가하며 <lifeSteal>모든 피해 흡혈을 @Calc_Omnivamp@</lifeSteal> 얻습니다.<br><br>@Cooldown@초의 재사용 대기시간이 적용됩니다."
+        },
+        {
+            "id": 2109,
+            "augmentNameId": "SnapBack",
+            "nameKo": "원상복구",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "key": "kiwi_snapback_tooltip",
+            "text": "{{SpellName}} 재사용 시 폭발하여 @SnapDamage@의 마법 피해를 입히고 원래 위치로 돌아갑니다."
+        },
+        {
+            "id": 2111,
+            "augmentNameId": "Bonk",
+            "nameKo": "꽁!",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Bonk_large.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Bonk_large.png",
+            "key": "kiwi_bonk_tooltip",
+            "text": "{{SpellName}} 효과로 강화된 기본 공격과 스킬이 대상 및 주변 적에게 추가로 @DamageMultiplier*100@%의 피해를 입힙니다.<br><br>추가로 꽁당한 챔피언: @f1@"
+        },
+        {
+            "id": 2115,
+            "augmentNameId": "SquishySlappyGrab",
+            "nameKo": "말랑 찰싹 손",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SquishySlappyGrab_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SquishySlappyGrab_large.png",
+            "key": "augment_squishyslappygrab_tooltip",
+            "text": "때때로 주변 모든 적 챔피언에게 말랑 찰싹 손을 내보내 @Buff_Duration@초 동안 연결합니다. 연결된 상태에서 다음 기본 공격 시 연결된 적을 <status>끌어당기고</status> <magicDamage>@Calc_Damage@의 마법 피해</magicDamage>를 입히며 <status>@Stun_Duration@초 동안 기절</status>시킵니다. <status>끌어당긴</status> 적 1명당 @Shield_Duration@초 동안 <shield>@Calc_Shield@의 보호막</shield>을 얻습니다.<br><br>@Cooldown@초의 재사용 대기시간이 적용됩니다.<br><br><rules>끌어당긴 적: @f1.0@<br>입힌 피해량: @f2.0@<br>보호막 흡수량: @f3.0@</rules>"
+        },
+        {
+            "id": 2116,
+            "augmentNameId": "SpecializedEmpowerment",
+            "nameKo": "위력 추구",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Marksmage_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Marksmage_large.png",
+            "key": "augment_specializedempowerment_tooltip",
+            "text": "{{Augment_SpecializedEmpowerment_Tooltip@f6@}}"
+        },
+        {
+            "id": 2119,
+            "augmentNameId": "Overextender",
+            "nameKo": "무리한 진입",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Overextender_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Overextender_large.png",
+            "key": "kiwi_overextender_tooltip",
+            "text": "대포 발사기의 사거리, 이동 속도, 피해량이 대폭 증가했습니다. 귀환하여 대포 발사기에 탑승하세요. <br><br>이동한 유닛: @f1@"
+        },
+        {
+            "id": 2123,
+            "augmentNameId": "Overloaded",
+            "nameKo": "과충전",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Prismatic.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Prismatic.png",
+            "key": "augment_overloaded_tooltip",
+            "text": "{{Augment_Overloaded_Summary}}<br><br><rules>초기화: @f1.0@<br>유용한 초기화: @f2.0@<br>초기화 효율: @f3.0@%<br><br><flavorText>\"다들 내 두루마릴 노리는군... 계획에 충실해야지... EQEQEQ...\" - 파란 존재</flavorText></rules>"
+        },
+        {
+            "id": 2125,
+            "augmentNameId": "ItsGoTime",
+            "nameKo": "출발할 시간",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Silver.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Silver.png",
+            "key": "augment_itsgotime_tooltip",
+            "text": "{{SpellName}} 사용 시 지속시간 동안 <speed>이동 속도가 @Calc_Move_Speed@</speed> 증가합니다."
+        },
+        {
+            "id": 2126,
+            "augmentNameId": "KeepGoing",
+            "nameKo": "재장전",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/LightningStrikes_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/LightningStrikes_large.png",
+            "key": "augment_keepgoing_tooltip",
+            "text": "{{SpellName}} 지속시간 동안 기본 공격 {{ Item_Keyword_OnHit }} 재사용 대기시간이 @f2@초 감소합니다.<br><br>절약한 시간: @f1@"
+        },
+        {
+            "id": 2127,
+            "augmentNameId": "ForgedByTheMaster",
+            "nameKo": "장인의 솜씨",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ForgedByTheMaster_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ForgedByTheMaster_large.png",
+            "key": "augment_forgedbythemaster_tooltip",
+            "text": "<attention>아이템</attention> 및 <attention>증강</attention>으로 입히는 피해량이 <attention>@Calc_Damage_Amp@</attention> 증가합니다.<br><br><rules>추가 피해량: @f1.0@</rules>"
+        },
+        {
+            "id": 2129,
+            "augmentNameId": "Terraind",
+            "nameKo": "지형 생성됨",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/LightningStrikes_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/LightningStrikes_large.png",
+            "key": "augment_terraind_tooltip",
+            "text": "{{SpellName}} 스킬로 생성된 지형이 주변 적에게 매초 <magicDamage>@TickDamageTooltip@의 마법 피해</magicDamage>를 입힙니다.<br><br>지형 피해량: @f1@<br><br><rules>궁극기 스킬의 피해량이 @Calc_TT_Ult_Damage_Amp@ 증가합니다.</rules>"
+        },
+        {
+            "id": 2131,
+            "augmentNameId": "DontChangeTheChannel",
+            "nameKo": "채널 고정",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/DontChangeTheChannel_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/DontChangeTheChannel_large.png",
+            "key": "augment_dontchangethechannel_tooltip",
+            "text": "<attention>정신 집중</attention>하는 동안 매초 <shield>@Calc_Shield@의 보호막</shield>을 얻습니다. <attention>정신 집중</attention> 상태가 아닐 경우 효과가 점차 사라집니다.<br><br><rules>보호막: 총 @f1.0@</rules>"
+        },
+        {
+            "id": 2132,
+            "augmentNameId": "WarlockJuicebox",
+            "nameKo": "마도사의 주스 상자",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/WarlockJuicebox_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/WarlockJuicebox_large.png",
+            "key": "augment_warlockjuicebox_tooltip",
+            "text": "<lifeSteal>모든 피해 흡혈을 @Calc_Vamp@</lifeSteal> 얻습니다."
+        },
+        {
+            "id": 2133,
+            "augmentNameId": "MercysStrike",
+            "nameKo": "자비의 일격",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "key": "kiwi_mercysstrike_tooltip",
+            "text": "{{SpellName}} 스킬로 아군의 체력을 회복시키거나 보호막을 부여하면 다음 기본 공격 시 <attention>공격 사거리가 @AttackRangeInc@</attention>, <speed>공격 속도가 @ASBonus*100@%</speed> 증가하고, 추가로 <magicDamage>최대 체력의 @MaxHealthDamage@에 해당하는 마법 피해</magicDamage>를 입힙니다.<br><br>입힌 피해량: 총 @f1.0@<br><rules>포탑은 최대 체력의 @HealthPercentBase*100@%에 해당하는 마법 피해를 입습니다. </rules>"
+        },
+        {
+            "id": 2134,
+            "augmentNameId": "SurgeField",
+            "nameKo": "방출 역장",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SurgeField_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SurgeField_large.png",
+            "key": "augment_surgefield_tooltip",
+            "text": "<spellName>방출 역장</spellName> 소환사 주문을 얻습니다.<br><br>사용 시, @Buff_Duration@초간 지속되는 <keywordMajor>영역</keywordMajor>을 생성합니다. 영역 내부에 있는 동안 <speed>이동 속도가 @ZoneMovementSpeed@</speed>, <scaleAbilityHaste>스킬 가속이 @ZoneAbilityHaste@</scaleAbilityHaste> 증가합니다. 또한 투사체를 발사해 적에게 <magicDamage>입힌 피해량의 @MissileDamagePercent@</magicDamage>만큼 피해를 입힙니다.<br><br><rules>영역이 사라지면 재사용 대기시간이 시작됩니다.</rules><br><br>투사체 피해량: @f1@"
+        },
+        {
+            "id": 2135,
+            "augmentNameId": "Overkill",
+            "nameKo": "바늘꽂이",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SymphonyOfWar_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SymphonyOfWar_large.png",
+            "key": "kiwi_symphonyofwar_tooltip",
+            "text": "<spellName>치명적 속도</spellName>와 <spellName>정복자</spellName> 핵심 룬을 얻습니다.<br><li><spellName>치명적 속도</spellName> - 챔피언을 기본 공격하면 <attackSpeed>공격 속도</attackSpeed>가 증가합니다. 이 효과는 6회까지 중첩됩니다. 6회 중첩되면 기본 공격 시 투사체를 날려 추가 피해를 입힙니다.<br><li><spellName>정복자</spellName>: 적 챔피언 공격 시 적응형 능력치 중첩을 획득합니다. @MaxStacks@회 중첩 시 챔피언 대상 피해량의 일부만큼 체력을 회복합니다."
+        },
+        {
+            "id": 2136,
+            "augmentNameId": "TrustyWeapon",
+            "nameKo": "믿음직한 무기",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Silver.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Silver.png",
+            "key": "augment_trustyweapon_tooltip",
+            "text": "{{SpellName}} 스킬로 적 챔피언을 타격하면 <keyword>우정</keyword>의 결속이 형성되어 @Buff_Duration@초 동안 피해량이 <attention>@Calc_Damage_Amp@</attention> 증가합니다. 이 효과는 중첩될 수 있습니다.<br><br><rules>추가 피해량: @f1.0@<br><font color=\"#ce69d1\">최대 우정 레벨: @f2.0@</font></rules><br><br><flavorText>\"따, 딱히 널 좋아하거나 그런 건 아니거든!!\" - {{SpellNameOnly}}</flavorText>"
+        },
+        {
+            "id": 2138,
+            "augmentNameId": "WardingWeapon",
+            "nameKo": "적응형 와드",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Silver.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Silver.png",
+            "key": "augment_wardingweapon_tooltip",
+            "text": "<br>{{SpellName}} 스킬로 적 챔피언을 타격하면 대상의 피해 유형에 따라 @Buff_Duration@초 동안 <scaleArmor>방어력</scaleArmor> 또는 <scaleMR>마법 저항력</scaleMR>이 <attention>@Calc_Resists@</attention> 증가합니다. 이 효과는 중첩될 수 있습니다.<br><br>최대 와드 레벨: @f2.0@"
+        },
+        {
+            "id": 2139,
+            "augmentNameId": "PinCushion",
+            "nameKo": "고슴도치",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/PinCushion_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/PinCushion_large.png",
+            "key": "augment_pincushion_tooltip",
+            "text": "챔피언에게 피해를 입으면 바늘 폭발이 축적됩니다. 특정 기준값에 도달하면 바늘이 폭발해 주변 적에게 <physicalDamage>@Calc_Damage@의 물리 피해</physicalDamage>를 입히고 @Slow_Duration@초 동안 @Calc_Slow@만큼 <status>둔화</status>시킵니다.<br><br><rules>폭발: @f1.0@<br>피해량: @f2.0@</rules>"
+        },
+        {
+            "id": 2140,
+            "augmentNameId": "Upgrade_Ravenous",
+            "nameKo": "굶주린 히드라 업그레이드",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeSheen_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeSheen_large.png",
+            "key": "upgrade_ravenous_tooltip",
+            "text": "{{Upgrade_Ravenous_Description}}"
+        },
+        {
+            "id": 2141,
+            "augmentNameId": "Quest_UltraHydra",
+            "nameKo": "궁극의 히드라",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UltraHydra_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UltraHydra_large.png",
+            "key": "quest_ultrahydra_tooltip",
+            "text": "{{Quest_UltraHydra_Description}}"
+        },
+        {
+            "id": 2143,
+            "augmentNameId": "Upgrade_SunderedSky",
+            "nameKo": "갈라진 하늘 업그레이드",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeIE_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeIE_large.png",
+            "key": "upgradesunderedsky_tooltip",
+            "text": "{{UpgradeSunderedSky_Description}}"
+        },
+        {
+            "id": 2144,
+            "augmentNameId": "DoubleDefense",
+            "nameKo": "보강",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Silver.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Silver.png",
+            "key": "kiwi_doubledefense_tooltip",
+            "text": "{{SpellName}} 스킬로 부여되는 보호막 효과가 대상 잃은 체력에 비례해 최대 @BonusRatioMax*100@% 더 강력해집니다.<br><br>추가 보호막: @f1@<br><rules>최대 체력의 @MinHealthThreshold*100@%일 때 가장 효과적입니다</rules>."
+        },
+        {
+            "id": 2157,
+            "augmentNameId": "Upgrade_DeathDance",
+            "nameKo": "죽음의 무도 업그레이드",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeDeathDance_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeDeathDance_large.png",
+            "key": "upgradedeathdance_tooltip",
+            "text": "<gold>@Gold@골드%i:goldCoins%</gold>를 획득합니다.<br><br><keywordMajor>죽음의 무도</keywordMajor> <passive>고통 무시</passive>가 자신이 받은 피해의 @RangeMeleeSplitTT@만큼으로 증가하고, 처치 관여 시 <keywordMajor>즉시</keywordMajor> <healing>@HealTotal_UpgradeDD_TT@</healing>의 체력을 회복합니다."
+        },
+        {
+            "id": 3004,
+            "augmentNameId": "GetJinxed",
+            "nameKo": "떴다, 징크스",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Overextender_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Overextender_large.png",
+            "key": "kiwi_augment_getjinxed_tooltip",
+            "text": "소환사 주문이 <spellName>떴다, 징크스!</spellName>로 변경됩니다.<br><br><spellName>떴다, 징크스!</spellName>: {{Kiwi_Augment_GetJinxed_Spell_Tooltip}}<br><br><rules>{{Kiwi_Augment_GetJinxed_Tracker}}<br><br><flavorText>\"진정해. 그래 봤자 죽기밖에 더 하겠어?\" - 난폭한 말괄량이 징크스</flavorText></rules>"
+        },
+        {
+            "id": 3016,
+            "augmentNameId": "ThirdTimesTheHarm",
+            "nameKo": "해악의 숫자 3",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SilverBeats_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SilverBeats_large.png",
+            "key": "kiwi_augment_thirdtimestheharm_tooltip",
+            "text": "적 챔피언에게 @Mark_Duration@초 이내에 연속해서 3회 기본 공격할 때마다 중첩을 얻고 <trueDamage>@Calc_Damage@의 최대 체력 비례 고정 피해+@f2@의 고정 피해</trueDamage>를 입힙니다. (중첩당 <trueDamage>@Calc_Damage_Per_Stack@</trueDamage>의 피해)<br><br><rules>중첩 수: @f1.0@<br>입힌 피해량: @f3@</rules>"
+        },
+        {
+            "id": 3018,
+            "augmentNameId": "BigShot",
+            "nameKo": "묵직한 한 방",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/BigShot_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/BigShot_large.png",
+            "key": "kiwi_augment_bigshot_tooltip",
+            "text": "<crit>치명타 피해량을 @Calc_Bonus_Crit_Damage@</crit>, <scaleAD>추가 공격력을 @Calc_Bonus_AD@</scaleAD> 얻으며, <scaleAD>@FlatAD@의 추가 공격력</scaleAD>을 얻습니다.<br><br><attackSpeed>공격 속도의 @Calc_Percent_AS_To_Convert@</attackSpeed>에 해당하는 수치가 <crit>치명타 피해량</crit>으로 전환됩니다.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@의 공격 속도</attackSpeed>가 <crit>@Calc_Crit_Damage_Per_AS@의 치명타 피해량</crit>으로 전환)<br><br><rules>현재 추가 치명타 피해량: @f1.1@%</rules>"
+        },
+        {
+            "id": 3025,
+            "augmentNameId": "Sound_Barrier",
+            "nameKo": "음속 장벽",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SwiftandSafe_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SwiftandSafe_large.png",
+            "key": "kiwi_augment_sound_barrier_tooltip",
+            "text": "아군에게 <shield>보호막</shield>을 씌우면 @BurstDecayDuration@초에 걸쳐 점차 원래대로 돌아오는 @SpeedPercent@의 <speed>이동 속도</speed> 및 <status>유체화</status> 효과를 얻습니다.<br><br><rules>대상별 재사용 대기시간: @PerTargetCooldown@초</rules>"
+        },
+        {
+            "id": 3036,
+            "augmentNameId": "DoubleTime",
+            "nameKo": "더블 타임",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ARAM_PhenomenalEvil_large.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ARAM_PhenomenalEvil_large.png",
+            "key": "kiwi_augment_doubletime_tooltip",
+            "text": "@DamageWindowSeconds@초 이내에 적 챔피언에게 서로 다른 스킬 2개를 사용해 피해를 입히면 <magicDamage>@PercentOfManaDamage@의 마법 피해</magicDamage>를 입히고 <scaleMana>@ManaGain@의 최대 마나%i:scaleMana%</scaleMana>를 얻습니다.<br><br><rules>획득한 마나: @f1@<br><br>대상마다 @ManaGainCD@초의 재사용 대기시간이 적용됩니다.</rules>"
+        },
+        {
+            "id": 3039,
+            "augmentNameId": "Salvation",
+            "nameKo": "구원",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Salvation_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Salvation_large.png",
+            "key": "kiwi_augment_salvation_tooltip",
+            "text": "체력이 <scaleHealth>@HealthThresholdTooltipPercent@%</scaleHealth> 아래로 떨어질 만큼 피해를 입으면 충격파를 방출해 주변 적에게 <magicDamage>@Damage@의 마법 피해</magicDamage>를 입히고 <Status>뒤로 밀어내며</Status>, 적중한 <healing>모든 아군 챔피언의 체력을 @TotalHeal@ 회복</healing>시킵니다."
+        },
+        {
+            "id": 3048,
+            "augmentNameId": "BouncingBees",
+            "nameKo": "튕기는 꿀벌",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/KingMe_large.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/KingMe_large.png",
+            "key": "bouncingbees_tooltip",
+            "text": "스킬 사용 후 다음 기본 공격이 가장 가까운 적에게 튕깁니다.<br><br><font color='#F0C200'>퀘스트:</font> 기본 공격을 적 챔피언에게 튕기세요.<br><br><font color='#F0C200'>보상:</font> 퀘스트 레벨당 <physicalDamage>공격력이 +@ADPerMilestone@</physicalDamage> 증가하고 추가로 튕깁니다.<br><br>공격력 획득량: 총 @f1@"
+        },
+        {
+            "id": 3049,
+            "augmentNameId": "ArmoredImpact",
+            "nameKo": "장갑 충격",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ArmoredImpact_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ArmoredImpact_large.png",
+            "key": "kiwi_augment_armoredimpact_tooltip",
+            "text": "스킬 사용 후 다음 기본 공격 시 주변 적에게 @ArmorDamage@의 추가 물리 피해를 입힙니다."
+        },
+        {
+            "id": 3051,
+            "augmentNameId": "BlueBarrier",
+            "nameKo": "푸른 방어막",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/BlueNote_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/BlueNote_large.png",
+            "key": "kiwi_augment_bluebarrier_tooltip",
+            "text": "{{Kiwi_Augment_BlueBarrier_Description}}<br><br><rules>최대 @ShieldMax@의 보호막을 얻습니다.</rules>"
+        },
+        {
+            "id": 3052,
+            "augmentNameId": "HandsOffTheTalent",
+            "nameKo": "아티스트 보호",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Bonk_large.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Bonk_large.png",
+            "key": "kiwi_augment_handsoffthetalent_tooltip",
+            "text": "최대 공격 사거리의 @MaxDistanceProximityTooltip@ 초과 거리에서 기본 공격 {{ Item_Keyword_OnHit }} 추가로 <physicalDamage>@AdditionalDamage@의 물리 피해</physicalDamage>를 입힙니다.<br><br><rules>장거리 기본 공격 횟수: @f1@</rules><br>"
+        },
+        {
+            "id": 3053,
+            "augmentNameId": "MoshMonster",
+            "nameKo": "모시핏 괴물",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Prismatic.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Prismatic.png",
+            "key": "kiwi_augment_moshmonster_tooltip",
+            "text": "{{SpellName}} 사용 시 {{SpellName}} 지속시간 동안 <scaleHealth>@InitialHPGain@의 추가 체력</scaleHealth>을 얻고 주변 적을 @SlowAmount@만큼 <status>둔화</status>시킵니다.<br><br>처치 관여 시 얻는 체력이 영구히 @HPIncreasePerTakedown@ 증가하며, 둔화 구역 범위가 늘어납니다.<br><br><rules>{{SpellName}} 사용 중 달성한 처치 관여는 <attention>세 배</attention>로 계산됩니다.</rules>"
+        },
+        {
+            "id": 3055,
+            "augmentNameId": "UltimateRecursion",
+            "nameKo": "궁극의 반복",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Zealot_large.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Zealot_large.png",
+            "key": "kiwi_augment_ultimaterecursion_tooltip",
+            "text": "궁극기 가속이 @UltimateHaste@ 증가합니다."
+        },
+        {
+            "id": 3058,
+            "augmentNameId": "TickleMonster",
+            "nameKo": "간지럼 괴물",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/TickleMonster_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/TickleMonster_large.png",
+            "key": "kiwi_augment_ticklemonster_tooltip",
+            "text": "<scaleAD>공격력%i:scaleAD%</scaleAD>이 <attackSpeed>공격 속도%i:scaleAS%</attackSpeed>로 전환됩니다.<br>(<scaleAD>@Calc_ADtoAS@의 공격력</scaleAD>이 <attackSpeed>@Calc_ASPerAD@의 공격 속도</attackSpeed>로 전환)<br><br>기본 공격 <OnHit>적중 시%i:OnHit%</OnHit> <magicDamage>@Calc_OnHitDamage@의 추가 마법 피해</magicDamage>를 입힙니다.<br><br><rules>추가 공격 속도: @f1.1*100@%</rules>"
+        },
+        {
+            "id": 3059,
+            "augmentNameId": "NoManaNoProblem",
+            "nameKo": "마나 없음, 상관없음",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/NoManaNoProblem_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/NoManaNoProblem_large.png",
+            "key": "kiwi_augment_nomananoproblem_tooltip",
+            "text": "아이템으로 얻는 <scaleMana>마나%i:scaleMana%</scaleMana>가 <scaleAP>주문력%i:scaleAP%</scaleAP>으로 전환됩니다.<br>(<scaleMana>@Calc_ManaToAP@의 마나</scaleMana>가 <scaleAP>@Calc_APPerMana@의 주문력</scaleAP>으로 전환)<br><br>총<scaleAP>주문력이 @APAmp*100@%</scaleAP> 증가합니다.<br><br><rules>추가 주문력: @f1.1@</rules>"
+        },
+        {
+            "id": 3060,
+            "augmentNameId": "OneHitWonder",
+            "nameKo": "원 히트 원더",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "key": "augment_onehitwonder_tooltip",
+            "text": "{{SpellName}} 피해량이 <scaleAbilityHaste>스킬 가속%i:scaleCooldown% @AHMultiplier@</scaleAbilityHaste>당 @Calc_AbilityDamagetoAH@% 증가하지만, 더 이상 <scaleAbilityHaste>스킬 가속%i:scaleCooldown%</scaleAbilityHaste> 효과를 받지 않습니다.<br><br><rules>추가 피해량: @f1.1*100@%</rules>"
+        },
+        {
+            "id": 3063,
+            "augmentNameId": "GiftoftheDrowned",
+            "nameKo": "가라앉은 자의 축복",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GiftOfTheDrowned_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GiftOfTheDrowned_large.png",
+            "key": "kiwi_augment_giftofthedrowned_tooltip",
+            "text": "<scaleHealth>추가 체력%i:scaleHealth%</scaleHealth>이 <scaleLethality>물리 관통력%i:scaleAPen%</scaleLethality>으로 전환됩니다.<br>(<scaleHealth>@Calc_HPtoLethality@의 체력</scaleHealth>이 <scaleLethality>@Calc_LethalitytoHP@의 물리 관통력</scaleLethality>으로 전환)<br><br><scaleLethality>물리 관통력을 @Calc_BonusLethality@</scaleLethality> 얻습니다.<br><br><rules>추가 물리 관통력: @f1.1@</rules>"
+        },
+        {
+            "id": 3071,
+            "augmentNameId": "BrassBlast",
+            "nameKo": "트럼펫 폭발",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Camo_large.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Camo_large.png",
+            "key": "kiwi_augment_brassblast_tooltip",
+            "text": "소환사 주문이 <spellName>트럼펫 폭발</spellName>로 변경됩니다.<br><br><charge>충전 시작</charge>: 최대 @ChargeTimeTT@초 동안 거대한 트럼펫에 힘을 모읍니다.<br><br><release>발사: 트럼펫을 불어</release> 적을 <status>뒤로 밀어내고</status> 충전 시간에 비례해 <magicDamage>@BrassBlastDamage_Min@~@BrassBlastDamage_Max@의 마법 피해</magicDamage>를 입힙니다. <br><br><rules>최소 충전 시간: @MinChargeTimeTT@초</rules>"
+        },
+        {
+            "id": 3075,
+            "augmentNameId": "Recoil",
+            "nameKo": "고반동",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "key": "augment_recoil_tooltip",
+            "text": "{{SpellName}} 스킬 피해량이 @DamageAmp@ 증가하고 사용 시 플레이어를 뒤로 밀어냅니다."
+        },
+        {
+            "id": 3078,
+            "augmentNameId": "TheBoomAndTheBass",
+            "nameKo": "붐 앤 베이스",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/TheBoomAndTheBass_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/TheBoomAndTheBass_large.png",
+            "key": "kiwi_augment_theboomandthebass_tooltip",
+            "text": "스킬을 사용한 후 @Charge_Duration@초 내에 가하는 기본 공격이 빨라지고 <OnHit>적중 시%i:OnHit%</OnHit> <magicDamage>@Calc_Damage@의 마법 피해</magicDamage>를 입히며 @Move_Speed_Duration@초에 걸쳐 원래대로 돌아오는 <speed>@Calc_Move_Speed@의 이동 속도</speed>를 얻습니다.<br><br><rules>강화된 기본 공격: @f1@<br>입힌 피해량: @f2@</rules>"
+        },
+        {
+            "id": 3079,
+            "augmentNameId": "Totentanz",
+            "nameKo": "죽음의 춤",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Totentanz_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Totentanz_large.png",
+            "key": "kiwi_augment_totentanz_tooltip",
+            "text": "소환사 주문이 <spellName>{{Kiwi_Augment_Totentanz_Summoner_Name}}</spellName>으로 변경됩니다.<br><br><spellName>{{Kiwi_Augment_Totentanz_Summoner_Name}}</spellName>: {{Kiwi_Augment_Totentanz_Summoner_Tooltip}}<br><br><rules>극복한 죽음: @f1@<br>헌납한 목숨: @f3@<br><br><flavorText>\"어차피 죽을 목숨, 내가 끝내주지.\" - 죽음을 노래하는 자 카서스</flavorText></rules>"
+        },
+        {
+            "id": 3081,
+            "augmentNameId": "WeaponOfDestiny",
+            "nameKo": "운명의 무기",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ProtagonistsSignatureWeapon_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ProtagonistsSignatureWeapon_large.png",
+            "key": "kiwi_augment_weaponofdestiny_tooltip",
+            "text": "첫 번째 전설급 아이템이 <prismatic>운명의 무기</prismatic>가 됩니다. 피해를 입힌 챔피언이 3초 안에 죽으면 <prismatic>운명의 무기</prismatic> 능력치가 증가합니다.<br><br><rules><prismatic>운명의 무기</prismatic>는 판매할 수 없습니다.<br>업그레이드: @f1@</rules>"
+        },
+        {
+            "id": 3085,
+            "augmentNameId": "FlowOfSpirit",
+            "nameKo": "영혼의 흐름",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "key": "kiwi_augment_flowofspirit_tooltip",
+            "text": "{{SpellName}} 사용 시 @Buff_Duration@초 동안 <attackSpeed>공격 속도%i:scaleAS%를 @Calc_Attack_Speed@</attackSpeed> 얻습니다.<br><br><rules>공격 횟수: @f2@</rules>"
+        },
+        {
+            "id": 3086,
+            "augmentNameId": "BEES",
+            "nameKo": "벌이다!!!",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Bees_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Bees_large.png",
+            "key": "kiwi_augment_bees_tooltip",
+            "text": "@Calc_Cooldown@초마다 적 챔피언에게 적중하는 다음 스킬이 대상에게 벌집을 던집니다. 충돌 시 벌집이 폭발하며 주변 모든 적 챔피언에게 <keyword>벌</keyword>이 달려들어 @Damage_Duration@초 동안 @Calc_Slow@만큼 <status>둔화</status>시키고 <magicDamage>@Calc_Damage@의 마법 피해</magicDamage>를 입힙니다.<br><br><rules><keyword>벌</keyword>은 <OnHit>적중 시%i:OnHit%</OnHit> 효과를 @Calc_OnHit_Efficacy@의 효율로 적용합니다.<br><br>벌에 쏘인 적: @f3@<br><br><flavorText>지금까지 알려진 양력의 원리에 따르면, 벌은 절대로 날 수 없어야...</flavorText></rules>"
+        },
+        {
+            "id": 3088,
+            "augmentNameId": "CrimsonCobalt",
+            "nameKo": "핏빛 코발트",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "key": "kiwi_augment_crimsoncobalt_tooltip",
+            "text": "{{SpellName}} 스킬 피해를 입은 적 챔피언에게 @Debuff_Duration@초 동안 표식이 남습니다. 표식이 있는 적 기본 공격 시 표식을 소모해 <magicDamage>@Calc_Damage@의 마법 피해</magicDamage>를 입히고 {{SpellName}} 재사용 대기시간이 @Calc_Cooldown_Refund@ 감소합니다.<br><br><rules>입힌 피해량: @f1@<br> 소모한 표식: @f3@</rules>"
+        },
+        {
+            "id": 3094,
+            "augmentNameId": "LichBrain",
+            "nameKo": "리치 두뇌",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/LichBrain_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/LichBrain_large.png",
+            "key": "kiwi_augment_lichbrain_tooltip",
+            "text": "<scaleAP>주문력을 @Calc_AP@</scaleAP> 얻습니다."
+        },
+        {
+            "id": 3116,
+            "augmentNameId": "TakeemDownDownDown",
+            "nameKo": "전부 다 무너뜨려",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/TakeEmDownDownDown_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/TakeEmDownDownDown_large.png",
+            "key": "kiwi_augment_takeemdowndowndown_tooltip",
+            "text": "기본 공격 및 스킬이 적 챔피언에게 @Stack_Duration@초 동안 중첩을 1회 적용하고 <magicDamage>@Calc_Damage_Hit@</magicDamage>+<magicDamage>중첩당 @Calc_Damage_Per_Previous_Stack@의 마법 피해</magicDamage>를 입힙니다.<br><br>중첩이 @Stacks_Max@회 적용된 적에게 피해를 입히면 중첩을 소모해 <magicDamage>@Calc_Damage_Consume@의 잃은 체력 비례 마법 피해</magicDamage>를 입히고 <healing>입힌 피해량의 @Calc_Healing@만큼 체력을 회복</healing>합니다.<br><br><rules>발동 횟수: @f1@<br>입힌 피해량: @f2@<br>체력 회복량: @f3@</rules>"
+        },
+        {
+            "id": 3118,
+            "augmentNameId": "ArcaneAxiom",
+            "nameKo": "비전 원칙",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ArcaneAxiom_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ArcaneAxiom_large.png",
+            "key": "kiwi_augment_arcaneaxiom_tooltip",
+            "text": "자신이 피해를 입힌 챔피언이 @ResetWindow@초 안에 죽으면 궁극기 전체 재사용 대기시간의 @UltimateRefund@만큼 돌려받습니다."
+        },
+        {
+            "id": 3121,
+            "augmentNameId": "Fruitify",
+            "nameKo": "과일화",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/FruitSeason_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/FruitSeason_large.png",
+            "key": "kiwi_augment_fruitify_tooltip",
+            "text": "처치 관여 시 처치한 챔피언이 폭발해 @FruitsPerTakedown@개의 <keyword>과일</keyword>이 됩니다.<br><keyword>과일</keyword>은 <healing>최대 체력의 @HealingPerFruit@만큼 체력을 회복</healing>시키고 <scaleMana>최대 마나의 @ManaPerFruit@만큼 마나를 회복</scaleMana>시킵니다.<br><br><rules><keyword>과일</keyword>은 또한 <energy>기력</energy>, <energy>분노</energy>, <energy>용의 분노</energy>, <energy>용기</energy>를 @WeirdResourcePerFruit@ 부여합니다.<br><br>생성한 과일: @f1@</rules>"
+        },
+        {
+            "id": 3123,
+            "augmentNameId": "JeweledBracelet",
+            "nameKo": "보석 팔찌",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+            "key": "kiwi_augment_jeweledbracelet_tooltip",
+            "text": "{{SpellName}} 스킬에 <crit>치명타</crit>가 적용되어 @CritDamageTooltip@% 증가한 피해를 입힐 수 있습니다.<br><br><crit>치명타 확률%i:scaleCrit%을 @CritChance@</crit> 얻습니다.<br><br><rules>챔피언에게 입힌 피해량: @f1.0@</rules>"
+        },
+        {
+            "id": 3129,
+            "augmentNameId": "SapMagic",
+            "nameKo": "마법 흡수",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/MercysStrike_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/MercysStrike_large.png",
+            "key": "kiwi_augment_sapmagic_tooltip",
+            "text": "@TimeLockout@초마다 다음 기본 공격 {{ Item_Keyword_OnHit }} <physicalDamage>@CalcDamage@의 추가 물리 피해</physicalDamage>를 입히고 <healing>@CalcHeal@의 체력을 회복</healing>합니다.<br><br>스킬을 사용하면 이 효과의 재사용 대기시간이 <attention>@TimeRefund@초</attention> 감소합니다.<br><br><rules>체력 회복량: @f2@</rules>"
+        },
+        {
+            "id": 3131,
+            "augmentNameId": "StillHere",
+            "nameKo": "죽지 않아",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/StillHere_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/StillHere_large.png",
+            "key": "kiwi_augment_stillhere_tooltip",
+            "text": "잃은 <scaleHealth>체력%i:scaleHealth%</scaleHealth> 1%당 <attackSpeed>공격 속도%i:scaleAS%를 @ASPerMissingPercentHP*100@%</attackSpeed>, <lifeSteal>생명력 흡수%i:scaleLS%를 @OmnivampPerMissingPercentHP*100@%</lifeSteal> 얻습니다."
+        },
+        {
+            "id": 3132,
+            "augmentNameId": "HeavyIsTheCrown",
+            "nameKo": "왕관의 무게",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/HeavyIsTheCrown_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/HeavyIsTheCrown_large.png",
+            "key": "kiwi_augment_heavyisthecrown_tooltip",
+            "text": "<scaleAD>공격력%i:scaleAD%을 @InitialFlatAD@</scaleAD>, <scaleAP>주문력%i:scaleAP%을 @InitialFlatAP@</scaleAP> 얻고 <scaleAD>추가 공격력</scaleAD>, <scaleAP>추가 주문력</scaleAP>, <attackSpeed>총공격 속도</attackSpeed>가 @InitialStatIncrease*100@% 증가합니다. 전투 중 전체 <speed>이동 속도</speed>가 @InitialMSDecrease*-100@% <danger>감소</danger>합니다.<br><br>처치 관여 시 부담 중첩을 얻어 <scaleAD>추가 공격력</scaleAD>, <scaleAP>추가 주문력</scaleAP>, <attackSpeed>총공격 속도</attackSpeed>가 @StatIncreasePercentPerTakedown*100@% 증가하고 중첩당 <speed>이동 속도</speed>가 @MSDecreasePerTakedown*-100@% 감소합니다. (최소 50%)<br><br>사망 시 중첩의 @PercentStackLostOnDeath*100@%를 잃습니다.<br><br><rules>능력치 증가 퍼센트: @f1@%<br>현재 이동 속도 감소: @f2@% </rules><br><br><flavorText>원하셨던 그대로...입니다</flavorText>"
+        },
+        {
+            "id": 3134,
+            "augmentNameId": "LonelyWarrior",
+            "nameKo": "고독한 전사",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Adamant_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Adamant_large.png",
+            "key": "kiwi_augment_lonelywarrior_tooltip",
+            "text": "@ProximityRange@ 사거리 내 적 챔피언 한 명당 <attackSpeed>공격 속도를 @ASPerEnemyTooltip@</attackSpeed>, <scaleArmor>방어력을 @ArmorPerEnemy@</scaleArmor>, <scaleMR>마법 저항력을 @MRPerEnemy@</scaleMR> 얻습니다."
+        },
+        {
+            "id": 3149,
+            "augmentNameId": "GroupHug",
+            "nameKo": "단체 포옹",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/EmpyreamPromise_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/EmpyreamPromise_large.png",
+            "key": "kiwi_augment_grouphug_tooltip",
+            "text": "{{SpellName}} 스킬로 아군 챔피언의 <healing>체력을 회복</healing>시키거나 <shield>보호막을 씌우면</shield> 추가로 주변 다른 아군 챔피언 @TargetToPick@명에게 동일한 스킬을 사용합니다.<br><br><rules>체력 회복 및 보호막 효과가 @Efficiency_Heal@ 효율로 적용됩니다.<br><flavorText>역시 우정의 힘은 위대해!</flavorText></rules>"
+        },
+        {
+            "id": 3150,
+            "augmentNameId": "Upgrade_Stormsurge",
+            "nameKo": "폭풍 쇄도 업그레이드",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeHubris_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeHubris_large.png",
+            "key": "kiwi_augment_upgrade_stormsurge_tooltip",
+            "text": "이제 <passive>폭풍 쇄도의 질풍</passive>이 항상 폭발하여 주변 범위 내 모든 적에게 <magicDamage>@PercentHealthDamage@의 최대 체력 비례 마법 피해</magicDamage>를 입힙니다.<br><br>최초 폭발에 휩쓸린 적 챔피언은 <passive>질풍</passive> 표식이 남습니다.<br><br><gold>@Gold@골드%i:goldCoins%</gold>를 획득합니다.<br>"
+        },
+        {
+            "id": 3159,
+            "augmentNameId": "RISE",
+            "nameKo": "RISE",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ZeroHour_large.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ZeroHour_large.png",
+            "key": "rise_tooltip",
+            "text": "{{SpellName}} 스킬로 적 챔피언을 처치하면 @Calc_RecastWindow@초 안에 해당 스킬을 한 번 <recast>재사용</recast>할 수 있습니다. 이후 <recast>재사용</recast>할 때마다 추가 피해를 입힙니다.<br><br><rules>최대 2회 추가로 <recast>재사용</recast>할 수 있으며, 각각 이전보다 @Calc_RecastDamageMod@ 증가한 피해를 입힙니다. <br><br><flavorText>모두가 기억하게 만드세요.</flavorText></rules>"
+        },
+        {
+            "id": 3163,
+            "augmentNameId": "EnchantingButterflies",
+            "nameKo": "황홀한 나비",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/EnchantedButtery_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/EnchantedButtery_large.png",
+            "key": "kiwi_augment_enchantingbutterflies_tooltip",
+            "text": "아군 챔피언의 <healing>체력을 회복</healing>시키거나 <shield>보호막을 씌우면</shield> 주변에 <keyword>나비</keyword>가 모입니다. <br><br><keyword>나비</keyword> @MaxButterfly@마리를 모은 후, 적 챔피언에게 피해를 입히면 모든 나비가 날아가 각각 <magicDamage>@SingleFireDamage@의 마법 피해</magicDamage>를 입히며, 연달아 적중하면 @RepeatDamageMod@의 피해를 입힙니다.<br><br><rules>입힌 피해량: @f1@</rules>"
+        },
+        {
+            "id": 3170,
+            "augmentNameId": "GoH_PentakillAug_Q",
+            "nameKo": "헤비",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Pentakill_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Pentakill_large.png",
+            "key": "kiwi_goh_pentakillaug_generic_tooltip",
+            "text": "<evolve>강화</evolve> {{SpellName}} 스킬은 <scaleAbilityHaste>스킬 가속이 20</scaleAbilityHaste>, <silver>피해량</silver>이 10%, <healing>체력 회복량</healing> 및 <shield>보호막 흡수량</shield>이 10% 증가합니다."
+        },
+        {
+            "id": 3171,
+            "augmentNameId": "GoH_PentakillAug_W",
+            "nameKo": "파워",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Pentakill_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Pentakill_large.png",
+            "key": "kiwi_goh_pentakillaug_generic_tooltip",
+            "text": "<evolve>강화</evolve> {{SpellName}} 스킬은 <scaleAbilityHaste>스킬 가속이 20</scaleAbilityHaste>, <silver>피해량</silver>이 10%, <healing>체력 회복량</healing> 및 <shield>보호막 흡수량</shield>이 10% 증가합니다."
+        },
+        {
+            "id": 3172,
+            "augmentNameId": "GoH_PentakillAug_E",
+            "nameKo": "스래시",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Pentakill_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Pentakill_large.png",
+            "key": "kiwi_goh_pentakillaug_generic_tooltip",
+            "text": "<evolve>강화</evolve> {{SpellName}} 스킬은 <scaleAbilityHaste>스킬 가속이 20</scaleAbilityHaste>, <silver>피해량</silver>이 10%, <healing>체력 회복량</healing> 및 <shield>보호막 흡수량</shield>이 10% 증가합니다."
+        },
+        {
+            "id": 3173,
+            "augmentNameId": "GoH_PentakillAug_R",
+            "nameKo": "둠",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Pentakill_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Pentakill_large.png",
+            "key": "kiwi_goh_pentakillaug_generic_tooltip",
+            "text": "<evolve>강화</evolve> {{SpellName}} 스킬은 <scaleAbilityHaste>스킬 가속이 20</scaleAbilityHaste>, <silver>피해량</silver>이 10%, <healing>체력 회복량</healing> 및 <shield>보호막 흡수량</shield>이 10% 증가합니다."
+        },
+        {
+            "id": 3176,
+            "augmentNameId": "GoH_PentakillAug_Generic",
+            "nameKo": "   ",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Pentakill_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Pentakill_large.png",
+            "key": "kiwi_goh_pentakillaug_generic_tooltip",
+            "text": "<evolve>강화</evolve> {{SpellName}} 스킬은 <scaleAbilityHaste>스킬 가속이 20</scaleAbilityHaste>, <silver>피해량</silver>이 10%, <healing>체력 회복량</healing> 및 <shield>보호막 흡수량</shield>이 10% 증가합니다."
+        },
+        {
+            "id": 3262,
+            "augmentNameId": "ARAM_SlimeTime",
+            "nameKo": "점액 천지",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SlimeTime_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SlimeTime_large.png",
+            "key": "kiwi_aram_slimetime_tooltip",
+            "text": "@Cooldown@초마다 <keywordMajor>자동 사용</keywordMajor>으로 몸에서 점액을 터뜨려 주변 적에게 <magicDamage>@BaseDamage@+최대 체력의 @PercentDamage@에 해당하는 마법 피해</magicDamage>를 입힙니다. 챔피언에게 적중 시 주변에 방울을 분비합니다. 방울을 밟으면 <healing>체력을 @BlobHeal@</healing> 회복하고 적은 방울을 파괴합니다."
+        },
+        {
+            "id": 3263,
+            "augmentNameId": "SteadfastPresence",
+            "nameKo": "더욱 굳건한 태세",
+            "rarity": "kGold",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SteadfastPresence_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SteadfastPresence_large.png",
+            "key": "steadfastpresence_tooltip",
+            "text": "<scaleTenacity>@PassiveTenacityTooltip@의 강인함</scaleTenacity>%i:scaleTenacity%을 얻습니다. 추가 <scaleArmor>방어력</scaleArmor> 및 <scaleMR>마법 저항력</scaleMR>이 @PassiveResistPercentTooltip@ 증가합니다. <br><br>체력이 <scaleHealth>최대 체력의 @EmpoweredHealthPercentTooltip@</scaleHealth> 아래일 때 @EmpoweredResistPercentTooltip@의 <scaleArmor>방어력</scaleArmor> 및 <scaleMR>마법 저항력</scaleMR>과 <scaleTenacity>@EmpoweredTenacityTooltip@의 강인함</scaleTenacity>%i:scaleTenacity%으로 증가합니다.<br>"
+        },
+        {
+            "id": 3264,
+            "augmentNameId": "MysticGuard",
+            "nameKo": "신비한 방호",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/MysticGuard_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/MysticGuard_large.png",
+            "key": "mysticguard_tooltip",
+            "text": "<scaleMR>@Calc_FlatMR@의 마법 저항력</scaleMR>%i:scaleMR%을 얻고, 추가 <scaleMR>마법 저항력</scaleMR>이 @Calc_BonusMRPercent@ 증가합니다. <br><br><rules>획득한 추가 <scaleMR>마법 저항력</scaleMR>: @f1@</rules>"
+        },
+        {
+            "id": 3265,
+            "augmentNameId": "Fortified",
+            "nameKo": "요새화",
+            "rarity": "kSilver",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Fortified_small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Fortified_large.png",
+            "key": "fortified_tooltip",
+            "text": "<scaleArmor>@Calc_FlatArmor@의 방어력</scaleArmor>%i:scaleArmor%을 얻고, 추가 <scaleArmor>방어력</scaleArmor>이 @Calc_BonusArmorPercent@ 증가합니다.<br><br><rules>획득한 추가 <scaleArmor>방어력</scaleArmor>: @f1@</rules>"
+        },
+        {
+            "id": 12317,
+            "augmentNameId": "ARAM_PandorasBox",
+            "nameKo": "판도라의 상자",
+            "rarity": "kPrismatic",
+            "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Pandoras_Box_Small.png",
+            "augmentLargeIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Pandoras_Box_Large.png",
+            "key": "cherry_pandorasbox_summary",
+            "text": "모든 증강을 <keywordMajor>무작위 프리즘%i:Augment% 증강</keywordMajor>으로 전환합니다."
+        }
+    ]
+}

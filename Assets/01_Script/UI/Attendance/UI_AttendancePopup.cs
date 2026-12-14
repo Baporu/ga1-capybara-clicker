@@ -52,6 +52,13 @@ public class UI_AttendancePopup : MonoBehaviour
         // 1단계: 출석 상태와 강조할 칸을 읽는다.
         AttendanceManager manager = AttendanceManager.Instance;
         IReadOnlyAttendance attendance = manager.Get();
+
+        // 출석 상태를 아직 불러오지 못했으면 그릴 것이 없다.
+        if (attendance == null)
+        {
+            return;
+        }
+
         int? highlightedDay = manager.GetHighlightedDay();
 
         // 2단계: 칸마다 일차, 보상, 받은 칸 체크, 강조를 그린다.

@@ -20,6 +20,9 @@ public class AramDataManager : MonoBehaviour
     // 에디터 툴이 만든 증강 설명 JSON
     [SerializeField] private TextAsset _tooltipJson;
 
+    // 구글 시트 CSV 공개 링크. 비어 있으면 JSON 설명만 쓴다. 시트에 값이 있는 id는 그 설명으로 바꾼다.
+    [SerializeField] private string _sheetCsvUrl;
+
     private readonly List<AugmentTooltipEntry> _augments = new List<AugmentTooltipEntry>();
     private readonly Dictionary<string, Sprite> _iconCache = new Dictionary<string, Sprite>();
     private readonly List<Texture2D> _textures = new List<Texture2D>();
@@ -47,6 +50,12 @@ public class AramDataManager : MonoBehaviour
     {
         // 데이터는 다른 스크립트의 Start보다 먼저 준비되도록 Awake에서 읽는다.
         LoadAugments();
+    }
+
+    private void Start()
+    {
+        // JSON 목록이 먼저 뜬 뒤, 시트의 설명을 받아 덮어쓴다.
+        StartCoroutine(LoadSheet());
     }
 
     private void OnDestroy()
@@ -136,6 +145,53 @@ public class AramDataManager : MonoBehaviour
         _augments.AddRange(file.entries);
         Debug.Log($"증강 {_augments.Count}개 로드 (패치 {_jsonPatch})");
         OnAugmentsLoaded?.Invoke();
+    }
+
+    private IEnumerator LoadSheet()
+    {
+        // 1. 시트 주소가 없거나 읽은 증강이 없으면 JSON 설명을 그대로 쓴다.
+        if (string.IsNullOrEmpty(_sheetCsvUrl) || _augments.Count == 0)
+        {
+            yield break;
+        }
+
+        // 2. 시트 CSV를 요청한다.
+        UnityWebRequest request = UnityWebRequest.Get(_sheetCsvUrl);
+        yield return request.SendWebRequest();
+
+        // 3. 실패하면 JSON 설명을 유지한다.
+        if (request.result != UnityWebRequest.Result.Success)
+        {
+            Debug.LogWarning($"증강 시트를 받지 못해 JSON 설명을 씁니다: {request.error}");
+            request.Dispose();
+            yield break;
+        }
+
+        string body = request.downloadHandler.text;
+        request.Dispose();
+
+        // 4. id → 설명 사전으로 바꾼다.
+        Dictionary<int, string> sheetTexts = AugmentSheetParser.Parse(body);
+
+        // 5. 시트에 값이 있는 증강만 설명을 덮어쓴다. (목록을 다시 만들지 않으려고 이벤트는 쏘지 않는다)
+        int applied = 0;
+        foreach (AugmentTooltipEntry entry in _augments)
+        {
+            if (sheetTexts.TryGetValue(entry.id, out string text))
+            {
+                entry.text = text;
+                applied++;
+            }
+        }
+
+        // 6. 적용 결과를 알린다. 0건이면 공개 설정이나 주소를 의심한다.
+        if (applied == 0)
+        {
+            Debug.LogWarning("시트에서 적용된 설명이 0건입니다. 시트 공개 설정과 CSV 주소를 확인하세요.");
+            yield break;
+        }
+
+        Debug.Log($"증강 시트 설명 {applied}/{_augments.Count}개 적용");
     }
 
     private IEnumerator EnsurePatch()

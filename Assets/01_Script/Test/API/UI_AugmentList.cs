@@ -14,6 +14,9 @@ public class UI_AugmentList : MonoBehaviour
     [SerializeField] private ScrollRect _scrollRect;
     [SerializeField] private TMP_Dropdown _rarityDropdown;
 
+    // 드래그 중인 타일을 올려 둘 맨 위 층
+    [SerializeField] private RectTransform _dragLayer;
+
     // 처음 보여줄 등급
     [SerializeField] private AugmentRarity _defaultRarity = AugmentRarity.Silver;
 
@@ -24,7 +27,11 @@ public class UI_AugmentList : MonoBehaviour
     private readonly Dictionary<AugmentRarity, List<UI_AugmentItem>> _groups = new Dictionary<AugmentRarity, List<UI_AugmentItem>>();
     private readonly List<AugmentRarity> _options = new List<AugmentRarity>();
     private readonly List<UI_AugmentItem> _iconQueue = new List<UI_AugmentItem>();
+    private AugmentRarity _currentRarity;
     private int _nextIconIndex;
+
+    // 증강 타일을 눌렀을 때 발생한다. (설명 텍스트가 이 이벤트를 받아 갱신한다)
+    public event Action<AugmentTooltipEntry> OnAugmentSelected;
 
 
     private void Start()
@@ -74,7 +81,9 @@ public class UI_AugmentList : MonoBehaviour
         foreach (AugmentTooltipEntry entry in augments)
         {
             UI_AugmentItem item = Instantiate(_itemPrefab, _content);
-            item.Setup(entry);
+            item.Setup(entry, _dragLayer);
+            item.OnSelected += HandleItemSelected;
+            item.OnDragEnded += HandleItemDragEnded;
             _items.Add(item);
             AddToGroup(item);
         }
@@ -162,14 +171,38 @@ public class UI_AugmentList : MonoBehaviour
         ShowRarity(_options[index]);
     }
 
+    private void HandleItemSelected(UI_AugmentItem item)
+    {
+        // 눌린 증강을 알린다.
+        OnAugmentSelected?.Invoke(item.Entry);
+    }
+
+    private void HandleItemDragEnded(UI_AugmentItem item)
+    {
+        // 풀에 놓인 타일은 지금 고른 등급이 아니면 숨긴다. (티어 줄에 있는 타일은 그대로 둔다)
+        if (!item.InPool)
+        {
+            return;
+        }
+
+        bool visible = item.Rarity == _currentRarity;
+        item.gameObject.SetActive(visible);
+    }
+
     private void ShowRarity(AugmentRarity rarity)
     {
-        // 1. 등급 묶음마다 해당 등급이면 켜고 아니면 끈다.
+        // 1. 풀에 있는 타일만 해당 등급이면 켜고 아니면 끈다. (티어 줄에 올린 타일은 건드리지 않는다)
+        _currentRarity = rarity;
         foreach (KeyValuePair<AugmentRarity, List<UI_AugmentItem>> pair in _groups)
         {
             bool visible = pair.Key == rarity;
             foreach (UI_AugmentItem item in pair.Value)
             {
+                if (!item.InPool)
+                {
+                    continue;
+                }
+
                 if (item.gameObject.activeSelf != visible)
                 {
                     item.gameObject.SetActive(visible);

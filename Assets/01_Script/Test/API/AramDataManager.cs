@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -9,6 +10,7 @@ using UnityEngine.Networking;
 public class AramDataManager : MonoBehaviour
 {
     private const string BaseUrl = "https://raw.communitydragon.org";
+    private const string VersionUrl = "latest/content-metadata.json";
     private const string IconRoot = "game/assets/ux";
     private const string IconSubPath = "augments/icons";
 
@@ -18,13 +20,19 @@ public class AramDataManager : MonoBehaviour
     // 에디터 툴이 만든 증강 설명 JSON
     [SerializeField] private TextAsset _tooltipJson;
 
-    // 아이콘을 받을 패치 버전. 비워 두면 JSON에 적힌 패치를 쓴다.
-    [SerializeField] private string _patchVersion;
-
     private readonly List<AugmentTooltipEntry> _augments = new List<AugmentTooltipEntry>();
     private readonly Dictionary<string, Sprite> _iconCache = new Dictionary<string, Sprite>();
     private readonly List<Texture2D> _textures = new List<Texture2D>();
     private string _jsonPatch;
+    private string _patch;
+    private bool _isPatchLoading;
+
+    // content-metadata.json 한 줄 구조 (예: 16.24.8469498+branch.releases-16-24.content.release)
+    [Serializable]
+    private class ContentMetadata
+    {
+        public string version;
+    }
 
     public IReadOnlyList<AugmentTooltipEntry> Augments
     {
@@ -70,23 +78,27 @@ public class AramDataManager : MonoBehaviour
             yield break;
         }
 
-        // 3. kiwi → cherry 순서로 받아본다.
+        // 3. 패치 버전을 아직 모르면 먼저 받아온다.
+        IEnumerator patchRoutine = EnsurePatch();
+        yield return patchRoutine;
+
+        // 4. kiwi → cherry 순서로 받아본다.
         foreach (string folder in IconFolders)
         {
             string url = GetIconUrl(folder, fileName);
             UnityWebRequest request = UnityWebRequestTexture.GetTexture(url);
 
-            // 4. 요청을 보낸다.
+            // 5. 요청을 보낸다.
             yield return request.SendWebRequest();
 
-            // 5. 실패하면 다음 폴더로 넘어간다.
+            // 6. 실패하면 다음 폴더로 넘어간다.
             if (request.result != UnityWebRequest.Result.Success)
             {
                 request.Dispose();
                 continue;
             }
 
-            // 6. 성공하면 텍스처를 스프라이트로 만들어 캐시에 넣고 돌려준다.
+            // 7. 성공하면 텍스처를 스프라이트로 만들어 캐시에 넣고 돌려준다.
             Texture2D texture = DownloadHandlerTexture.GetContent(request);
             request.Dispose();
             Rect rect = new Rect(0, 0, texture.width, texture.height);
@@ -97,7 +109,7 @@ public class AramDataManager : MonoBehaviour
             yield break;
         }
 
-        // 7. 모든 폴더에서 실패했다.
+        // 8. 모든 폴더에서 실패했다.
         Debug.LogError($"아이콘을 어느 폴더에서도 받지 못 했습니다: {entry.augmentNameId}({fileName})");
     }
 
@@ -126,15 +138,74 @@ public class AramDataManager : MonoBehaviour
         OnAugmentsLoaded?.Invoke();
     }
 
-    private string GetPatch()
+    private IEnumerator EnsurePatch()
     {
-        // 인스펙터에 패치가 적혀 있으면 그것을, 비어 있으면 JSON의 패치를 쓴다.
-        if (!string.IsNullOrEmpty(_patchVersion))
+        // 1. 이미 알고 있으면 끝낸다.
+        if (!string.IsNullOrEmpty(_patch))
         {
-            return _patchVersion;
+            yield break;
         }
 
-        return _jsonPatch;
+        // 2. 다른 곳에서 받는 중이면 끝날 때까지 기다린다.
+        if (_isPatchLoading)
+        {
+            while (_isPatchLoading)
+            {
+                yield return null;
+            }
+
+            yield break;
+        }
+
+        // 3. 최신 콘텐츠 정보를 요청한다.
+        _isPatchLoading = true;
+        string url = $"{BaseUrl}/{VersionUrl}";
+        UnityWebRequest request = UnityWebRequest.Get(url);
+        yield return request.SendWebRequest();
+
+        // 4. 받은 버전 문자열에서 패치 버전(예: 16.24)만 뽑는다. 실패하면 JSON에 적힌 패치를 쓴다.
+        string patch = null;
+        if (request.result == UnityWebRequest.Result.Success)
+        {
+            string body = request.downloadHandler.text;
+            ContentMetadata metadata = JsonUtility.FromJson<ContentMetadata>(body);
+            string version = metadata != null ? metadata.version : null;
+            ParsePatch(version, out patch);
+        }
+
+        request.Dispose();
+
+        if (string.IsNullOrEmpty(patch))
+        {
+            Debug.LogWarning($"패치 버전을 받지 못해 JSON의 패치({_jsonPatch})를 씁니다.");
+            patch = _jsonPatch;
+        }
+
+        // 5. 보관하고 받는 중 표시를 푼다.
+        _patch = patch;
+        _isPatchLoading = false;
+    }
+
+    // "16.24.8469498+branch.releases-16-24.content.release" → "16.24" (releases 뒤 숫자 두 개)
+    private static bool ParsePatch(string version, out string patch)
+    {
+        // 1. 버전 문자열이 비었으면 실패다.
+        patch = null;
+        if (string.IsNullOrEmpty(version))
+        {
+            return false;
+        }
+
+        // 2. releases-숫자-숫자 부분을 찾는다.
+        Match match = Regex.Match(version, @"releases-(\d+)-(\d+)");
+        if (!match.Success)
+        {
+            return false;
+        }
+
+        // 3. 두 숫자를 점으로 이어 붙인다.
+        patch = $"{match.Groups[1].Value}.{match.Groups[2].Value}";
+        return true;
     }
 
     private string GetIconFileName(string iconPath)
@@ -147,7 +218,6 @@ public class AramDataManager : MonoBehaviour
     private string GetIconUrl(string folder, string fileName)
     {
         // 패치 버전과 폴더(kiwi/cherry)를 끼워 이미지 주소를 만든다.
-        string patch = GetPatch();
-        return $"{BaseUrl}/{patch}/{IconRoot}/{folder}/{IconSubPath}/{fileName}";
+        return $"{BaseUrl}/{_patch}/{IconRoot}/{folder}/{IconSubPath}/{fileName}";
     }
 }

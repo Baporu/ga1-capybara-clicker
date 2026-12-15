@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Networking;
 
 // 서버 JSON 한 줄(Day, Type, Amount)을 담는 출석 보상 DTO. JsonUtility가 채우므로 필드 이름이 JSON 키와 같다.
 [Serializable]
@@ -42,13 +41,8 @@ public class RewardTableTest : MonoBehaviour
 {
     private async void Start()
     {
-        using UnityWebRequest request = UnityWebRequest.Get("http://localhost:8000/tables/attendance_reward");
-        await request.SendWebRequest();
-
-        string jsonText = request.downloadHandler.text;
-        Debug.Log(jsonText);
-
-        AttendanceRewardDataTableDTO table = JsonUtility.FromJson<AttendanceRewardDataTableDTO>(jsonText);
+        ServerResponse response = await ServerApi.GetAsync("/tables/attendance_reward");
+        AttendanceRewardDataTableDTO table = JsonUtility.FromJson<AttendanceRewardDataTableDTO>(response.Body);
         foreach (AttendanceRewardData reward in table.datas)
         {
             Debug.Log("---------------------------------");

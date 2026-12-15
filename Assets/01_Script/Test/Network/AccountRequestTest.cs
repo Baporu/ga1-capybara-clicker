@@ -21,6 +21,13 @@ public class AccountRequestTest : MonoBehaviour
 
         ServerResponse response = await ServerApi.PostAsync("/auth/register", data);
 
-        Debug.Log(response.IsSuccess ? response.Body : response.StatusCode);
+        if (response.IsSuccess)
+        {
+            Debug.Log(response.Body);
+        }
+        else
+        {
+            Debug.LogError(response.StatusCode);
+        }
     }
 }

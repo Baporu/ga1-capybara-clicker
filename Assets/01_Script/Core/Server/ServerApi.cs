@@ -21,13 +21,16 @@ public static class ServerApi
         using UnityWebRequest request = UnityWebRequest.Get(finalUrl);
 
         // 3. 요청을 보낸다. (비동기 함수이기 때문에 완료될 때까지 기다려야 한다.)
-        await request.SendWebRequest();
-        // 암시적 형변환이 일어나지만 명시적으로 변환하고 싶을 땐 이렇게
-        // await request.SendWebRequest().ToUniTask();
-
-        if (request.result != UnityWebRequest.Result.Success)
+        try
         {
-            Debug.LogError($"서버 요청에 실패했습니다: {path}, {request.error}");
+            await request.SendWebRequest();
+            // 이미 암시적 형변환이 일어나지만 명시적으로 변환하고 싶을 땐 이렇게
+            // await request.SendWebRequest().ToUniTask();
+        }
+
+        catch (System.Exception exception)
+        {
+            Debug.LogError($"서버 요청에 실패했습니다: {path}, {exception.Message}");
         }
 
         return new ServerResponse(request.responseCode, request.downloadHandler.text);
@@ -42,11 +45,14 @@ public static class ServerApi
         using UnityWebRequest request = UnityWebRequest.Post(finalUrl, json, "application/json");
 
         // 3. 요청을 보낸다. (비동기 함수이기 때문에 완료될 때까지 기다려야 한다.)
-        await request.SendWebRequest();
-
-        if (request.result != UnityWebRequest.Result.Success)
+        try
         {
-            Debug.LogError($"서버 요청에 실패했습니다: {path}, {request.error}");
+            await request.SendWebRequest();
+        }
+
+        catch (System.Exception exception)
+        {
+            Debug.LogError($"서버 요청에 실패했습니다: {path}, {exception.Message}");
         }
 
         return new ServerResponse(request.responseCode, request.downloadHandler.text);

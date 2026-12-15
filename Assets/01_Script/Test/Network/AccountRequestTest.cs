@@ -14,12 +14,14 @@ public class AccountRequestTest : MonoBehaviour
         }
     }
 
+    [SerializeField] private string _path = "/auth/login";
+
     private async void Start()
     {
         AccountRequest requestData = new AccountRequest("1@3.4", "1q2w3e4r");
         string data = JsonUtility.ToJson(requestData);
 
-        ServerResponse response = await ServerApi.PostAsync("/auth/register", data);
+        ServerResponse response = await ServerApi.PostAsync(_path, data);
 
         if (response.IsSuccess)
         {

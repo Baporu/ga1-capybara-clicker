@@ -1000,6 +1000,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 222dc761431448d8984f980e32e131e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AccountRequestTest
+  _path: /auth/login
 --- !u!4 &731035702
 Transform:
   m_ObjectHideFlags: 0

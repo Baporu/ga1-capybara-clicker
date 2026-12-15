@@ -17,13 +17,32 @@ public static class ServerApi
         // 1. 주소와 경로를 합쳐서 최종 주소를 만든다.
         string finalUrl = BaseUrl + path;
 
-        // 2. GET 요청을 보낸다.
+        // 2. GET 요청을 만든다.
         using UnityWebRequest request = UnityWebRequest.Get(finalUrl);
 
         // 3. 요청을 보낸다. (비동기 함수이기 때문에 완료될 때까지 기다려야 한다.)
         await request.SendWebRequest();
         // 암시적 형변환이 일어나지만 명시적으로 변환하고 싶을 땐 이렇게
         // await request.SendWebRequest().ToUniTask();
+
+        if (request.result != UnityWebRequest.Result.Success)
+        {
+            Debug.LogError($"서버 요청에 실패했습니다: {path}, {request.error}");
+        }
+
+        return new ServerResponse(request.responseCode, request.downloadHandler.text);
+    }
+
+    public static async UniTask<ServerResponse> PostAsync(string path, string json)
+    {
+        // 1. 주소와 경로를 합쳐서 최종 주소를 만든다.
+        string finalUrl = BaseUrl + path;
+
+        // 2. POST 요청을 만든다. (뒤에 contentType을 빼면 Obsolete 경고가 뜨는데, 어떤 데이터를 보낼 건지 알려줘야 한다.)
+        using UnityWebRequest request = UnityWebRequest.Post(finalUrl, json, "application/json");
+
+        // 3. 요청을 보낸다. (비동기 함수이기 때문에 완료될 때까지 기다려야 한다.)
+        await request.SendWebRequest();
 
         if (request.result != UnityWebRequest.Result.Success)
         {

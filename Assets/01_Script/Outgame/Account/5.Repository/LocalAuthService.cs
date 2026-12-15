@@ -1,6 +1,7 @@
 using System;
 using System.Security.Cryptography;
 using System.Text;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 // 계정을 PlayerPrefs에 저장해 기기 안에서 가입과 로그인을 처리하는 인증 서비스. 비밀번호는 소금을 섞어 해시로만 저장한다
@@ -12,14 +13,14 @@ public class LocalAuthService : IAuthService
     private const int SaltSize = 16;
 
 
-    public AuthResult Login(Account account)
+    public UniTask<AuthResult> Login(Account account)
     {
         // 1단계: 가입된 이메일인지 확인한다
         string saltKey = GetSaltKey(account.Email);
         string hashKey = GetHashKey(account.Email);
         if (!PlayerPrefs.HasKey(hashKey))
         {
-            return new AuthResult(false, AuthFailReason.AccountNotFound);
+            return UniTask.FromResult(new AuthResult(false, AuthFailReason.AccountNotFound));
         }
 
         // 2단계: 저장된 소금으로 입력한 비밀번호의 해시를 만들어 저장된 해시와 비교한다
@@ -28,21 +29,21 @@ public class LocalAuthService : IAuthService
         string inputHash = ComputeHash(salt, account.Password);
         if (inputHash != savedHash)
         {
-            return new AuthResult(false, AuthFailReason.WrongPassword);
+            return UniTask.FromResult(new AuthResult(false, AuthFailReason.WrongPassword));
         }
 
         // 3단계: 성공을 돌려준다
-        return new AuthResult(true, null);
+        return UniTask.FromResult(new AuthResult(true, null));
     }
 
-    public AuthResult Register(Account account)
+    public UniTask<AuthResult> Register(Account account)
     {
         // 1단계: 이미 가입된 이메일이면 실패한다
         string saltKey = GetSaltKey(account.Email);
         string hashKey = GetHashKey(account.Email);
         if (PlayerPrefs.HasKey(hashKey))
         {
-            return new AuthResult(false, AuthFailReason.EmailAlreadyExists);
+            return UniTask.FromResult(new AuthResult(false, AuthFailReason.EmailAlreadyExists));
         }
 
         // 2단계: 새 소금을 만들고 비밀번호를 해시로 바꾼다
@@ -53,7 +54,7 @@ public class LocalAuthService : IAuthService
         PlayerPrefs.SetString(saltKey, salt);
         PlayerPrefs.SetString(hashKey, hash);
         PlayerPrefs.Save();
-        return new AuthResult(true, null);
+        return UniTask.FromResult(new AuthResult(true, null));
     }
 
     public void Logout()

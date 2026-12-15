@@ -41,7 +41,7 @@ public class UI_Login : MonoBehaviour
         _loginButton.onClick.RemoveListener(OnLoginButtonClicked);
     }
 
-    private void OnLoginButtonClicked()
+    private async void OnLoginButtonClicked()
     {
         // 0단계: 이미 씬을 불러오는 중이면 무시한다.
         if (_isLoading)
@@ -52,7 +52,7 @@ public class UI_Login : MonoBehaviour
         // 1단계: 두 칸의 글자를 유스케이스에 넘겨 가입과 로그인을 처리한다.
         string email = _emailInput.text;
         string password = _passwordInput.text;
-        AuthResult result = _loginOrRegister.Execute(email, password);
+        AuthResult result = await _loginOrRegister.Execute(email, password);
 
         // 2단계: 실패하면 이유를 안내 글에 보여 준다.
         if (!result.IsSuccess)
